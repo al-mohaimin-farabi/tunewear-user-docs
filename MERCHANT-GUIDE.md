@@ -16,7 +16,7 @@ _who_ may use it, then the clicks, with a worked example.
 3. Prices and sales — the base price, price lists, Publish changes
 4. Discount codes and offers (promotions)
 5. Delivery charges
-6. Stock
+6. Inventory (stock)
 7. Orders — from the website, what to do when one arrives, and DM orders you type in
 8. Customers and password resets
 9. Shop claims — what the site says about the business
@@ -54,9 +54,8 @@ login, plus a visitor report (its own login too) you open from the first.
 ![The Medusa sidebar](assets/merchant-guide/00-sidebar.webp)
 
 What you see depends on your role (chapter 12). A Staff login, for
-example, has no Price Lists, Promotions or Analytics. Two useful pages
-have **no sidebar entry** and are reached by address: **Draft orders**
-(`/greenroom/draft-orders`, chapter 7) and each product's page.
+example, has no Price Lists, Promotions or Analytics. **Draft orders** —
+orders you type in from messages — are under **Orders → Drafts** (7.4).
 
 ### Where each thing is edited
 
@@ -187,9 +186,16 @@ and size. If they are all the same, type the number once in **Same for
 every size and colour** (1) and press **Fill all boxes** (2); then change
 any box that differs (3). The total underneath (4) is what the shop will
 sell. A size left at 0 shows on the website as sold out, crossed out.
-Every size is counted: the shop stops selling it at zero by itself.
+Every size is counted: the shop stops selling it at zero by itself. To
+change a count later, use the **Inventory** page (chapter 6) or the
+**Sizes and stock** box on the product's page.
 
 ![Stock: fill all boxes, then change one](assets/merchant-guide/01-55-add-stock.webp)
+
+**Extra details** (optional): **Fit** and **Fabric weight (GSM)** — the
+Fit and GSM rows under the description — and **Cost price**, what one piece
+costs you (never shown to shoppers; Analytics uses it for real profit,
+1.9). All three can be filled in later on the product page too.
 
 **Complete the look** (optional, 1) — up to two other products shown under
 this one; search and click (more in 1.12). Then **Save as draft** (2) — not
@@ -209,11 +215,12 @@ changed later (1.6 onwards).
 
 If the product was created with sizes only, add the colour under
 **Options** (type it, press Enter), then give **each existing size** its
-colour: in **Variants**, **⋯** → **Edit** → **Colour** → pick → **Save**.
-A new colour also needs new sizes: **Variants → Create**, choose the size
-and the colour, **Continue**, give it a price, **Save** — then add stock
-(chapter 6). Sizes, then price, then stock: until all three exist the
-colour shows on the website crossed out as sold out.
+colour: in the **Sizes and stock** box, the size's **⋯** (1) → **Edit
+size** (2) → **Colour** → pick → **Save**. A new colour also needs new
+sizes: **Add size** in the same box, choose the size and the colour,
+**Continue**, give it a price, **Save** — then type its stock in the box.
+Sizes, then price, then stock: until all three exist the colour shows on
+the website crossed out as sold out.
 
 ![Colour option](assets/merchant-guide/01-16-colour-option.webp)
 
@@ -221,15 +228,15 @@ colour shows on the website crossed out as sold out.
 
 ![The Colours box says the colour has no sizes yet](assets/merchant-guide/01-18-colour-missing.webp)
 
-![Variant menu](assets/merchant-guide/01-19-variant-menu.webp)
-
-![Edit variant](assets/merchant-guide/01-20-variant-edit-item.webp)
+![A size's menu: Edit size](assets/merchant-guide/01-19-variant-menu.webp)
 
 ![Pick the colour](assets/merchant-guide/01-21-variant-colour.webp)
 
 ![Save](assets/merchant-guide/01-22-variant-save.webp)
 
-![Colour set](assets/merchant-guide/01-23-colour-set.webp)
+Each size now shows its colour (1). **Add size** (2) adds a new one.
+
+![Colour set, and Add size](assets/merchant-guide/01-23-colour-set.webp)
 
 The **Add or rename a colourway** button in the Colours box opens the same
 Options screen.
@@ -246,13 +253,13 @@ box on the product page — pick the colour or type its code (`#1a1a1a`) →
 
 ### 1.8 Price — one box for every size
 
-Set when you add the product (1.2). To change it later: the **Price** box
-on the product page sets one price for every size and colour — type it →
-**Apply to all**. Sale prices are separate (chapter 3).
+Set when you add the product (1.2). To change it later: at the top of the
+**Sizes and stock** box on the product page, type the new price (1) →
+**Apply to all** (2). Every size and colour takes it. A size that costs
+something else shows its price in orange in the table; its **⋯** offers to
+bring it back in line. Sale prices are separate (chapter 3).
 
-![Price](assets/merchant-guide/01-12-price.webp)
-
-![Price saved](assets/merchant-guide/01-13-price-saved.webp)
+![Price for every size](assets/merchant-guide/01-12-price.webp)
 
 ### 1.9 Cost price (for profit in Analytics)
 
@@ -840,42 +847,45 @@ price at checkout.
 
 ---
 
-## 6. Stock
+## 6. Inventory (stock)
 
 **When:** new stock arrives, a count is wrong, a size sells out.\
 **Who:** Staff and above.
 
-### 6.1 Three numbers: in stock, reserved, available
+### 6.1 The Inventory page
 
-| Number        | Means                                                                         |
-| ------------- | ----------------------------------------------------------------------------- |
-| **In stock**  | Pieces on the shelf (Medusa calls it Stocked quantity).                       |
-| **Reserved**  | Pieces promised to orders that are placed but **not yet fulfilled** (packed). |
-| **Available** | In stock minus reserved — what the website can still sell.                    |
+Sidebar **Inventory** (1). One table: a row for every garment and colour, a
+column for every size, and in each a box with the number **in stock**.
+Find one by name, or narrow the list by **Category**, **Type** or **Tag**
+(2); **Clear filters** shows everything again. **Running low** (3 or
+fewer left) and **Sold out** (3) show only those. These always look through
+every product, not just the page on screen; 20 products show per page, with
+**Next** and **Prev** at the bottom.
 
-The website sells only what is **available**. Worked example from the
-staging shop: Cable Knit Turtleneck, size S — in stock 20, reserved 3
-(three orders not packed yet), available 17. Size M shows 19 in stock
-because one order was already fulfilled (6.3).
+Under each box (4): **in orders** — pieces already sold but not yet shipped
+— and how many are **left** to sell. The website sells only what is left.
+Worked example: Cable Knit Turtleneck, size L — 45 in stock, 6 in
+orders, 39 left.
 
-![Inventory](assets/merchant-guide/05-00-inventory-list.webp)
-
-![One size](assets/merchant-guide/05-04-inventory-item.webp)
+![The Inventory page](assets/merchant-guide/05-10-stock-page.webp)
 
 ### 6.2 Changing a count
 
-From the product: **Variants** → the size's **⋯** → **Edit stock** → type
-the new count → **Save**. (From the **Inventory** page the same box opens
-from each row.)
+Type the new number **in stock** in the box (1) — not what is left;
+the shop takes the orders off by itself. Then, under the table (2):
+**Save** puts it on the website; **Undo** puts the boxes back. Change as
+many boxes as you like, then Save once. A box cannot go below what is in
+orders: those pieces are already sold.
 
-![Edit stock](assets/merchant-guide/05-01-edit-stock-menu.webp)
+![Change a count, then Save](assets/merchant-guide/05-11-stock-save.webp)
 
-![Stock grid](assets/merchant-guide/05-02-stock-grid.webp)
+The same boxes are on each product's own page, in the **Sizes and stock**
+box (1), next to each size's photo, SKU and price.
 
-![Saved](assets/merchant-guide/05-03-stock-saved.webp)
+![Sizes and stock on the product page](assets/merchant-guide/05-12-product-stock.webp)
 
-Type the number **on the shelf** — do not subtract reserved pieces
-yourself; Medusa does that.
+Every size is always counted: when it reaches 0 the website shows it
+crossed out as sold out, and nobody can buy it.
 
 ### 6.3 When stock really goes down
 
@@ -997,16 +1007,26 @@ ordered — **Size: S** — rather than a bare "S".
 **When:** someone orders on Instagram, Facebook or WhatsApp. Type the order
 in so stock, sales and Analytics include it.
 
-Draft orders have **no sidebar entry**: go to
-`https://tunewear-admin.<domain>/greenroom/draft-orders`.
+Sidebar **Orders → Drafts** (1) → **Create** (2). The list shows each draft's
+customer, phone, where it came from and its total.
 
 ![Draft orders](assets/merchant-guide/06-16-drafts.webp)
 
-1. **Create** → the customer (search, or new: name, email, phone) and the
-   address. **Postal code is optional** — Bangladeshi addresses go by
-   thana.
+1. **Order came from** (1): **Facebook DM**, **Insta DM** or the website.
+   Then the **Customer** (2) if they have bought before, or just their
+   **Email**. Then the **delivery address** (3): name, address, area /
+   thana, **District** and **Phone**. The phone is needed: every order gets
+   a call before packing. Bangladesh and the billing address are filled in
+   for you. **Save** (4).
 
    ![Draft form](assets/merchant-guide/06-17-draft-form.webp)
+
+   Choosing a customer (1) fills in their name, address, district and
+   phone (2) by itself — from their saved address, or else their last
+   order. A note at the top says where it came from. Check it with the
+   customer and change anything that is different before you save.
+
+   ![The customer's details filled in](assets/merchant-guide/06-17b-draft-customer-filled.webp)
 
 2. **Items** → **Edit** → **+** → **Add items** → pick the size → **Save**.
 
@@ -1020,14 +1040,17 @@ Draft orders have **no sidebar entry**: go to
 
    ![Save](assets/merchant-guide/06-22-draft-items-save.webp)
 
-3. **Shipping** → add the delivery that matches the address (Inside Dhaka
-   for the Dhaka district) → **Save**.
+3. **Delivery** → **Add delivery charge** (1).
 
-   ![Add shipping](assets/merchant-guide/06-23-draft-add-shipping.webp)
+   ![Add delivery charge](assets/merchant-guide/06-23-draft-add-shipping.webp)
 
-   ![Option](assets/merchant-guide/06-24-draft-shipping-option.webp)
+   Pick **Inside Dhaka** or **Outside Dhaka** (1) — Inside Dhaka for the
+   Dhaka district. **Different amount** (2) only if this order's delivery
+   costs something else. **Add** (3).
 
-   ![Add](assets/merchant-guide/06-25-draft-shipping-add.webp)
+   ![Delivery charge](assets/merchant-guide/06-24-draft-shipping-option.webp)
+
+   Then **Save** (1) on the Delivery page.
 
    ![Save](assets/merchant-guide/06-26-draft-shipping-save.webp)
 
