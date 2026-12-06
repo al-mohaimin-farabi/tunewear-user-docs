@@ -24,7 +24,7 @@ _who_ may use it, then the clicks, with a worked example.
 11. The website's words and photos (Payload), and the photo guide — the right size and shape for every photo
 12. Staff and roles
 13. Store settings
-14. Analytics, and the visitor report
+14. Analytics
 15. Glossary
 
 ---
@@ -34,13 +34,12 @@ _who_ may use it, then the clicks, with a worked example.
 ### The two admins
 
 The shop has **two separate admin panels**, each with its own address and
-login, plus a visitor report (its own login too) you open from the first.
+login.
 
 | Admin              | Address                                          | Holds                                                              |
 | ------------------ | ------------------------------------------------ | ------------------------------------------------------------------ |
 | **Medusa**         | `https://tunewear-admin.<domain>/greenroom`      | Products, categories, prices, stock, orders, customers, staff      |
 | **Payload**        | `https://tunewear.<domain>/admin`                | The words and photos on the pages: home, about, footer, FAQ…       |
-| **Visitor report** | Medusa → **Analytics** → **Open visitor report** | Who visited, from where, and what they did — your own login (14.2) |
 
 > The Medusa address ends in **`/greenroom`**, not `/app`. `/app` shows a
 > "not found" page.
@@ -70,7 +69,7 @@ orders you type in from messages — are under **Orders → Drafts** (7.4).
 | Home page hero, the Men/Women/Sale cards, section headings  | Payload | **Pages → Home**                                           |
 | The Men or Women page's hero and text                       | Payload | **Pages → Men** / **Pages → Women**                        |
 | Sale page (masthead, Mix & Match photo, offer strip)        | Payload | **Pages → Sale**                                           |
-| About, Contact, FAQ, and pages you add (Shipping, Returns…) | Payload | **Pages → About, Contact, FAQ & more**                     |
+| About, Contact, FAQ, and pages you add (Shipping, Returns…) | Payload | **Pages → About us / FAQ / Contact / Shipping…**           |
 | Footer, the trust strip, the scrolling marquee              | Payload | **Site content → Footer / Trust Bar / Announcement strip** |
 
 ---
@@ -1460,7 +1459,7 @@ everything else). Medusa's roles do not apply here.
 | **Pages → Men**, **Women**             | Each aisle's hero and text (the category tiles are Medusa's, chapter 2)                          |
 | **Pages → Sale**                       | Masthead, Mix & Match photo, the prepaid-offer strip (strip on/off, countdown on/off, end date)  |
 | **Pages → New arrivals**, **Shop all** | Page headings                                                                                    |
-| **Pages → About, Contact, FAQ & more** | About, Contact, FAQ, Shipping, Returns, Size guide, Privacy policy, your pages                   |
+| **Pages → About us, FAQ, Contact…**    | One link per page: About us, FAQ, Contact, Shipping, Returns, Size guide, Privacy policy, yours  |
 | **Site content → Footer**              | Footer columns and links, the newsletter box on/off                                              |
 | **Site content → Trust Bar**           | The reassurance strip (delivery, returns, secure payment)                                        |
 | **Site content → Announcement strip**  | The scrolling words under the header — one list for home, one for other pages                    |
@@ -1473,7 +1472,7 @@ sale price list (3.2).
 
 Example — the Home page: open **Pages → Home**, change a heading, **Save**.
 
-![About, Contact, FAQ & more](assets/merchant-guide/11-01-pages-list.webp)
+![The Pages section](assets/merchant-guide/11-01-pages-list.webp)
 
 ![Home tabs](assets/merchant-guide/10-02-home-tabs.webp)
 
@@ -1501,7 +1500,7 @@ is live within seconds of **Save**.
 
 ### 11.3 The FAQ
 
-**Pages → About, Contact, FAQ & more → FAQ** → the FAQ block → one row per
+**Pages → FAQ** → the FAQ block → one row per
 question: **Question** (1), **Topic** (2), **Answer** → **Save**.
 
 - **Topic** groups questions under headings. One topic only = a plain list.
@@ -1523,7 +1522,7 @@ directly.
 
 ### 11.5 Adding a page (Shipping, Returns, Size guide…)
 
-**Pages → About, Contact, FAQ & more → Create New** → **Title** (1, only
+**Pages → + Add a page** → **Title** (1, only
 shown in this list), **Slug** (2, the address: `shipping` → `/shipping`)
 → **Add Block** (3) → **Save**. Then link it from **Site content →
 Footer**. Addresses the site already uses (`men`, `sale`, `checkout`…) are
@@ -1555,7 +1554,7 @@ heading, because the charts themselves are edited in Medusa.
 
 ### 11.6 Privacy policy
 
-**Pages → About, Contact, FAQ & more → Privacy policy** (`/privacy-policy`,
+**Pages → Privacy policy** (`/privacy-policy`,
 linked from the footer). It arrives as a draft written from how the site
 works. Replace every part in **[square brackets]** — business name and
 address, courier, how long you keep records, your WhatsApp and email —
@@ -1837,7 +1836,7 @@ when — in plain sentences. Super Admin, or a Trusted Admin.
 
 ---
 
-## 14. Analytics, and the visitor report
+## 14. Analytics
 
 ### 14.1 Analytics (in Medusa)
 
@@ -1854,43 +1853,6 @@ Below them: the revenue trend, orders per day, best sellers (with stock
 left) and revenue by product.
 
 ![Analytics](assets/merchant-guide/14-01-analytics.webp)
-
-### 14.2 Visitors and what they did
-
-On the **Analytics** page, top right: **Open visitor report**. It opens in
-a new tab and asks for **your visitor-report login** — a username and
-password your developer gives you, separate from this admin. (If the page
-says "Visitor report not set up yet", ask your developer.)
-
-**The very first time**, after logging in you land on an empty
-**Websites** page. Come back to this tab and press **Open visitor report**
-again — it now goes straight to TuneWear, and it will every time after,
-because your browser stays logged in.
-
-Your login can only look: nothing you click there changes the shop or its
-settings. The menu on the left has many pages; these three are the ones
-worth knowing:
-
-| Page         | Shows                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------ |
-| **Overview** | Visitors, the pages they read, where they came from (Facebook, Google…), and their country |
-| **Events**   | What shoppers did: **Added to bag** (which garment and size) and **Order placed**          |
-| **Realtime** | Who is on the shop right now                                                               |
-
-There is no money in the visitor report on purpose: sales, order values
-and profit are all in **Analytics** (14.1). Its **Revenue** page stays
-empty — that is expected.
-
-Pick the period at the top right, as in Analytics.
-
-> **Why are the two order counts a little different?** Analytics (14.1)
-> counts every order in the shop. The visitor report counts orders placed
-> on the website by shoppers who have not blocked tracking, so it is a
-> little lower — and it never includes DM orders typed in by you (7.4).
-> Analytics is the true count; use the visitor report to see **where**
-> shoppers come from and **what** they look at.
-
-![Visitor report](assets/merchant-guide/14-02-umami.webp)
 
 ---
 
