@@ -8,6 +8,8 @@ change reaches the website by itself, most within seconds.
 **How each section is laid out:** _when_ you would use it, _what_ it does,
 _who_ may use it, then the clicks, with a worked example.
 
+> **Notice (M52, 2026-12-15).** The old website editor (Payload) has been removed. Wherever this guide says Payload, "Site content", a Payload login or the shop's `/admin` address, it describes the old editor, which no longer exists. The new editor is in the Medusa admin: **Pages**, **Media library** and **Site settings**. Chapter 11 and every mention of Payload are being rewritten.
+
 ## Contents
 
 0. Getting started — the two admins, logging in, the sidebar
@@ -21,7 +23,7 @@ _who_ may use it, then the clicks, with a worked example.
 8. Customers and password resets
 9. Shop claims — what the site says about the business
 10. Sales channels
-11. The website's words and photos (Payload), and the photo guide — the right size and shape for every photo
+11. The website's words and photos (Payload, the old editor: being rewritten), and the photo guide — the right size and shape for every photo; 11.10 the Photos and videos library for the new page editor
 12. Staff and roles
 13. Store settings
 14. Analytics
@@ -41,6 +43,8 @@ login.
 | **Medusa**         | `https://tunewear-admin.<domain>/greenroom`      | Products, categories, prices, stock, orders, customers, staff      |
 | **Payload**        | `https://tunewear.<domain>/admin`                | The words and photos on the pages: home, about, footer, FAQ…       |
 
+> **Notice (M52, 2026-12-15).** The **Payload** row is out of date: that panel was removed. There is one admin panel now, Medusa's, and the website's words and photos are edited in it (**Pages**, **Media library**, **Site settings**). This section is being rewritten.
+
 > The Medusa address ends in **`/greenroom`**, not `/app`. `/app` shows a
 > "not found" page.
 
@@ -57,6 +61,8 @@ example, has no Price Lists, Promotions or Analytics. **Draft orders** —
 orders you type in from messages — are under **Orders → Drafts** (7.4).
 
 ### Where each thing is edited
+
+> **Notice (M52, 2026-12-15).** Every row marked **Payload** below is out of date: those things are now edited in the Medusa admin, under **Pages**, **Media library** and **Site settings**. This table is being rewritten.
 
 | I want to change…                                           | Admin   | Go to                                                      |
 | ----------------------------------------------------------- | ------- | ---------------------------------------------------------- |
@@ -193,8 +199,8 @@ change a count later, use the **Inventory** page (chapter 6) or the
 
 **Extra details** (optional): **Fit** and **Fabric weight (GSM)** — the
 Fit and GSM rows under the description — and **Cost price**, what one piece
-costs you (never shown to shoppers; Analytics uses it for real profit,
-1.9). All three can be filled in later on the product page too.
+costs you (never shown to shoppers; used only for the profit figure in
+Analytics, 1.9). All three can be filled in later on the product page too.
 
 **Complete the look** (optional, 1) — up to two other products shown under
 this one; search and click (more in 1.12). Then **Save as draft** (2) — not
@@ -263,8 +269,10 @@ bring it back in line. Sale prices are separate (chapter 3).
 ### 1.9 Cost price (for profit in Analytics)
 
 What the garment costs you, per piece. Never shown to shoppers; Analytics
-uses it to show real profit. Leave it empty if you do not know it — empty
+uses it to show profit. Leave it empty if you do not know it — empty
 means "unknown", never zero.
+
+> **Notice (2026-12-15).** You can now also set the cost price (and the selling price) for many products at once on the **Prices and costs** page: use the **Prices and costs** button at the top of the Products list, or **Add cost prices** on the Analytics Profit box. The cost is copied onto each order when it is placed, so changing a cost later does not change the profit of orders already placed. Profit is worked out only from products that have a cost price. The two screenshots below show the old way and are out of date.
 
 ![Cost](assets/merchant-guide/01-26-cost.webp)
 
@@ -534,6 +542,8 @@ category a different one, and the Size guide and the product pages change
 together within seconds. There is nothing to copy into Payload; the words
 above the charts are edited in Payload → **Size guide** (11.5).
 
+> **Notice (M52, 2026-12-15).** Payload was removed; the words above the charts are now edited in the page editor (**Pages**).
+
 ![Size charts](assets/merchant-guide/03-01-size-charts-page.webp)
 
 ![New chart](assets/merchant-guide/03-02-new-chart.webp)
@@ -558,6 +568,9 @@ above.
 **When:** a sale ("Eid sale — 20% off the logo tee"), or a special price
 for a group of customers (wholesale).\
 **Who:** Admin and above.
+
+> For a plain "percent off" sale, use **Sale campaigns** (3.4) instead: it needs no
+> prices typed.
 
 A **price list** holds different prices for some products. While it is
 active, the shop shows those prices — a sale price shows the normal price
@@ -601,6 +614,8 @@ Sidebar **Price Lists** → **Create**.
 
 #### Make the shop show it — Publish changes
 
+> **Out of date (2026-12-12):** Price Lists and its Publish changes button are gone from the admin (M53a, ADR-160). Sales are made on **Sale campaigns** and reach the shop by themselves. This section is rewritten in the user-docs overhaul.
+
 **Price lists are the one change that does not reach the shop by itself.**
 After creating, editing or ending a price list, press **Publish changes**
 on the Price Lists page. Worked example: a sale price of ৳990 on the logo
@@ -622,15 +637,51 @@ Once published, every product in an active **Sale** list:
 - is listed in the **Best deals for you** row on the **Sale** page (and the
   best-deals row in the home page's sale section);
 - is found by the **On sale** tick, the first box in the filter on every
-  shop page — Shop all, Men, Women, each category, New arrivals.
+  shop page — The Collection, Men, Women, each category, New arrivals.
 
-**View all** beside the Sale page's row opens **Shop all** with **On sale**
+**View all** beside the Sale page's row opens **The Collection** with **On sale**
 already ticked: every product on sale, ready to narrow by size, colour or
 price.
 
 You never pick the Sale page's products by hand — the price lists decide
-them. With no sale running, the row shows an empty shelf. An **Override**
-list has no sale look (3.2), so its products are not listed there.
+them. An **Override** list has no sale look (3.2), so its products are not
+listed there.
+
+#### The sale numbers come from the prices — and the Sale disappears by itself
+
+You do not type the sale percent anywhere. The shop works it out from the
+real prices of the products that are on sale:
+
+- The gold tag and the big line on the Sale masthead say **Up to 26% off**
+  when the discounts differ (26% is the deepest one), and **Flat 20% off**
+  when every product on sale has the same percent. Change a price list,
+  press **Publish changes**, and the numbers follow.
+- On the home page the masthead's gold button is **Shop the sale**; on the
+  Sale page it is **See all deals**, which opens **The Collection** with
+  **On sale** ticked. **Shop men** and **Shop women** sit beside it.
+- **When no product is discounted** (no active price list, or every one has
+  ended or is a Draft), the Sale link leaves the menu, the footer and the
+  search shortcuts, and the Sale card, masthead, deals row and offer strip
+  leave the home page. The Sale address still opens, with a friendly "No sale
+  right now" page that points to New arrivals and The Collection; search
+  engines are told to ignore it until a sale returns. Nothing to switch off
+  or on. **Timing:** press **Publish changes** and it happens within seconds.
+  A **Sale campaign** (3.4) that starts or ends **by its own dates** flips
+  on the shop within about a minute, with nothing to press. A **hand-made
+  price list** (3.2) with start or end dates is only picked up by the website
+  within about an hour (the shop refreshes its prices hourly), so the Sale link
+  can stay up for up to an hour after such a sale ended, and a scheduled one can
+  take up to an hour to appear; press **Publish changes** at the start or end
+  time to make it exact.
+- **The countdown** counts down to the **end of the sale itself**: the latest
+  end date among the sales running now (a Sale campaign's **Ends**, or a price
+  list's expiry date). It appears when **Pages → Sale → Prepaid offer strip**
+  has **Show the countdown** ticked **and** the sale has an end date still
+  ahead. If any running sale has no end date, or nothing is on sale, there is
+  no countdown. The old "end date" box in Pages → Sale is no longer used.
+  When the end passes the countdown removes itself from the page.
+- **The Collection** (every product on one page) is in the main menu as
+  **Shop**, on the computer and in the phone menu.
 
 #### Change, extend, end, or delete a sale
 
@@ -661,6 +712,76 @@ After any of these, press **Publish changes**.
 - **Override:** for the customers it covers, it simply replaces the normal
   price — even if it is higher. Use it deliberately (a wholesale price).
 - Two sales on the same product: the lower one wins.
+
+### 3.4 Sale campaigns — a percent off, in one form
+
+**When:** "20% off all the Sweaters this weekend", "Eid sale: 15% off
+everything until Friday".\
+**Who:** Admin and above. Staff see a message and cannot start sales.\
+**Where:** the **Sale campaigns** item in the left menu.
+
+This is the quick way to run a sale. You do not type prices: you say how much
+off and for which products, check the preview, and press one button. (3.2 is
+still there for special cases, like a wholesale price list.)
+
+> Screenshots for this section are **to reshoot**: the page is new.
+
+#### Start a sale
+
+1. Open **Sale campaigns** in the left menu.
+2. **Name**: only you see it ("Eid sale").
+3. **Percent off**: a whole number from 1 to 90. Prices are rounded to the
+   nearest whole taka.
+4. **Applies to**, pick one:
+   - **Everything in the shop**
+   - **One category**, then choose the category
+   - **Men** or **Women**, which includes unisex pieces because they show on
+     both pages
+   - **Picked products**: search by name and press **Add**
+5. **Starts** and **Ends** are both optional. Empty start: the sale begins as
+   soon as you press the button. Empty end: it runs until you end it. Press
+   **Clear** to empty one.
+6. Read the **Preview**: each product, its normal price, its sale price and
+   the percent off, and above it how many products and sizes will be on sale.
+   Sizes that are left out are explained (for example, a size that already has
+   a lower price from another sale).
+7. Press **Start this sale**, or **Schedule this sale** when you chose a start
+   time in the future. A box repeats what will happen; confirm it.
+
+The shop shows the sale within a minute of its start time. You do not press
+anything else, and you do not need **Publish changes**.
+
+#### Your sales
+
+The table lists every sale, newest first:
+
+| Status        | What it means                       | What you can do          |
+| ------------- | ----------------------------------- | ------------------------ |
+| **Scheduled** | Starts later; shoppers see nothing  | **Change** or **Cancel** |
+| **Live**      | On the shop now                     | **End this sale now**    |
+| **Ended**     | Finished; kept so you can look back | Nothing: it is history   |
+
+**End this sale now** asks you to confirm and then puts prices back to normal
+on the shop within a minute.
+
+#### Good to know
+
+- Two sales cannot run at the same time on the same product. If you try, the
+  page says which sale is in the way: end or cancel that one first, or pick
+  other products or dates.
+- A sale made by hand in **Price lists** (3.2) keeps working. If it already has
+  a lower price for a size, the shop charges the lower price, and the preview
+  says that size is left out.
+- **Sale prices are fixed when you start or schedule the sale.** If you change
+  a product's normal price during the sale, the sale price does not move, so
+  the discount gets deeper or shallower. A size or product you add later is not
+  in the sale. To include them, end the sale and start a new one.
+- Each sale you make here also appears in **Price Lists**. Look, but do not
+  edit it there: change, end or cancel it from **Sale campaigns**, or the page
+  and the shop can disagree.
+- The countdown on the Sale page counts to the end date of the sale (3.2).
+- If the shop could not be told about a start or an end (for example the
+  website was restarting), the page tries again every minute until it works.
 
 ---
 
@@ -798,6 +919,8 @@ order is charged exactly that. Change a price here and checkout shows the
 new one straight away — no code, no deploy. The website's **Shipping**
 page lists the same deliveries and prices, read from here, so it changes
 too within a few seconds; there is nothing to edit in Payload.
+
+> **Notice (M52, 2026-12-15).** Payload was removed; the Shipping page's words are now edited in the page editor (**Pages**).
 
 > **Only change prices — never add or delete a delivery.** Checkout picks
 > the delivery by a hidden setting, not by its name, so a second delivery
@@ -1082,7 +1205,7 @@ for either. Ask an Admin, or your developer if Staff should be allowed.
 | ----- | --------------------------------- | ----------------------- |
 | 7.6.1 | Open the newest order             | Yes                     |
 | 7.6.2 | See how it was paid               | Yes                     |
-| 7.6.3 | Call first: fake order check      | Yes                     |
+| 7.6.3 | Call first (no system check now)  | Yes                     |
 | 7.6.4 | Pack, ship, deliver, take payment | Yes                     |
 | 7.6.5 | Cancel                            | Only if it is not going |
 | 7.6.6 | A customer sends something back   | Only for a return       |
@@ -1121,6 +1244,8 @@ An online order only appears here **after** SSLCommerz has confirmed the
 money, so an online order you can see is a paid one.
 
 #### 7.6.3 Call the customer first: the fraud / fake order check
+
+> **Notice (2026-12-15).** The fake order check is removed. There is no **Fraud / fake order check** column on the Orders list and no such box on the order page any more, so the table, the box and the buttons below no longer exist (**Suspicious**, **Verified**, **Customer confirmed**, **No answer**). Calling the customer before you pack the order is still a good habit, but you do it by hand now and nothing records it. This section is being rewritten.
 
 **Every order gets a phone call before it is packed.** A fake order is one
 nobody meant to receive: a made-up address, a prank, or someone who will
@@ -1285,6 +1410,11 @@ Send the money first, then record it:
 | Online (card, bKash, Nagad)         | In the **SSLCommerz merchant panel** — find it by its amount and date. |
 | Cash on Delivery (already captured) | By bKash, Nagad or cash, the way you agreed with the customer.         |
 
+When an online payment is refunded (or its paid order is cancelled), the
+bell at the top right shows **Refund this online payment in the SSLCommerz
+merchant panel**, with the order and the amount. That is your reminder: the
+shop cannot send the money itself.
+
 Then:
 
 1. Order page → **Refund ৳…** (1), under the order totals. It appears
@@ -1325,6 +1455,11 @@ payment up in the SSLCommerz merchant panel. If SSLCommerz shows it paid
 and there is no order here, refund it there or type the order in as a
 Draft order (7.4) — tell your developer either way, because it should not
 happen.
+
+You will usually be told first: the bell shows **A payment arrived with no
+matching order: check SSLCommerz**, with the transaction number and the
+amount when the shop knows them. Search that number in the SSLCommerz panel,
+then refund it there or enter the order by hand as above.
 
 #### 7.6.8 The reason lists
 
@@ -1433,6 +1568,8 @@ all three by itself. There is **no Facebook or Instagram shop connected**.
 
 ## 11. The website's words and photos (Payload)
 
+> **Notice (M52, 2026-12-15).** This chapter describes the old website editor (Payload), which has been removed. The new editor is in the Medusa admin (**Pages**, **Media library**, **Site settings**). This chapter is being rewritten.
+
 **Where:** `https://tunewear.<domain>/admin` — a different login from
 Medusa.\
 **Who:** anyone with a Payload login. Payload has its own two roles:
@@ -1457,10 +1594,10 @@ everything else). Medusa's roles do not apply here.
 | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **Pages → Home**                       | Hero, the Men / Women / Sale cards, the sale section on/off, section headings, brand story       |
 | **Pages → Men**, **Women**             | Each aisle's hero and text (the category tiles are Medusa's, chapter 2)                          |
-| **Pages → Sale**                       | Masthead, Mix & Match photo, the prepaid-offer strip (strip on/off, countdown on/off, end date)  |
-| **Pages → New arrivals**, **Shop all** | Page headings                                                                                    |
+| **Pages → Sale**                       | Masthead wording and photo, Mix & Match photo, the prepaid-offer strip (strip on/off, countdown on/off; the countdown's end comes from the sale itself). The sale percent is not typed here: it comes from the prices (3.2) |
+| **Pages → New arrivals**, **The Collection** | Page headings                                                                              |
 | **Pages → About us, FAQ, Contact…**    | One link per page: About us, FAQ, Contact, Shipping, Returns, Size guide, Privacy policy, yours  |
-| **Site content → Footer**              | Footer columns and links, the newsletter box on/off                                              |
+| **Site content → Footer**              | The line under the shop name, the four column headings and the last line                                              |
 | **Site content → Trust Bar**           | The reassurance strip (delivery, returns, secure payment)                                        |
 | **Site content → Announcement strip**  | The scrolling words under the header — one list for home, one for other pages                    |
 | **Media**                              | Every uploaded photo and video, with a focal point for photos (what stays in frame when cropped) |
@@ -1496,7 +1633,11 @@ you typed is kept while hidden; nothing has to be retyped.
 | The sale section on the home page (Sale masthead, best-deals row, strip) | **Pages → Home** → **Sale section**        | **Show the sale section** |
 
 The last one only changes the home page; `/sale` itself stays. The change
-is live within seconds of **Save**.
+is live within seconds of **Save**. The countdown also needs the **sale to have an end date**
+that is still ahead, or it stays hidden. (The countdown's end now comes from
+the sale itself, not from a date typed here.) When nothing is discounted the shop
+hides every sale link by itself (3.2); these switches are for hiding a sale
+that is running.
 
 ### 11.3 The FAQ
 
@@ -1663,9 +1804,11 @@ the garment and every trimmed version stays centred on that.
 
 **Where the focal point is used.** It works for the **home page hero**,
 the **Men and Women page heroes**, the **Men / Women / Sale cards**, the
-**Mix & Match** photo, and the **Section (columns)**, **Hero**,
-**Photograph**, **Photo slider**, **Photo grid** and **Image Text** blocks.
-It does **not** work for the **Sale banner**, the **Brand story**, product
+**Mix & Match** photo, the **Brand story** photo, and the **Section
+(columns)**, **Hero**, **Photograph**, **Photo slider**, **Photo grid** and
+**Image Text** blocks. The Brand story photo also reads its description
+from **Media** as alt text for screen readers.
+It does **not** work for the **Sale banner**, product
 photos or category tiles: those are framed by hand or managed in Medusa
 and always trim from the middle, so crop those photos to shape before you
 upload.
@@ -1765,6 +1908,144 @@ deleted there.
 
 ---
 
+### 11.10 The Photos and videos library (for the new page editor)
+
+**When you need this:** when you build a page in the new page editor
+(**Pages** in the sidebar) and it needs a photo, or when you want to fix a
+photo's description, its crop, or swap it for a better one. This is a
+separate library from the Payload **Media** described above; photos do not
+move between the two on their own.
+
+**Who may use it:** Admin and Super Admin can add, change, replace and
+delete. Staff can open the library and look, nothing more.
+
+**What it does for you**
+
+- You can upload a photo straight from your phone, up to 15 MB. You do not
+  need to shrink it first. The shop turns it the right way up, makes it the
+  right size, and **removes hidden details such as the place it was taken**.
+- Every photo has a **description** (for example: _Two men in black polo
+  shirts_). It is optional, but good for search engines (SEO): it is read
+  aloud to people who cannot see the photo, and shown if the picture does
+  not load. If you leave it empty, the file name is used instead (for
+  example `summer-drop-01.jpg` becomes _summer drop 01_).
+- You choose the part of the photo that must always stay in view (a face,
+  a garment). The shop crops photos to many shapes; it follows that point.
+- A photo is stored once and used on as many pages as you like. Change it
+  here and every page that uses it follows.
+
+**Add photos or videos (one button for both)**
+
+1. In the sidebar, open **Photos and videos** (called **Photo library** before videos were added).
+2. Press **Add photos or videos**, then drop files into the box or press
+   **Choose files**. You can choose several, photos and videos mixed. You do
+   not say which is which: the shop works it out from the file itself, and each
+   row says "Photo" or "Video, will be prepared after upload".
+3. Under each file you see a preview with a target on it. **Click the part
+   that must always stay in view** (a face, a garment); for a video it is the
+   part that matters most on a phone, because the phone version is taller and
+   narrower and the sides are cut off. Leave it in the middle if unsure.
+4. If you like, write each file's description (optional, good for SEO). You
+   can press **Upload** without one: the file name is used instead.
+5. Press **Upload**. Each file shows a bar while it is sent. When everything
+   went through, the window closes by itself and the new items are at the top
+   of the library. If the shop cannot take one, the window stays open and the
+   reason is written under that file in plain words (for example, that it is
+   an iPhone HEIC photo and how to send it as a JPG). The files that already
+   went through are not sent again.
+
+**Photos the shop will not take:** anything that is not a JPG, PNG or WebP
+picture, SVG drawings (they can carry hidden code), iPhone HEIC photos,
+damaged or cut-off files, and absurdly large pictures. The message tells
+you what to do instead.
+
+**Change the crop or the description**
+
+1. Open the photo (click its row).
+2. **Click the part of the photo that must stay in view.** Three small
+   previews underneath (wide banner, square, tall) show what each shape will
+   show. Press **Centre it** to start again.
+3. Edit the description if you like (clear it to go back to the file name),
+   then **Save changes**. The window closes by itself and you are back on
+   the library. A small note under the box tells you when no description
+   is set and the file name is being used.
+
+Pages that use the photo pick up the change; the shop may take up to an
+hour to show it. If the shop could not be told at once, you are told.
+
+**Replace file:** to swap the picture for a better one without touching
+any page, open the photo, press **Replace file** and choose the new
+picture. The new picture takes the old one's place on every page that uses
+it, and the old picture is deleted. The description and focal point stay,
+so check them afterwards.
+
+**Delete:** a photo that a page still uses cannot be deleted. The photo's
+panel lists those pages (click one to open it), and **Delete** stays grey.
+Take the photo off those pages first, or use **Replace file** instead. A
+photo no page uses can be deleted; it is gone for good.
+
+**Category tile photos:** the photo on a category's tile (on the Men and Women
+pages) is chosen here too. Open **Products, Categories**, open the category and
+find **Tile photograph**: press **Choose a photo**, pick one from the library
+(or add a new one on the spot) and it shows at once, cropped the way the shop
+will crop it. To move the crop, open the photo in the **Photo library** and
+click the part that must stay in view. A category that still has an older photo
+link shows it as "Old photo link" and keeps working; pressing **Replace with a
+library photo** puts a library photo in its place (the old link stays saved and
+comes back if you press **Remove photo** later). With no photo at all, the five
+original categories show the shop's own photo and any other category shows a
+plain tile. The photo's panel in the library lists the category by name under
+"Where this photo is used", so you can see what a change will touch.
+
+**Product photos** are not in the Photo library: add and change them on each
+product's own page, as before.
+
+**Videos (the same screen, now called Photos and videos)**
+
+The sidebar entry and the screen are now called **Photos and videos**, with
+buttons **All**, **Photos** and **Videos** above the pictures to show one kind.
+
+1. Add a video with the same **Add photos or videos** button as for photos.
+   Choose it straight from your phone (MP4 or MOV, up to 30 seconds and
+   300 MB). You do not need to shrink it.
+2. Describe it in a few words (optional, good for SEO, as for photos).
+3. Click **which part of the video matters most on a phone** on its preview
+   (if your browser cannot show a preview, the grey box works the same). The
+   phone version is taller and narrower, so the sides are cut off. Leave it in
+   the middle if unsure.
+4. Press **Upload** and keep the window open until the bar is full; it then
+   closes by itself.
+
+The shop now gets the video ready, which takes a few minutes. It makes a
+version for computers and a taller one for phones, takes a still picture to
+show before the video plays, and **removes hidden details such as where it was
+filmed**. The video plays **without sound**. The card shows "Getting it ready
+for the shop..." with a bar that moves by itself, then the still picture with
+the length (for example 0:23) when it is ready.
+
+**If it fails**, the card says "Could not be prepared" and says why in plain
+words (for example: longer than 30 seconds, or a format the shop cannot read).
+Fix it as the message says and add the video again. A video that has been
+"getting ready" for over an hour is marked as failed by the shop for you.
+
+**A page with a video that is not ready cannot go live.** Pressing Publish
+tells you which video is still being prepared and how far it is, or why it
+failed. Wait until it is ready, or choose another video, then publish again.
+
+You cannot replace a video's file. To change one, add the new video and choose
+it where the old one was used; delete the old one once nothing uses it. A video
+that is still being prepared cannot be deleted. The phone version is cut from
+the part you chose when adding, so to change that part, add the video again.
+
+**In the page editor:** the Hero block's **Photo** field shows the chosen
+photo cropped the way the shop will show it. Press **Choose a photo**, pick
+one from the library (or add a new one on the spot), and **Remove photo** to
+clear it. A block with no photo says so in the editor. If a photo was
+deleted from the library, the block says that too, and shows no photo on the
+shop until you choose another.
+
+---
+
 ## 12. Staff and roles
 
 **Who:** Super Admin only.
@@ -1842,12 +2123,14 @@ when — in plain sentences. Super Admin, or a Trusted Admin.
 
 Sidebar **Analytics** (Admin and above). Pick the period at the top right.
 
+> **Notice (2026-12-15).** The **Open visitor report** link is gone: the shop no longer measures visitors. **Profit** is worked out only from products that have a cost price, and the box says how much of your sales that covers. A new **Sales** section lists your best sales of the period (orders, pieces, revenue, discount given) and counts only orders placed after the shop started recording them; a sale's own page has a **Results** box too. This chapter is being rewritten.
+
 | Number                  | Means                                                                                  |
 | ----------------------- | -------------------------------------------------------------------------------------- |
 | **Orders**              | Orders placed in the period                                                            |
 | **Revenue**             | What those orders came to                                                              |
 | **Average order value** | Revenue divided by orders                                                              |
-| **Profit**              | Revenue minus cost price — only for products with a cost price (1.9); it says how many |
+| **Profit**              | Revenue minus cost price — only for products with a cost price (1.9); it says how much of your sales that covers |
 
 Below them: the revenue trend, orders per day, best sellers (with stock
 left) and revenue by product.
@@ -1877,4 +2160,4 @@ left) and revenue by product.
 | **Sales channel**   | Where products are sold — here only the website.                    |
 | **Trusted admin**   | An Admin allowed to see the audit log and make reset links.         |
 | **Publish changes** | The button that sends price-list changes to the website.            |
-| **Live Preview**    | Payload's side-by-side view of the real page, refreshed on Save.    |
+| **Live Preview**    | Payload's side-by-side view of the real page, refreshed on Save (removed with Payload). |
