@@ -1,2163 +1,4560 @@
 # Running TuneWear — the admin guide
 
-For whoever runs the shop day to day. Every screenshot was taken on the
-real admin (staging, September 2026; 1.2–1.5, the Add product page, and 7.6 on a demo order, October 2026; the photo guide, 11.7, from the live site). The gold rings and numbers show what
-to click, in order. Nothing here needs a terminal, code or a deploy: every
-change reaches the website by itself, most within seconds.
+This guide is for the person who runs the shop. You do not need to know
+anything about computers beyond opening a web page, typing and clicking.
 
-**How each section is laid out:** _when_ you would use it, _what_ it does,
-_who_ may use it, then the clicks, with a worked example.
+**How each part is laid out:** **When** you would use it, **What** it does,
+**Who** may use it, then **The clicks**, one by one.
 
-> **Notice (M52, 2026-12-15).** The old website editor (Payload) has been removed. Wherever this guide says Payload, "Site content", a Payload login or the shop's `/admin` address, it describes the old editor, which no longer exists. The new editor is in the Medusa admin: **Pages**, **Media library** and **Site settings**. Chapter 11 and every mention of Payload are being rewritten.
+**How to read the pictures:** a gold ring marks the thing to click or type
+in. A gold number tells you the order. Follow 1, then 2, then 3.
+
+A few words used all through this guide:
+
+| Word | What it means |
+| --- | --- |
+| **Admin** | The private website where you run the shop. Shoppers never see it. |
+| **Shop** | The public website where shoppers buy. |
+| **Click** | Point with the mouse and press the left button once. |
+| **Box** | A white area you can type in. |
+| **Menu** | A small list that opens when you click something. |
+| **⋯** | Three dots. Click them to open a small menu. |
+| **Panel** | A sheet that slides in over the page. The **✕** at its top closes it. |
+| **Draft** | Saved, but shoppers cannot see it. |
+| **Published** | On the shop. Shoppers can see it. |
+
+---
 
 ## Contents
 
-0. Getting started — the two admins, logging in, the sidebar
-1. Products — adding one, sizes and colours, photos, price, the extras
-2. Categories — the tiles on /men and /women
-3. Prices and sales — the base price, price lists, Publish changes
-4. Discount codes and offers (promotions)
-5. Delivery charges
-6. Inventory (stock)
-7. Orders — from the website, what to do when one arrives, and DM orders you type in
-8. Customers and password resets
-9. Shop claims — what the site says about the business
-10. Sales channels
-11. The website's words and photos (Payload, the old editor: being rewritten), and the photo guide — the right size and shape for every photo; 11.10 the Photos and videos library for the new page editor
-12. Staff and roles
-13. Store settings
-14. Analytics
-15. Glossary
+- **0. Getting started**
+- **1. Products**
+- **2. Categories and shop sections**
+- **3. Prices and sales**
+- **4. Discount codes**
+- **5. Delivery charges**
+- **6. Inventory (stock)**
+- **7. Orders**
+- **8. Customers and password resets**
+- **9. Shop claims: what the shop says about you**
+- **10. Sales channels**
+- **11. The website's words and photos**
+- **12. Staff and roles: who can do what**
+- **13. Store settings**
+- **14. Analytics: how the shop is doing**
+- **15. Glossary: the words, in plain English**
 
 ---
 
 ## 0. Getting started
 
-### The two admins
+**When:** every day, to get into the admin and move around.
+**What:** logging in, finding your way, and logging out.
+**Who:** everyone with a login.
 
-The shop has **two separate admin panels**, each with its own address and
-login.
+### 0.1 Log in
 
-| Admin              | Address                                          | Holds                                                              |
-| ------------------ | ------------------------------------------------ | ------------------------------------------------------------------ |
-| **Medusa**         | `https://tunewear-admin.<domain>/greenroom`      | Products, categories, prices, stock, orders, customers, staff      |
-| **Payload**        | `https://tunewear.<domain>/admin`                | The words and photos on the pages: home, about, footer, FAQ…       |
+There is one admin. Its web address ends in **/greenroom**. The person who
+set up your shop gives you the full address. Save it as a bookmark.
 
-> **Notice (M52, 2026-12-15).** The **Payload** row is out of date: that panel was removed. There is one admin panel now, Medusa's, and the website's words and photos are edited in it (**Pages**, **Media library**, **Site settings**). This section is being rewritten.
+1. Open the address in your web browser (Chrome is a good choice).
+2. Type your **email** (1).
+3. Type your **password** (2). Click the small eye beside it if you want to
+   see what you typed.
+4. Click **Continue with Email** (3). The **Orders** page opens.
 
-> The Medusa address ends in **`/greenroom`**, not `/app`. `/app` shows a
-> "not found" page.
+![The login page](assets/merchant-guide/g1-00-login.webp)
 
-![Medusa login](assets/merchant-guide/00-login-medusa.webp)
+- If you see "not found", check that the address ends in `/greenroom`.
+- If the password is refused, check the spelling and capital letters. There
+  is no "forgot password" link on this page; ask your Super Admin (the person
+  in charge of staff logins) for help.
 
-![Payload login](assets/merchant-guide/00-login-payload.webp)
+### 0.2 The list on the left
 
-### The sidebar
+The list down the left side is how you move around. Click a name to open it.
 
-![The Medusa sidebar](assets/merchant-guide/00-sidebar.webp)
+![The list on the left](assets/merchant-guide/g1-00-sidebar.webp)
 
-What you see depends on your role (chapter 12). A Staff login, for
-example, has no Price Lists, Promotions or Analytics. **Draft orders** —
-orders you type in from messages — are under **Orders → Drafts** (7.4).
+| Name in the list | What you do there | Chapter |
+| --- | --- | --- |
+| **Orders** (and **Drafts** under it) | See and handle orders. Drafts are orders you type in yourself. | 7 |
+| **Products** | Add and change the things you sell. | 1 |
+| Products → **Collections** | Hand-picked groups, such as "Winter". | 1.16 |
+| Products → **Categories** | The kinds of clothes: Sweaters, Polos. | 2 |
+| Products → **Product Tags** | Small labels such as `new-arrival`. | 1.15 |
+| Products → **Product Types** | The parts of the shop: Men, Women, Kids. | 2 |
+| **Inventory** | How many pieces you have. | 6 |
+| **Customers** (and **Customer Groups** under it) | The people who buy from you. | 8 |
+| **Sale campaigns** | Lower prices for a time. | 3 |
+| **Discount codes** (and **Code dates & budgets** under it) | Codes shoppers type, and automatic offers. | 4 |
+| **Pages** | The words and photos on the shop's pages. | 11 |
+| **Media library** | All your photos and videos. | 11 |
+| **Site settings** | Menu, footer, contact details and more. | 11 |
+| **Size charts** | Measurement tables. | 2 |
+| **Analytics** | Sales figures. | 14 |
+| **Shop claims** | The "happy customers" figures the shop shows. | 9 |
+| **Password resets** | Make a new-password link for a customer. | 8 |
+| **Audit log** | Who changed what. | 12 |
+| **Settings** | Staff, delivery and other shop settings. | 12, 13 |
 
-### Where each thing is edited
+You may see fewer names than this. What you see depends on your role
+(chapter 12).
 
-> **Notice (M52, 2026-12-15).** Every row marked **Payload** below is out of date: those things are now edited in the Medusa admin, under **Pages**, **Media library** and **Site settings**. This table is being rewritten.
+Products shows the names under it (Collections, Categories and so on) once
+you have clicked **Products**.
 
-| I want to change…                                           | Admin   | Go to                                                      |
-| ----------------------------------------------------------- | ------- | ---------------------------------------------------------- |
-| A product, its sizes, colours, photos, price, stock         | Medusa  | **Products** (chapter 1)                                   |
-| The category tiles on /men and /women                       | Medusa  | **Products → Categories** (chapter 2)                      |
-| Sale prices                                                 | Medusa  | **Price Lists**, then **Publish changes** (chapter 3)      |
-| Discount codes, free delivery offers                        | Medusa  | **Promotions** (chapter 4)                                 |
-| Delivery charges (Inside / Outside Dhaka)                   | Medusa  | **Settings → Locations & Shipping** (chapter 5)            |
-| Orders, DM orders                                           | Medusa  | **Orders**, **Draft orders** (chapter 7)                   |
-| Home page hero, the Men/Women/Sale cards, section headings  | Payload | **Pages → Home**                                           |
-| The Men or Women page's hero and text                       | Payload | **Pages → Men** / **Pages → Women**                        |
-| Sale page (masthead, Mix & Match photo, offer strip)        | Payload | **Pages → Sale**                                           |
-| About, Contact, FAQ, and pages you add (Shipping, Returns…) | Payload | **Pages → About us / FAQ / Contact / Shipping…**           |
-| Footer, the trust strip, the scrolling marquee              | Payload | **Site content → Footer / Trust Bar / Announcement strip** |
+### 0.3 The buttons at the top
+
+![The buttons at the top](assets/merchant-guide/g1-00-top-bar.webp)
+
+- **Search** (1), or press **Ctrl** and **K** together: type a few letters of
+  a product, an order or a customer, then click the result you want. Press
+  **Esc** to close.
+- **The square button** (2) hides the list on the left, to give the page more
+  room. Click it again to bring the list back.
+- Beside it, a trail such as **Orders ▸ #171** shows where you are. Click an
+  earlier word to go back.
+- **Customize layout** (3): a menu with **Customize page**, **Customize
+  sidebar**, **Customize settings sidebar** and **Customize top bar**. Each
+  lets you drag things to a new place (the six dots) or hide them (the eye).
+  You do not need any of it. If you open one by mistake, click **Cancel** at
+  the top. **Save** keeps your changes.
+- **The bell** (4): new orders and sizes that have run out. It has two
+  switches, **Sound** and **Desktop alerts**. Chapter 7 explains them.
+
+Click the shop's name at the top left to see **Store settings** and **Log
+out**.
+
+### 0.4 Your own menu: help, colours, log out
+
+Click your name or email at the **bottom left**.
+
+![Your own menu](assets/merchant-guide/g1-00-account-menu.webp)
+
+- **Profile settings** (1): your name and the language of the admin. To
+  change them, click the **⋯** on the **Profile** box, choose **Edit**, type,
+  and click **Save**. The same page has **Two-factor authentication** (an
+  extra code from a phone app each time you log in; leave it off unless your
+  developer helps you set it up) and **Alerts on this computer** (chapter 7).
+- **Help** (2): opens this guide.
+- **Shortcuts**: a list of keyboard keys that jump to pages, for example
+  **G** then **P** for Products. Optional. The list also names **Price Lists**
+  and **Reservations**: the shop does not use them, so leave them alone.
+- **Theme** (3): **Light**, **Dark** or **System** (the same as your
+  computer). It changes only your screen, not the shop.
+- **Log out** (4): click it when you finish, always on a shared computer.
+
+### 0.5 When does a change show on the shop?
+
+You never have to "publish the website". Most changes show on the shop within
+a few seconds. If you do not see a change, wait a minute and refresh the shop
+page (the round arrow in your browser).
+
+### 0.6 A warning you will see
+
+If you type something and try to leave the page without saving, some pages
+ask if you really want to leave. Choose to stay if you still want your
+changes, then click **Save**.
 
 ---
 
 ## 1. Products
 
-**When:** a new garment arrives, or one changes (new colour, new photo,
-new price).\
-**Who:** Staff and above can add and edit products. Changing a price is
-also allowed for Staff; cost price is covered in 1.9.
+**When:** a new garment arrives, or something about one changes (a new
+colour, a new photo, a new price).
+**What:** adds things to the shop and changes them.
+**Who:** see chapter 12 for what each role may do.
+
+A **product** is one garment, for example *Contrast Panel Polo*. It comes in
+**colours** and **sizes**. Each pair of colour and size has its own stock
+count. A T-shirt in Black and White, in S, M and L, has six counts: Black S,
+Black M, Black L, White S, White M, White L. Some screens call one such pair
+a **variant**.
+
+### 1.1 The three buttons you start from
+
+Click **Products** on the left.
+
+![Create, Bulk add, and Prices and costs](assets/merchant-guide/g1-01-products-buttons.webp)
+
+- **Create** (1): add one product (1.3).
+- **Bulk add** (2): add many products at once (1.17).
+- **Prices and costs** (3): change prices of many products in one table
+  (1.11).
+
+### 1.2 The list of products
+
+The list shows each product with: **Product** (photo and name), **Who it is
+for**, **Category**, **Sizes × colours** (how many colour-and-size pairs),
+**Status** (Published or Draft) and **Added** (the date).
+
+- **Open a product:** click its row.
+- **More products:** use **Next** and **Prev** at the bottom.
+- **⋯** at the end of a row: **Edit** or **Delete** (1.18).
+- **Export:** downloads the list as a table file you can open in Excel.
+  Click **Export**, then
+  **Export** again (1) in the panel. A message says the export is being
+  prepared; the file then downloads by itself into your **Downloads** folder.
+  Sale prices are not in the file.
+
+![The export panel](assets/merchant-guide/g1-01-export.webp)
+
+### 1.3 Add one product
+
+Click **Create**. One page opens, **Add product**. Fill it from top to
+bottom. **Nothing is saved until you press Publish or Save as draft** at the
+bottom.
 
-### 1.1 The one idea everything depends on: options and variants
+#### Step A: name, price, description
+
+![Name, price, description](assets/merchant-guide/g1-01-add-details.webp)
 
-A product has **options** — here **Size**, and **Colour** if it comes in
-more than one. Every combination of option values is a **variant**: the
-thing a shopper actually buys, with its own stock count.
+1. **Name** (1): what shoppers read, for example `Contrast Panel Polo`.
+2. **Price** (2): the price in taka. It is one price for every size and
+   colour. (A different price for one size comes later, 1.10.)
+3. **Description** (3), optional: the fabric, the fit, how to wash it.
 
-_Example:_ a T-shirt in Black and White, sizes S, M and L, has 2 × 3 = 6
-variants: Black / S, Black / M, … White / L.
+#### Step B: where it shows
 
-> **Decide the colours when you add the product** (1.4). Colours added
-> later do not reach the sizes that already exist, and each size then has
-> to be given its colour by hand (1.6).
+![Who it is for, category, tags](assets/merchant-guide/g1-01-add-where.webp)
 
-A shop that lists each colour as **its own product** can do that too: name
-them `Solid Summer T-Shirt - White`, `Solid Summer T-Shirt - Blue`, give
-each a Colour option with its one colour, and the product page shows the
-others under **Other colours** by itself (1.12).
+1. **Who it is for** (1): click one.
+   - **Men**: shows on the Men page.
+   - **Women**: shows on the Women page.
+   - **Unisex**: shows on both Men and Women.
+   - **Kids** and any other part of the shop you added: shows on that page
+     only (chapter 2).
+2. **Category** (2): the kind of garment. Click the box and pick one. It also
+   decides which sizes are offered.
+3. **Collection** (beside it), optional: a hand-picked group (1.16). Leave
+   **None** if you do not use them.
+4. **Tags** (3), optional: click a label to add it (it turns dark). Click it
+   again to take it off. What tags do is in 1.15.
+
+#### Step C: colours and sizes
+
+![Colours and sizes](assets/merchant-guide/g1-01-add-colours-sizes.webp)
+
+1. Type a colour, for example `Olive`, and press **Enter** (1), or click
+   **Add**. Type the next one. **You need at least one colour.**
+2. Give each colour its dot. Click the small square (2) and pick the colour,
+   or type a colour code in the box (3), such as `#6b7152`. If you skip this,
+   the screen says the shop will guess the colour from its name.
+3. **Remove** takes a colour away.
+4. The sizes (4) come from the category and are already ticked. Click a size
+   to untick one this garment does not come in (5).
+5. A size that is not there? Type it in **Another size** (for example `3XL`)
+   and click **Add**.
+
+#### Step D: photos
 
-**The colour dots — there is no switch.** The shop decides from how many
-colours the product's Colour option has:
+![Photos](assets/merchant-guide/g1-01-add-photos.webp)
 
-| Colours on the product                    | Card in the shop | Colour filter   | Product page                                   |
-| ----------------------------------------- | ---------------- | --------------- | ---------------------------------------------- |
-| **None** (only Size)                      | No dot           | Not listed      | No colour dots                                 |
-| **One** (e.g. `White`)                    | One dot          | Under **White** | Nothing — the colour is already chosen         |
-| **Two or more** (e.g. Black, White, Navy) | A dot for each   | Under each      | Colour dots to click; photos follow the colour |
+1. Click **Add photos** (1) and choose the pictures, or drag them onto the
+   box. After the first ones it reads **Add more photos**. **You need at
+   least one photo.** Use JPEG, WebP or PNG pictures (the usual kinds from a
+   phone or camera). Tall pictures look best: the shape is **2 wide by 3
+   tall**, for example 1200 by 1800. Big pictures are made smaller for you.
+2. For each photo pick the colour it shows (2). A shopper who clicks that
+   colour jumps to this photo. Leave **Every colour** for a photo that shows
+   no single colour.
+3. The description (3) is written for you. It is read aloud to blind
+   shoppers and used by Google. Change it only if you can say it better.
+4. The photo marked **Cover** is the one on the shop's product card. To use
+   another, click **Make cover** (4).
+5. **Remove** takes a photo away.
 
-To get clickable dots, give the product a second colour. To remove them,
-leave it one colour.
+#### Step E: stock (how many you have)
 
-Two or more colours — `Everyday Crew Tee` in White, Navy and Black: the
-dots to click (1), and the photos change to the colour picked (2). For
-that, pick each photo's colour (1.10).
+![Stock](assets/merchant-guide/g1-01-add-stock.webp)
 
-![Several colours: dots to click](assets/merchant-guide/01-46-colour-dots.webp)
+1. If every colour and size has the same count, type it in **Same for every
+   size and colour** (1).
+2. Click **Fill all boxes** (2).
+3. Change any box that is different (3).
+4. The line underneath (4) shows the total.
 
-One colour — `Polo Shirt - White`: no colour line at all — there is
-nothing to choose, so the page picks the colour for the shopper and goes
-straight to the sizes (1). Its other colour, sold as its own product
-`Polo Shirt - Black`, is one click away under **Other colours** (2; how, in
-1.12).
+A box left at 0 shows on the shop as sold out. The shop stops selling a size
+by itself when it reaches 0.
 
-![One colour: nothing to choose, straight to the sizes](assets/merchant-guide/01-45-one-colour.webp)
+#### Step F: extra details (all optional)
 
-### 1.2 Add a product — everything on one page
+![Fit, fabric weight and cost price](assets/merchant-guide/g1-01-add-extras.webp)
 
-Sidebar **Products** → **Create**. One page opens, **Add product**, with
-everything a new garment needs, from top to bottom. Nothing is saved until
-you press **Publish** or **Save as draft** at the bottom right.
+- **Fit** (1), for example `Regular Fit`. Shoppers see it under the
+  description.
+- **Fabric weight (GSM)** (2): how heavy the cloth is, in grams per square
+  metre, for example `240`. Your fabric supplier knows it. Shoppers see it.
+- **Cost price** (3): what one piece costs **you**. Shoppers never see it. It
+  is used only to work out your profit. Leave it empty if you do not know;
+  empty means "not known", not zero.
 
-![Products list, Create](assets/merchant-guide/01-01-products-create.webp)
+#### Step G: Complete the look, then save
 
-**Details.** The garment's **Name** (1), its **Price** (2) and, if you like,
-a **Description** (3) — fabric, fit, how to wash it. The price is **one
-price for every size and colour**: type it once. The web address is made
-from the name by itself; two products may share a name.
+**Complete the look** shows up to two other products under this one, to go
+with it. Type a name in **Search a product to add** and click the product.
+**Remove** takes it off.
 
-![Details: name, one price, description](assets/merchant-guide/01-50-add-details.webp)
+![Complete the look and the save buttons](assets/merchant-guide/g1-01-add-publish.webp)
 
-### 1.3 Where it shows — who it is for, category, tags
+- (1) a picked product.
+- **Save as draft** (2): saved, but **not** on the shop.
+- **Publish** (3): saved and on the shop in a few seconds.
+- **Cancel**: leaves without saving.
 
-**Who it is for** (1) decides the aisle: **Men** shows the product on
-/men, **Women** on /women, **Unisex** on both. **Category** (2) puts it in
-a tile (chapter 2) — and gives the sizes (1.4). **Tags** (3) are optional
-labels such as `new-arrival`: click one to add it, again to take it off
-(what each tag does: 1.11). The delivery set-up and the website's sales
-channels are filled in for you — there is nothing to choose.
+#### If something is missing
 
-![Who it is for, category, tags](assets/merchant-guide/01-52-add-where.webp)
+Nothing is saved. A red line at the bottom says **Still needed** and lists
+what is missing (1), and the empty boxes turn red. Fill them and press again.
 
-### 1.4 Colours and sizes
+![What is still needed](assets/merchant-guide/g1-01-add-missing.webp)
 
-**Colours.** Type a colour and press **Enter** (1); the box empties, ready
-for the next one. Each colour gets a **swatch** — the dot shoppers tap:
-click the square to pick the colour (2), or paste its code, such as
-`#5b5e3a`, into the box beside it (3). A colour with no swatch says so;
-the shop then guesses one from the name.
+After saving, the product's own page opens.
 
-**Sizes** come from the **category's size chart** (4): they are already
-ticked. Untick any size this garment does not come in (5). A category with
-no size chart offers S to XXL to tick. **Another size** adds one that is
-not on the list (e.g. 3XL).
+### 1.4 The product's page
 
-![Colours with swatches, and sizes from the size chart](assets/merchant-guide/01-53-add-colours-sizes.webp)
+Click any product in the list. Its page is made of boxes:
 
-### 1.5 Photos, stock, and publishing
+| Box | What it is for |
+| --- | --- |
+| Top box with the name | Status (Draft or Published), name, description |
+| **Sizes and stock** | Prices, stock, add or delete sizes (1.9, 1.10) |
+| **Options** | The list of colours and sizes (1.8) |
+| **Media** | The photos (1.7) |
+| **What this garment's page claims** | Rating and happy customers (1.12) |
+| **Photographs & image SEO** | Which colour each photo shows (1.7) |
+| **Colours** | The colour dots (1.8) |
+| **Complete the look** | Products shown under this one (1.13) |
+| **Cost price** | What it costs you (1.11) |
+| **SEO** | What Google shows (1.12) |
+| **Size chart** | The measurement table (1.12) |
+| **Fit and weight** | Fit and fabric weight (1.12) |
+| On the right: **Sales Channels**, **Organize**, **Shipping configuration** | See 1.6 and 1.19 |
 
-**Add photos** (1): click, or drag photos onto the box. The box states the
-photo rule — JPEG or WebP, tall 2 : 3, under 2 MB (more in 1.10). For each
-photo, pick **the colour it shows** (2); a shopper who picks that colour is
-taken straight to it. The list holds the colours you added above (1.4);
-leave **Every colour** for a photo that is not one colour. The
-**description** (3) is written for you from the name and the colour — read
-by screen readers and Google Images; change it only if you have a better
-one. The first photo is the **Cover** — the one on the product's card in
-the shop. **Make cover** (4) moves a photo to the front.
+Most boxes have their own **Save** button. Click it, or your change is lost.
+**Complete the look** and the photo colours save by themselves.
 
-![Photos, each with its colour and description](assets/merchant-guide/01-51-add-photos.webp)
+### 1.5 Publish a draft, or hide a product
 
-**Stock** — how many of each are on the shelf now. One box for every colour
-and size. If they are all the same, type the number once in **Same for
-every size and colour** (1) and press **Fill all boxes** (2); then change
-any box that differs (3). The total underneath (4) is what the shop will
-sell. A size left at 0 shows on the website as sold out, crossed out.
-Every size is counted: the shop stops selling it at zero by itself. To
-change a count later, use the **Inventory** page (chapter 6) or the
-**Sizes and stock** box on the product's page.
+![The three dots, then Edit](assets/merchant-guide/g1-01-publish-menu.webp)
 
-![Stock: fill all boxes, then change one](assets/merchant-guide/01-55-add-stock.webp)
+1. At the top of the product's page click **⋯** (1).
+2. Click **Edit** (2). A panel opens.
+3. In **Status** (1) choose **Published** to put it on the shop, or **Draft**
+   to take it off.
+4. Click **Save** (2).
 
-**Extra details** (optional): **Fit** and **Fabric weight (GSM)** — the
-Fit and GSM rows under the description — and **Cost price**, what one piece
-costs you (never shown to shoppers; used only for the profit figure in
-Analytics, 1.9). All three can be filled in later on the product page too.
+![Status and Save](assets/merchant-guide/g1-01-publish-status.webp)
 
-**Complete the look** (optional, 1) — up to two other products shown under
-this one; search and click (more in 1.12). Then **Save as draft** (2) — not
-on the website yet — or **Publish** (3), on the website within seconds.
+The list also offers **Proposed** and **Rejected**. This shop does not use
+them; a product set to either is not on the shop.
 
-![Complete the look, then Save as draft or Publish](assets/merchant-guide/01-56-add-publish.webp)
+To hide a product for a while, use **Draft**. Do not delete it.
 
-If something is missing, nothing is saved and the bar says what (1); the
-empty boxes are outlined in red.
+**Not showing on the shop?** Check, in order: is it **Published**? Is there
+stock (a sold-out product shows crossed out)? Does it have a price?
 
-![What is still needed](assets/merchant-guide/01-57-add-missing.webp)
+### 1.6 Change the name, description, category or tags
 
-After saving you land on the product's own page, where everything can be
-changed later (1.6 onwards).
+**Name and description:** click **⋯** at the top, **Edit**, then:
 
-### 1.6 Adding a colour afterwards
+| Box | What it is |
+| --- | --- |
+| **Status** | Published or Draft (1.5) |
+| **Title** | The product's name |
+| **Subtitle** | Extra short line. You do not need it. |
+| **Handle** | The end of the product's web address. Leave it alone: changing it breaks links you already shared. |
+| **Material** | The fabric, for example `100% cotton` |
+| **Description** | The text on the product page |
+| **Discountable** | Leave it on. Off means discount codes skip this product. |
 
-If the product was created with sizes only, add the colour under
-**Options** (type it, press Enter), then give **each existing size** its
-colour: in the **Sizes and stock** box, the size's **⋯** (1) → **Edit
-size** (2) → **Colour** → pick → **Save**. A new colour also needs new
-sizes: **Add size** in the same box, choose the size and the colour,
-**Continue**, give it a price, **Save** — then type its stock in the box.
-Sizes, then price, then stock: until all three exist the colour shows on
-the website crossed out as sold out.
+Click **Save**.
 
-![Colour option](assets/merchant-guide/01-16-colour-option.webp)
+**Who it is for, collection, category, tags:** on the right, in the
+**Organize** box, click **⋯**, then **Edit**. **Type** means "Who it is for".
+Change **Type**, **Collection**, **Categories** or **Tags**, then click
+**Save**. A tag you do not have yet: type it in the **Tags** box and click
+**Create "…"**.
 
-![Colour value](assets/merchant-guide/01-17-colour-black.webp)
+### 1.7 Photos on an existing product
 
-![The Colours box says the colour has no sizes yet](assets/merchant-guide/01-18-colour-missing.webp)
+**Say which colour each photo shows:** in the **Photographs & image SEO**
+box, pick the colour (1). The description (2) can be changed by clicking in
+it and typing. Both save by themselves: a small message says so.
 
-![A size's menu: Edit size](assets/merchant-guide/01-19-variant-menu.webp)
+![Photo colour and description](assets/merchant-guide/g1-01-product-photo-colours.webp)
 
-![Pick the colour](assets/merchant-guide/01-21-variant-colour.webp)
+**Add, reorder or remove photos:** in the **Media** box click **⋯**, then
+**Edit images**. A large window opens.
 
-![Save](assets/merchant-guide/01-22-variant-save.webp)
+![Managing a product's photos](assets/merchant-guide/g1-01-media.webp)
 
-Each size now shows its colour (1). **Add size** (2) adds a new one.
+1. **Upload images** (1): click and choose pictures, or drag them in. Here a
+   picture must be under 2 MB (JPEG or WebP, tall 2 by 3). If one is too big,
+   make it smaller first, for example at the free website tinypng.com. (This
+   window does not shrink pictures for you; Add product does.)
+2. **Change the order:** drag a picture to a new place.
+3. **The main picture:** point at a picture, tick the small box on it (2) and
+   click **Make thumbnail** (3). The thumbnail is the picture on the shop's
+   product card. It has a small blue mark.
+4. **Remove a picture:** tick it and click **Delete** in the dark bar.
+5. Click **Save** (4). **Cancel** leaves the photos as they were.
 
-![Colour set, and Add size](assets/merchant-guide/01-23-colour-set.webp)
+The **Gallery** button at the top right shows one picture at a time. There you
+can **download** the picture to your computer (the arrow button at the top
+right) or delete it (the bin). After adding a picture, say which colour it shows in the
+**Photographs & image SEO** box.
 
-The **Add or rename a colourway** button in the Colours box opens the same
-Options screen.
+### 1.8 Colours
 
-### 1.7 The colour swatch
+**Change a colour's dot:** in the **Colours** box pick the colour in the
+square, or type its code, then click **Save colours** (1).
 
-Set when you add the product (1.4). To change it later: the **Colours**
-box on the product page — pick the colour or type its code (`#1a1a1a`) →
-**Save colours**.
+![The Colours box](assets/merchant-guide/g1-01-product-colours.webp)
 
-![Swatch](assets/merchant-guide/01-24-swatch.webp)
+**Add another colour as its own product** (2): see 1.14.
 
-![Swatch saved](assets/merchant-guide/01-25-swatch-saved.webp)
+**Stop selling a colour:** delete its sizes (1.9).
 
-### 1.8 Price — one box for every size
+The **Add or rename a colourway** button in the **Colours** box is a shortcut
+to the window in Step 1 below.
 
-Set when you add the product (1.2). To change it later: at the top of the
-**Sizes and stock** box on the product page, type the new price (1) →
-**Apply to all** (2). Every size and colour takes it. A size that costs
-something else shows its price in orange in the table; its **⋯** offers to
-bring it back in line. Sale prices are separate (chapter 3).
+**Add a new colour to this same product** (for example Navy, to a polo that
+has Olive and Cream). Do all five steps; until then shoppers cannot buy it.
 
-![Price for every size](assets/merchant-guide/01-12-price.webp)
+**Step 1: add the colour's name.** In the **Options** box, click the **⋯** at
+the top of the box, then **Manage**. Click in the **Colour** box (1), type the name, then click
+**Create "Navy"** (2). Click **Save** (3).
 
-### 1.9 Cost price (for profit in Analytics)
+![Adding the colour Navy](assets/merchant-guide/g1-01-options-colour.webp)
 
-What the garment costs you, per piece. Never shown to shoppers; Analytics
-uses it to show profit. Leave it empty if you do not know it — empty
-means "unknown", never zero.
+**Step 2: give it its dot.** In the **Colours** box, type the code beside the
+new colour (1) or pick it in the square, then click **Save colours** (2).
 
-> **Notice (2026-12-15).** You can now also set the cost price (and the selling price) for many products at once on the **Prices and costs** page: use the **Prices and costs** button at the top of the Products list, or **Add cost prices** on the Analytics Profit box. The cost is copied onto each order when it is placed, so changing a cost later does not change the profit of orders already placed. Profit is worked out only from products that have a cost price. The two screenshots below show the old way and are out of date.
+![The new colour's dot](assets/merchant-guide/g1-01-colours-new.webp)
 
-![Cost](assets/merchant-guide/01-26-cost.webp)
+**Step 3: add its sizes.** In **Sizes and stock** click **Add size** once for
+every size you have in the new colour (1.9): pick the colour, the size and
+the price each time.
 
-![Cost saved](assets/merchant-guide/01-27-cost-saved.webp)
+**Step 4: type the stock** for each new size and click **Save**.
 
-### 1.10 Photos and colours
+**Step 5: add its photos** (1.7) and pick the new colour for each one.
 
-**The shape of a photo — shoot every product photo tall, at 2 : 3** (for
-example 1200 × 1800 pixels; 1365 × 2048 is fine too). That one shape is
-what the shop is built around: the product cards and the small pictures
-under the main photo show the whole 2 : 3 photo, and the big photo on the
-product page is a little shorter (4 : 5 on a phone and on a computer,
-square on a tablet), so it trims a thin strip off the top and bottom.
-Leave some space above and below the garment so nothing important sits
-on those edges. Use the same framing for every colour of a product, so
-the photos look like one set when a shopper switches colours. More on
-sizes and file types in the photo guide, section 11.7.
+The same way adds a **new size name** that is missing from the list, for
+example 3XL: in Step 1, type it in the **Size** box.
 
-**Each photo must be under 2 MB, as JPEG or WebP.** The upload box says so
-(1). A bigger photo is refused with its name; drop it into **tinypng.com**
-(free), download the smaller copy, and add that instead. PNG is only for
-logos and graphics — a PNG photo is several times bigger.
+### 1.9 Sizes and stock
 
-![The upload box states the rule, and names a photo that is too big](assets/merchant-guide/01-28b-media-upload-rules.webp)
+![The Sizes and stock box](assets/merchant-guide/g1-01-product-sizes.webp)
 
-Photos added with the product already have their colour (1.5). Photos
-added later, on the product page: the **Photographs & image SEO** box — for
-each photo, pick which colour it shows (or **Shows every colour**). A shopper who picks that colour is taken
-to that photo. The description underneath is read by screen readers and
-Google Images; it is pre-written for you.
+- (1) and (2): one price for all sizes (1.10).
+- **Change stock** (3): type the new number in the box. A bar appears at the
+  bottom of the table. Click **Save**, or **Undo** to put the old numbers
+  back.
+- **⋯** beside a size (4) opens **Edit size** and **Delete size**.
+- **Add size** (5).
 
-![Photo colour](assets/merchant-guide/01-28-photo-colour.webp)
+**Edit size:** a panel opens. It has the size's name, its colour and size,
+and optional codes (**SKU** is your own product code; **EAN**, **UPC** and
+**Barcode** are shop-till codes). Change what you need and click **Save**.
 
-![Photo colour saved](assets/merchant-guide/01-29-photo-colour-saved.webp)
+**Delete size:** click **⋯**, **Delete size**. A question appears. Click
+**Delete**, or **Keep it** to stop. This cannot be undone. A size that is
+waiting in an order not yet sent cannot be deleted.
 
-### 1.11 Tags
+**Add a size:**
 
-**Organize** box → **⋯ → Edit** → **Tags**: pick an existing tag, or type a
-new one and choose **Create "…"**. **Save.** (If the tag already exists,
-Create is greyed out — pick it from the list.)
+1. Click **Add size**.
+2. **Title** (1): write the colour and size, for example `Olive / XL`.
+3. Pick the **Colour** (2) and the **Size** (3). **SKU** can stay empty.
+4. Click **Continue** at the bottom.
+5. Type the price in the **Price BDT** box (1 in the second picture): click
+   the box twice, type, press **Enter**.
+6. Click **Save**.
+7. The new size has **0 in stock**. Type its count in the table and click
+   **Save**.
 
-![Create a tag](assets/merchant-guide/01-41-tag-create.webp)
+![The new size's name, colour and size](assets/merchant-guide/g1-01-add-size.webp)
 
-What each tag does on the website:
+![The new size's price](assets/merchant-guide/g1-01-add-size-price.webp)
 
-| Tag            | What it does                                                                                                                                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `new-arrival`  | A **New** label on the product, and the product is listed on the **New arrivals** page. That page shows **only** tagged products: take the tag off and the product leaves the page. With none tagged, the page shows an empty shelf. |
-| `featured`     | A **Featured** label; puts the product on the home page's rail, and first on the shop pages.                                                                                                                                         |
-| `bestseller`   | A **Bestseller** label.                                                                                                                                                                                                              |
-| A tag you made | Shown as a label on the product.                                                                                                                                                                                                     |
+The size you want is not in the **Size** list? See 1.8 first: the size has to
+be added in the **Options** box.
 
-Worked example: a new hoodie arrives — add `new-arrival` and it appears on
-New arrivals. A month later, remove the tag and it leaves the page; it is
-still in the shop everywhere else.
+### 1.10 Prices
 
-A photo card has room for two labels, so it shows the two tags added most
-recently; the product page shows them all.
+**One price for every size and colour.** At the top of **Sizes and stock**,
+type the price in the **Price** box and click **Apply to all … sizes**. Every
+size takes it.
 
-### 1.12 Complete the look, Other colours, You may also like
+**A different price for one size**, for example XL costs 100 taka more:
+in **Sizes and stock**, press that size's price, type the new one and press
+**Save**.
 
-Three sections under the details on every product page.
+![A size with its own price, and its stock being typed](assets/merchant-guide/g1-01-size-own-price.webp)
 
-- **Complete the look** — up to two pieces **you** choose, when you add the
-  product (1.5) or later on the product's admin page, **Complete the look** box: type a name in the search box,
-  click the product. It saves at once. **Remove** takes one off. With
-  nothing picked, the section does not show.
-- **Other colours** — turned on by the product names. Steps just below.
-- **You may also like** — automatic. Same category, in stock, best seller
-  first.
+The different price shows in orange (1). **⋯** then offers **Use … BDT like
+the rest**, which puts it back to the normal price.
 
-![Complete the look — admin](assets/merchant-guide/01-42-complete-the-look-admin.webp)
+**What shoppers see:** the product shows **From** and the lowest price. When
+they pick a size, they see that size's price (1).
 
-![Two pieces picked](assets/merchant-guide/01-42b-complete-the-look-picked.webp)
+![XL costs 1,350 on the shop](assets/merchant-guide/g1-01-shop-product.webp)
 
-![On the website](assets/merchant-guide/01-43-complete-the-look-shop.webp)
+A **sale** is different: it lowers prices for a time and crosses out the old
+price. See chapter 3.
 
-#### Other colours, step by step
+### 1.11 Cost price and profit
 
-This is for a garment you list **as one product per colour**. There is no
-switch to turn on: **the product names are the switch.**
+**One product:** in its **Cost price** box type the cost (1) and click
+**Save**. **Profit per piece** and **Margin** appear (2). Margin is the
+profit as a share of the price: price 1,250 and cost 620 give a profit of 630
+taka, a margin of 50%.
 
-1. Make each colour its own product (1.2), with its own sizes, stock and
-   photos.
-2. Give every one the **same garment name**, then a space, a dash, a space,
-   and the colour:
-   - `Solid Summer T-Shirt - Blue`
-   - `Solid Summer T-Shirt - White`
+![Cost price](assets/merchant-guide/g1-01-product-cost.webp)
 
-   Any garment works the same way: `Polo Shirt - White`,
-   `Polo Shirt - Black`.
+**Many products:** click **Products**, then **Prices and costs**.
 
-3. **Give each one its colour** — one **Colour** option with **one**
-   colour, when you add it (1.4): type `Blue`. This
-   is what puts the product under **Blue** in the shop's colour filter and
-   the blue dot on its card. The product page names it — "Color: Blue"
-   with its dot — but there is nothing to click: switching colour is what
-   the tiles below are for.
-4. In **Media**, put the photo you want on the small tile **first**. The
-   tile shows each product's first photo.
-5. Publish them. Within seconds every one of their pages shows all the
-   colours, the one being looked at outlined in gold. Click a tile and the
-   shopper is on that colour's page.
+![Prices and costs](assets/merchant-guide/g2-prices-and-costs.webp)
 
-![Other colours](assets/merchant-guide/01-44-other-colours.webp)
+1. **Selling price** (1): type a new price.
+2. **Cost price** (2): type what it costs you. An orange **Not set** box has
+   no cost yet.
+3. Click **Save changes** (3). **Discard** throws your typing away.
 
-Which names join the group:
+If a product's sizes have
+different prices, you cannot change its price here; change it on the product
+page.
 
-| Title                          | Joins?                                  |
-| ------------------------------ | --------------------------------------- |
-| `Solid Summer T-Shirt - Green` | Yes                                     |
-| `solid summer t-shirt - Green` | Yes — capital letters do not matter     |
-| `Solid Summer T-Shirt Green`   | No — there is no dash                   |
-| `Solid Summer T-Shirt-Green`   | No — the dash needs a space either side |
-| `Solid Summer Tee - Green`     | No — the garment words are different    |
+The cost is noted on each order when the order is placed. Changing a cost
+later does not change the profit of old orders.
 
-- **A new colour** joins by being named the same way. Nothing else to do.
-- **To take a product out**, rename it so the garment words differ.
-- **Sold out** — the colour stays, faded and crossed out, so shoppers see
-  it exists.
-- **Only one product with that name** — the section does not show.
-- **Skipped step 3?** The tiles still work, using the colour from the name,
-  but the product is missing from the colour filter.
+### 1.12 The other boxes on the product page
 
-> A garment sold as **one product with several colours** (1.1) shows them
-> as colour dots beside the sizes instead. Use one way or the other for a
-> garment, not both.
+![SEO, size chart, fit and weight](assets/merchant-guide/g1-01-product-extras.webp)
 
-### 1.13 The rest of the product page's boxes
+- **SEO** (1): the title and text Google and WhatsApp show for this product.
+  **SEO title** up to 70 letters, **SEO description** up to 160. Change, then
+  **Save**. Empty boxes use the product's name and description.
+- **Size chart** (2): which measurement table shoppers see. It comes from the
+  category. Pick another only for an odd garment, or **Show no size chart**,
+  then **Save**.
+- A product in a shop section you added (such as Kids) has a blue note, **In
+  the Kids section**: it shows only there, not on Men or Women. To move it,
+  change **Type** (1.6).
+- **Fit and weight** (3): change the **Fit** or **Weight**, then **Save**.
 
-- **What this garment's page claims** — this product's own rating and
-  customer count; empty uses the shop's (chapter 9).
+![What this garment's page claims](assets/merchant-guide/g1-01-product-claims.webp)
 
-  ![Claims](assets/merchant-guide/01-14-claims.webp)
+- **What this garment's page claims:** a **Rating** and **Happy customers**
+  number for this product only. Leave empty to use the shop's (chapter 9).
+  Type only numbers that are true. Click **Save**.
 
-  ![Claims saved](assets/merchant-guide/01-15-claims-saved.webp)
+### 1.13 Complete the look
 
-- **SEO** — the title and text Google and WhatsApp previews show. Leave
-  empty to use the product's own.
+In the **Complete the look** box, type a name in **Search a product to add**
+and click the product. It saves at once. Up to two. When two are picked the
+search box goes away; click **Remove** (1) to make room.
 
-  ![SEO](assets/merchant-guide/01-30-seo.webp)
+![Complete the look on the product page](assets/merchant-guide/g1-01-product-look.webp)
 
-- **Size chart** — comes from the category; pick another only for an
-  exception.
+**The shop shows a picked product only if it is Published and in stock.** A
+sold-out or draft product is hidden until it is back.
 
-  ![Size chart missing](assets/merchant-guide/01-31-size-chart-missing.webp)
+![Complete the look on the shop](assets/merchant-guide/g1-01-shop-look.webp)
 
-  ![Size chart from the category](assets/merchant-guide/01-36-size-chart-inherited.webp)
+Under it the shop also shows **You may also like**. It picks products by
+itself; there is nothing to set.
 
-- **Fit and weight** — the Fit and GSM rows under the description.
+### 1.14 One product per colour ("Other colours")
 
-  ![Fit and weight](assets/merchant-guide/01-32-fit-weight.webp)
+You can sell colours two ways. Choose one for each garment:
 
-  ![Saved](assets/merchant-guide/01-33-fit-weight-saved.webp)
+- **One product with several colours.** Shoppers click a colour dot. This is
+  what 1.3 makes.
+- **One product per colour**, each with its own photos and stock. Shoppers
+  see small pictures under **Other colours**.
 
-- **Material** — in the product's main edit form (**⋯ → Edit**).
+![Other colours on the shop](assets/merchant-guide/g1-01-shop-other-colours.webp)
 
-  ![Edit menu](assets/merchant-guide/01-34-edit-menu.webp)
+A sold-out colour is faded and its name crossed out.
 
-  ![Material](assets/merchant-guide/01-35-material.webp)
+The shop joins products by their **names**. Write the same garment name, a
+space, a dash, a space, then the colour:
 
-### 1.14 Publish
+| Name | Joined? |
+| --- | --- |
+| `Polo Shirt - White` and `Polo Shirt - Black` | Yes |
+| `polo shirt - Black` | Yes, capital letters do not matter |
+| `Polo Shirt Black` | No, there is no dash |
+| `Polo Shirt-Black` | No, the dash needs a space on each side |
+| `Polo Tee - Black` | No, the garment words differ |
 
-**Publish** on the Add product page puts it on the website at once (1.5).
-A product saved as a draft is published later from its page: top of the
-product, **⋯ → Edit** → **Status: Published** → **Save**. The product is on
-the website within seconds.
+**The quick way to make the next colour:**
 
-![Status](assets/merchant-guide/01-37-publish-status.webp)
+1. Open the first product. In the **Colours** box click **Add another colour
+   of this**.
+2. **Add product** opens already filled in: price, description, category,
+   sizes and the rest are copied. Photos, colour and stock are empty.
+3. Add the colour, the photos and the stock. The colour is added to the end
+   of the name.
+4. If the first product's name has no colour at the end, a note says so (1).
+   Click **its page** and rename it, for example to
+   `Contrast Panel Polo - Olive`.
+5. Click **Publish**.
 
-![Save](assets/merchant-guide/01-38-publish-save.webp)
+![A copy of a product, ready for a new colour](assets/merchant-guide/g1-01-another-colour.webp)
 
-![Published](assets/merchant-guide/01-39-published.webp)
+Give each such product exactly one colour, so it shows under that colour in
+the shop's colour filter. The first photo is the one on its small picture.
 
-![On the website](assets/merchant-guide/01-40-storefront-product.webp)
+### 1.15 Tags
 
-**Not showing?** In order: it is Draft; every size is out of stock (it
-shows, but crossed out).
+A **tag** is a small label.
+
+| Tag | What it does on the shop |
+| --- | --- |
+| `new-arrival` | A **New** label, and the product is listed on the **New arrivals** page. That page shows only products with this tag. |
+| `featured` | A **Featured** label, and the product comes first in the shop's normal order. |
+| `bestseller` | A **Bestseller** label. |
+| A tag you make | Shows as a label. |
+
+A small product card shows two labels at most. Put tags on when you add a
+product (1.3) or later in the **Organize** box (1.6). Spell
+`new-arrival` exactly like that.
+
+**Make a new tag:** click **Products**, then **Product Tags**, then
+**Create**. Type the label (1) and click **Save** (2). It then appears among
+the tags on Add product and Bulk add.
+
+![A new tag](assets/merchant-guide/g1-01-tag-create.webp)
+
+The list shows every tag with the dates it was made and changed. Click a tag
+to see which products have it. **⋯** on a row: **Edit** (change the word) or
+**Delete**.
+
+### 1.16 Collections
+
+A **collection** is a group you pick by hand, such as *Eid Edit*. A product
+can be in one collection. A collection has no page of its own on the shop and
+no discount of its own. Use it to put a sale on that group (chapter 3), or to
+show the group on a page you build (chapter 11).
+
+**Make one:** click **Products**, then **Collections**, then **Create**. Type
+the **Title** (1). Leave **Handle** empty. Click **Create** (2).
+
+![A new collection](assets/merchant-guide/g1-01-collection-create.webp)
+
+**Put products in it:** on the collection's page, under **Products**, click
+**Add** (2), tick the products and click **Save**.
+
+![A collection's page](assets/merchant-guide/g1-01-collection-page.webp)
+
+- **Rename or delete it:** **⋯** (1), then **Edit** or **Delete**. Delete
+  asks **Are you sure?**; click **Confirm**. The products are not deleted.
+- **Take a product out:** tick its box, then click **Remove** in the dark bar
+  at the bottom.
+- The **Metadata** and **JSON** boxes are for developers. Leave them.
+
+### 1.17 Bulk add: many products at once
+
+**When:** a new drop of several garments. **What:** you prepare the photos in
+folders, and the admin makes one product from each folder. It works best for
+products that are alike (same kind, same sizes). Their prices can differ.
+
+#### First, prepare the folders on your computer
+
+Make one main folder. Inside it, make one folder for each product and put
+that product's photos in it.
+
+```
+winter-drop/
+  Mocha Button Cardigan/     1.jpg  2.jpg
+  Navy Letter Sweater/       1.jpg  2.jpg
+  Weekend Check Sweater/     1.jpg  2.jpg
+```
+
+- The **folder's name becomes the product's name**.
+- The photos are taken in the order of their file names. Name the cover photo
+  `1`.
+- Up to 30 photos for one product.
+
+#### Choose the folder
+
+1. Click **Products**, then **Bulk add**.
+2. Click **Choose folder** (1) and pick the **main** folder (`winter-drop`).
+   Your browser may ask if it may read the files; say yes.
+
+![Bulk add before a folder is chosen](assets/merchant-guide/g1-01-bulk-empty.webp)
+
+One row appears for each product. Each row says in red what is still missing
+(1). **Add another folder** at the top adds more rows.
+
+![A row that is not ready yet](assets/merchant-guide/g1-01-bulk-not-ready.webp)
+
+#### Fill "Same for every product" first
+
+![The answers shared by every product](assets/merchant-guide/g1-01-bulk-same.webp)
+
+What you type here goes to every row:
+
+1. **Price** (1).
+2. **Who it is for** (2).
+3. **Category** (3), and if you like **Collection**.
+4. **Colours** (4): type and press **Enter**, then choose each dot.
+5. **Sizes**: untick what you do not stock.
+6. **Tags**, **Fit**, **Fabric weight**, **Cost price**: all optional.
+
+#### Then go down the rows
+
+- A different **name**? Change it in that row's **Name** box.
+- A different **price**? Type it in that row's **Price** box.
+- **Stock:** each row has its own boxes. Type a number in **Same for every
+  size and colour** (1), click **Fill all boxes** (2), then fix the odd ones.
+
+![One product's row and its stock](assets/merchant-guide/g1-01-bulk-row.webp)
+
+- **Something else different?** Click **Change for this one** on that row.
+  The same questions open for this product only. In the picture the price (1)
+  is different, the row is marked **Changed for this one** (2), and it has its
+  own colour (3): remove the shared one with **Remove**, type the new one.
+  Fill its stock again after changing colours. **Hide changes** closes it.
+  **Use the shared answers** throws the differences away.
+
+![Change for this one](assets/merchant-guide/g1-01-bulk-change-one.webp)
+
+- **Photos and details** opens: the **Description** (1), the photos with the
+  colour each shows (2), **Make cover**, **Remove**, **Add more photos**, and
+  **Complete the look**. For Complete the look, type a name to search the
+  shop, or click a product under **In this batch**. **Remove** (3) takes one
+  off. Up to two.
+
+![Photos and details for one row](assets/merchant-guide/g1-01-bulk-details.webp)
+
+- **Remove** on a row leaves that product out.
+
+#### Save
+
+When no red line is left, click **Save … as drafts** (1) or **Publish …
+products** (2). Drafts are not on the shop, so you can check them first. If a
+row is not ready, nothing is saved and a message says how many.
+
+![Save as drafts, or publish](assets/merchant-guide/g1-01-bulk-save.webp)
+
+Stay on the page while it works. It saves one product after another. A
+product that fails stays in the list with the reason on it.
+
+![All saved](assets/merchant-guide/g1-01-bulk-done.webp)
+
+Click a product to open it, **Add more products** to start again, or **Go to
+products**. To put drafts on the shop, open each one and publish it (1.5).
+
+#### Example
+
+Ten products: eight T-shirts and two knit sweaters. In **Same for every
+product** set the price 990 and the category T-Shirts, once. On the two
+knits type their price, click **Change for this one** and pick their
+category. Fill the stock. Publish.
+
+### 1.18 Delete a product
+
+Deleting is for ever. To hide a product, make it a **Draft** instead (1.5).
+
+1. On the product's page (or on its row in the list) click **⋯**.
+2. Click **Delete**.
+3. The question **Are you sure?** appears. Click **Delete**, or **Cancel** to
+   stop.
+
+### 1.19 Boxes to leave alone
+
+- **Metadata** and **JSON**: for developers. Do not change anything.
+- **Sales Channels:** says where the product is sold: the website, Facebook
+  messages, Instagram messages. All three are ticked for you. Unticking the
+  website hides the product from the shop. To put it back: in that box click
+  **⋯**, **Edit**, tick **TuneWear Storefront** and click **Save**.
+- **Shipping configuration:** already set. Changing it can stop a product
+  from being ordered.
 
 ---
 
-## 2. Categories
+## 2. Categories and shop sections
 
-**When:** a new kind of garment (Hoodies, Jackets) needs its own tile on
-/men and /women.\
-**Who:** Admin and above. Staff can put products into existing categories
-from the product, but not create or change categories.
+Two different things:
 
-**The one thing to understand first:** you never choose "men" or "women" on
-the category. A category appears on **/men** as soon as it holds at least
-one product whose **Type** is `men` or `unisex`, and on **/women** when it
-holds a `women` or `unisex` product. A category with both shows on both
-pages. Example: Polos holds one `men` product, so it shows on /men only;
-Sweaters holds all three types, so it shows on both.
+- A **category** is a **kind** of garment: Sweaters, Polos, Jackets. It has a
+  picture tile on the Men and Women pages.
+- A **shop section** is a **group of shoppers**: Men, Women, Kids. It has its
+  own page and menu link. The admin calls it a **Product Type**, and on a
+  product it is the **Who it is for** choice.
 
-### 2.1 Create the category
+**When:** you start selling a new kind of garment, or for a new group of
+shoppers. **Who:** see chapter 12.
 
-1. Sidebar **Products → Categories** → **Create**.
-2. **Title** — the name on the tile, e.g. `Hoodies`. Leave **Handle**
-   empty (Medusa makes `hoodies`; it is only the end of the web address —
-   the tile links to `/men/hoodies` and `/women/hoodies`).
-3. **Description** — the short line under the name on the tile. **Status**
-   `Active`, **Visibility** `Public` are already chosen.
-4. **Continue** → **Organize Ranking**: drag it to its place in the list →
-   **Save**.
+**You never say "this category is for men".** A category appears on the Men
+page as soon as it has at least one published product for Men or Unisex, and
+on the Women page when it has one for Women or Unisex. A section you added
+works the same way with its own products.
 
-![Categories](assets/merchant-guide/02-01-categories.webp)
+### 2.1 The list of categories
 
-![Details](assets/merchant-guide/02-02-category-details.webp)
+Click **Products**, then **Categories**.
 
-![Ranking](assets/merchant-guide/02-03-category-ranking.webp)
+![The list of categories](assets/merchant-guide/g1-02-categories.webp)
 
-![Created](assets/merchant-guide/02-04-category-created.webp)
+- **Create** (1): add a category.
+- **Edit ranking** (2): change the order of the tiles. Drag a row by the six
+  dots at its left to a new place. The order is saved as you drop it. Click
+  **✕** to close.
+- Click a row to open a category. **⋯** on a row offers **Edit** and
+  **Delete**.
 
-### 2.2 Put products in it
+### 2.2 Make a new category
 
-On the category's page, **Products** box → **Add** → tick the products →
-save. (Or from each product: **Organize → ⋯ → Edit → Categories**.) Each
-product must also be Published, in the TuneWear Storefront channel, and
-have the right Type.
+Click **Create**. One page opens, **New category**. Nothing is saved until you
+click **Create** at the bottom.
 
-![Add products](assets/merchant-guide/02-05-category-add-product.webp)
+#### Name and words
 
-![Has a product](assets/merchant-guide/02-06-category-has-product.webp)
+![Name and description](assets/merchant-guide/g1-02-new-details.webp)
 
-### 2.3 The tile photo
+1. **Name** (1), for example `Jackets`.
+2. **Web address** is made from the name, for example
+   `tunewear.com/men/jackets`. Click the pencil beside it only if you want a
+   different ending.
+3. **Description** (2), optional: one line shown under the name.
 
-**Tile photograph** box → **Upload photo** (up to 8 MB). Your upload always
-wins over the photo the site came with. The tile is close to square (a bit
-taller on phones, a bit wider on computers), so upload a photo about
-**1200 × 1200** with the person in the middle and their head well below
-the top edge. There is no focal-point setting here, so what you see in
-the middle is what stays. See the photo guide, section 11.7.
+#### The tile photo (needed)
 
-![Tile photo](assets/merchant-guide/02-10-tile-photo.webp)
+This is the picture on the category's tile. **Create** stays grey until you
+choose one.
 
-![Saved](assets/merchant-guide/02-11-tile-photo-saved.webp)
+1. Click **Upload a photo** and pick a picture from your computer, or click
+   **Choose from the library** to use one you uploaded before. A tall picture
+   is best, about 1200 wide by 1500 tall.
+2. If you upload, a panel opens. On the picture (1), click the part that must
+   always stay visible, usually the face. This is the **focal point**.
+   **Centre it** puts it back in the middle. You may describe the photo in the
+   box below (2). **Choose photos** adds more, **Remove** takes one out.
+   Click **Upload** (3) at the bottom of the panel.
 
-![On /men](assets/merchant-guide/02-14-men-tile.webp)
+![Choosing the part that stays in view](assets/merchant-guide/g1-02-photo-panel.webp)
 
-### 2.4 The category's size chart and search text
+The box then shows how the tile will look. **Change photo** and **Set focal
+point** (1) change it. **Remove photo** takes it away.
 
-**Default size chart** — every product in the category shows this chart
-unless the product picks another (1.13). **SEO** — the Google title and
-text for the category page.
+![The chosen tile photo](assets/merchant-guide/g1-02-new-photo.webp)
 
-![Size chart](assets/merchant-guide/02-07-category-size-chart.webp)
+#### Sizes and shop
 
-![Save](assets/merchant-guide/02-08-category-size-chart-save.webp)
+![Size chart, show in the shop, position](assets/merchant-guide/g1-02-new-shop.webp)
 
-![Saved](assets/merchant-guide/02-09-category-size-chart-saved.webp)
+1. **Default size chart** (1), optional: the measurement table for every
+   product in this category, and the sizes offered when you add one (2.5).
+2. **Show in the shop** (2): **Yes**, or **No, keep it hidden** until you are
+   ready.
+3. **Position in the list** (3), optional: `1` puts it first. Empty puts it
+   last.
+4. Click **Create** (4).
 
-![SEO](assets/merchant-guide/02-12-category-seo.webp)
+### 2.3 Put products in a category
 
-![Saved](assets/merchant-guide/02-13-category-seo-saved.webp)
+Choose the category when you add a product (1.3), or from the category's page:
 
-### 2.5 Size charts themselves
+![The category's page](assets/merchant-guide/g1-02-category-page.webp)
 
-Sidebar **Size charts** → **Create**: a title, the unit, the measurement
-columns (Chest, Length…) and one row per size. A category then uses it
-(2.4).
+1. In the box **Products**, click **Add** (marked 2 above).
+2. In the window that opens, tick the products (1 below). Use the search box
+   to find them.
+3. Click **Save** (2 below).
 
-**The website's Size guide page shows these charts by itself** — one card
-per chart, named after the categories that use it (for example
-"Sweaters · Cardigans"), with every size. Change a chart here, or give a
-category a different one, and the Size guide and the product pages change
-together within seconds. There is nothing to copy into Payload; the words
-above the charts are edited in Payload → **Size guide** (11.5).
+![Tick products, then Save](assets/merchant-guide/g1-02-add-products.webp)
 
-> **Notice (M52, 2026-12-15).** Payload was removed; the words above the charts are now edited in the page editor (**Pages**).
+The new tile shows on the shop only once a **published** product for the right
+shoppers is inside. Until then the category's address opens a page saying
+**No products here yet**.
 
-![Size charts](assets/merchant-guide/03-01-size-charts-page.webp)
+**Take a product out of a category:** on the category's page tick its box (1),
+then click **Remove** (2) in the dark bar at the bottom, and **Remove** again
+when asked. The product itself is not deleted.
 
-![New chart](assets/merchant-guide/03-02-new-chart.webp)
+![Removing a product from a category](assets/merchant-guide/g1-02-category-remove.webp)
 
-![Created](assets/merchant-guide/03-03-chart-created.webp)
+### 2.4 Change a category
 
-**A tile not showing?** In order: the category has no products; none of
-them has Type `men`/`unisex` (or `women`/`unisex`); they are Draft or not
-in the TuneWear Storefront channel; the category is Inactive or Internal.
+- **Name, address, description:** click **⋯** (1 in the picture above), then
+  **Edit**. **Title** is the name. **Handle** is the end of the web address;
+  leave it alone once you have shared it. **Status**: **Active** (on) or
+  **Inactive** (off). **Visibility**: **Public** (shoppers see it) or
+  **Internal** (hidden). Click **Save**. A category with no tile photo cannot
+  be made Active and Public.
+- Lower down the page:
+
+![Search text, size chart and tile photo](assets/merchant-guide/g1-02-category-boxes.webp)
+
+1. **SEO** (1): the title (up to 70 letters) and description (up to 160) that
+   Google shows for this category. Type, then **Save**. Empty uses the name
+   and description.
+2. **Default size chart** (2): pick, then **Save**.
+3. **Tile photograph** (3): **Change photo**, **Set focal point**, **Remove
+   photo**.
+
+**Delete a category:** click **⋯**, **Delete**, then **Delete** again when
+asked **Are you sure?** It cannot be undone. The products in it are not
+deleted. To hide it for a while, set it to **Inactive** instead.
+
+The **Metadata**, **JSON** and **Organize** boxes on this page are not needed.
+
+### 2.5 Size charts
+
+A **size chart** is the measurement table shoppers open with **Size chart**.
+You write it once and use it on many products. It also decides which sizes
+are offered when you add a product to a category that uses it. The shop's
+Size guide page shows the charts too.
+
+Click **Size charts** on the left.
+
+![A new size chart](assets/merchant-guide/g1-02-size-chart.webp)
+
+1. **Name** (1), for example `Jackets`.
+2. **Unit** (2): **Inches** or centimetres.
+3. The column headings (Chest, Length, Shoulder) can be typed over. **×**
+   removes a column. **Add measurement** (3) adds one.
+4. Fill one line for each size: the size, then its numbers. **Add size** (4)
+   adds a line; **Remove** takes one away.
+5. Click **Create chart** (5).
+
+The chart appears under **Existing charts**:
+
+![Edit or delete a chart](assets/merchant-guide/g1-02-size-chart-list.webp)
+
+- **Edit** (1): the chart opens at the top. Change it, click **Save
+  changes**, or **Cancel**. Shoppers see the change within moments.
+- **Delete** (2): the screen warns that products and categories using it will
+  show no size chart. Click **Delete chart**, or **Keep it**.
+
+Then give the chart to a category (2.2, 2.4) or to one product (1.12).
+
+### 2.6 Shop sections: Kids, Teens and others
+
+A **section** is a part of the shop beside Men and Women. Men, Women and
+Unisex are built in. Unisex products show on Men and on Women only, never on
+another section.
+
+#### Make a new section
+
+1. Click **Products**, then **Product Types**. Click **Create** (1). The
+   words **add a section** at the top do the same.
+
+![The list of product types](assets/merchant-guide/g1-02-types-list.webp)
+
+2. The **New shop section** page opens.
+
+![A new shop section](assets/merchant-guide/g1-02-section-new.webp)
+
+- **Section name** (1): what shoppers read, for example `Teens`. Keep it
+  short so it fits in the menu. The line under it shows the page's address,
+  which stays the same even if you rename the section later.
+- **Photo** (2): click **Upload a photo** (the panel is the same as in 2.2;
+  click **Upload** to finish) or **Choose from the library**. After that the
+  button reads **Change photo**. Use a **wide** picture, about twice as wide
+  as it is tall, for example 1845 by 900.
+- **One line of text** (3), optional, up to 120 letters: shown under the name
+  on the section's page.
+- **Show in the shop** (4): leave it on.
+- Click **Create** (5).
+
+With a photo and the switch on, the section now has, all by itself: a card on
+the home page, a link in the top menu and in the footer, and its own page.
+
+![The new card on the home page](assets/merchant-guide/g1-02-section-home.webp)
+
+Until it has products its page says **New pieces coming soon**, with a **Shop
+all** button. Google is told not to list the page until then.
+
+![A section with no products yet](assets/merchant-guide/g1-02-section-page.webp)
+
+**Put products in it:** choose the section as **Who it is for** when you add
+a product (1.3), or as **Type** in the **Organize** box later (1.6). Its
+categories show on the section's page by themselves.
+
+#### Change or hide a section
+
+Click **Products**, **Product Types**, then the section's row.
+
+![Changing a section](assets/merchant-guide/g1-02-section-edit.webp)
+
+The top box says whether it is **Shown** or **Not shown**, and why.
+
+- **Change photo** (1), **Set focal point**, **Remove photo**, or type a new
+  line of text.
+- **Show in the shop** (2): off takes away the home page card and the menu
+  links. The page still opens for anyone who has its address.
+- Click **Save** (3). The change is live on the shop.
+- The table below lists the section's products.
+
+**A section with no photo** has no card and no menu link. For example, **Kids**
+exists but has no photo yet: add one to make it appear.
+
+**Move or hide only the menu link:** **Site settings**, then **Menu** or
+**Footer** (chapter 11). The top menu holds 8 links, or 10 when the names are
+short. A section that does not fit shows as hidden on the Menu screen: hide
+another link first.
+
+**Rename:** in the small box with the section's name, click **⋯**, **Edit**,
+change **Value**, click **Save**. The web address stays the same.
+
+**Delete:** the same **⋯**, then **Delete**, then **Delete** again. You can
+delete a section only when no product belongs to it; change their **Type**
+first, or just switch it off.
+
+**Men, Women and Unisex cannot be renamed or deleted.** The shop is built
+around them. Do not try. Clicking **Men** or **Women** here shows its products
+and an **Open Pages** button: their page and home card are changed under
+**Pages**, **Home** (11.9). **Unisex** has no page of its own.
 
 ---
 
 ## 3. Prices and sales
 
-### 3.1 The base price
+This chapter is about the price of your clothes: the normal price, a price
+for many products at once, and sales.
 
-What a garment normally costs: the product's **Price** box (1.8). Staff and
-above.
+**Who can do this:** an Admin or a Super Admin (chapter 12 explains the
+roles).
 
-### 3.2 Price lists — sales, and special prices
+The pictures use one example product, **Harbour Knit Sweater**, with a normal
+price of ৳2,200.
 
-**When:** a sale ("Eid sale — 20% off the logo tee"), or a special price
-for a group of customers (wholesale).\
-**Who:** Admin and above.
+### 3.1 Sale campaigns, Discount codes, Code dates & budgets: which one do I use?
 
-> For a plain "percent off" sale, use **Sale campaigns** (3.4) instead: it needs no
-> prices typed.
+The left menu has three items that all sound like "discount". They do three
+different jobs.
 
-A **price list** holds different prices for some products. While it is
-active, the shop shows those prices — a sale price shows the normal price
-struck through beside it, and the gold `-N%` badge on the photo.
+- **Sale campaigns** changes the **price tag**. The shop shows the old price
+  crossed out and the new price beside it. The shopper does nothing.
+- **Discount codes** is a **coupon**. The price tag stays the same. The money
+  comes off at checkout, after the shopper types a word such as `EID10`. (An
+  offer can also be set to work by itself, without typing.)
+- **Code dates & budgets** is a **rule box for coupons**. It gives one or more
+  codes a start date, an end date, or a shared limit. On its own it does
+  nothing: no discount, no sale.
 
-| Setting                      | What it means                                                                                         |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Type: Sale**               | A temporary lower price. The shop shows it as a sale (struck-through price, `-N%`).                   |
-| **Type: Override**           | A different price with no "sale" look — for a customer group, e.g. wholesale buyers.                  |
-| **Status**                   | Active = in use (within its dates). Draft = switched off.                                             |
-| **Start date / Expiry date** | Optional. The list switches itself on and off at those times — a scheduled sale.                      |
-| **Customer availability**    | Optional. Only customers in the chosen **customer groups** get these prices (they must be logged in). |
+| What you want to do | Open this in the left menu | Example |
+| --- | --- | --- |
+| Show a lower price on products | **Sale campaigns** | 20% off sweaters this weekend |
+| Give a word that shoppers type at checkout | **Discount codes** | `EID10` takes 10% off |
+| Free delivery, or buy 2 get 1 free | **Discount codes** | Buy 2 sweaters, the third is free |
+| Make codes start and stop on set days, or share one limit | **Code dates & budgets** (under Discount codes) | `EID10` works 1 to 10 March only |
 
-#### Create one
+**Worked example 1: a sale.** You want the Harbour Knit Sweater cheaper for
+everyone this weekend. Use **Sale campaigns**, 20% off.
 
-Sidebar **Price Lists** → **Create**.
+- The shop shows ~~৳2,200~~ **৳1,760**.
+- Nobody types anything.
 
-![Price lists](assets/merchant-guide/03-01-price-lists.webp)
+**Worked example 2: a code.** You post on Facebook: "Type EID10 for 10% off".
+Use **Discount codes**.
 
-1. **Details:** type, title, status, and optionally dates and customer
-   groups.
+- The shop still shows ৳2,200.
+- At checkout the shopper types `EID10` and ৳220 comes off.
 
-   ![Details](assets/merchant-guide/03-02-price-list-details.webp)
+**Worked example 3: a code with dates.** You want `EID10` to work only until
+31 January, and only 100 times in total. First use **Code dates & budgets** to
+make a box called "Eid 2027" with those rules. Then put the code `EID10` in
+that box. The box alone changes nothing; the code inside it follows the rules.
 
-   ![Dates](assets/merchant-guide/03-03-price-list-dates.webp)
+**Both at once.** A code also works on a sale price. With a 20% sale and the
+10% code, the sweater goes ৳2,200, then ৳1,760, then ৳1,584 (delivery is added
+on top).
 
-   ![Customer groups](assets/merchant-guide/03-09-price-list-groups.webp)
+A sale needs nothing else: no code and no box.
 
-2. **Products:** tick the products the list covers — one, several, or all
-   of a category (search, then tick).
+### 3.2 The normal price of one product
 
-   ![Products](assets/merchant-guide/03-04-price-list-products.webp)
+**When:** you want to change what a product normally costs.\
+**What:** the price the shopper pays when there is no sale and no code.
 
-3. **Prices:** type the price for each size in the **Price BDT** column.
-   Tip: type it in the first row, then drag the cell's corner down to copy
-   it to every size.
+#### Change the price of every size
 
-   ![Prices](assets/merchant-guide/03-05-price-list-prices.webp)
+1. In the left menu click **Products**, then click the product.
+2. Find the box **Sizes and stock**.
+3. Type the new price in the **Price** field (1 in the picture).
+4. Press **Apply to all 3 sizes** (2). The number on the button is how many
+   sizes the product has. The button stays grey until you type a price.
 
-4. **Save.**
+![The Price field and the Apply button](assets/merchant-guide/g2-price-box.webp)
 
-#### Make the shop show it — Publish changes
+The line under the field tells you the price now.
 
-> **Out of date (2026-12-12):** Price Lists and its Publish changes button are gone from the admin (M53a, ADR-160). Sales are made on **Sale campaigns** and reach the shop by themselves. This section is rewritten in the user-docs overhaul.
+#### Give one size a different price
 
-**Price lists are the one change that does not reach the shop by itself.**
-After creating, editing or ending a price list, press **Publish changes**
-on the Price Lists page. Worked example: a sale price of ৳990 on the logo
-tee — before Publish changes the shop still shows ৳1,290; after, it shows
-~~৳1,290~~ **৳990 −23%**.
+Example: size XL costs ৳2,400 while M and L cost ৳2,200.
 
-![Publish changes](assets/merchant-guide/03-06-publish-changes.webp)
+1. Open the product and find **Sizes and stock**.
+2. Press the price on that size's row.
+3. Type the new price and press **Save**.
 
-![Done](assets/merchant-guide/03-07-publish-toast.webp)
+The different size then shows its price in an orange label, and the line under
+the Price field says "1 size costs something else".
 
-![On the shop](assets/merchant-guide/03-08-sale-price-live.webp)
+#### Put that size back to the same price
 
-#### Where a sale shows on the website
+1. On the product page, press **⋯** at the end of that size's row.
+2. Press **Use 2200 BDT like the rest** (it shows your own price).
 
-Once published, every product in an active **Sale** list:
+![The size menu with "Use 2200 BDT like the rest"](assets/merchant-guide/g2-size-price-differs.webp)
 
-- shows the sale price, the normal price struck through, and the gold
-  `-N%` badge — on its photo card and on its product page;
-- is listed in the **Best deals for you** row on the **Sale** page (and the
-  best-deals row in the home page's sale section);
-- is found by the **On sale** tick, the first box in the filter on every
-  shop page — The Collection, Men, Women, each category, New arrivals.
+> BDT means Bangladeshi taka, the same as ৳.
 
-**View all** beside the Sale page's row opens **The Collection** with **On sale**
-already ticked: every product on sale, ready to narrow by size, colour or
-price.
+### 3.3 Change many prices at once: Prices and costs
 
-You never pick the Sale page's products by hand — the price lists decide
-them. An **Override** list has no sale look (3.2), so its products are not
-listed there.
+**When:** new season prices, or you want to type what each product cost you.\
+**What:** one table with the **selling price** and the **cost price** of all
+products.
 
-#### The sale numbers come from the prices — and the Sale disappears by itself
+- **Selling price:** what the shopper pays.
+- **Cost price:** what one piece cost you. You do not have to fill it in.
+  Shoppers never see it. It is only used to work out profit in **Analytics**.
 
-You do not type the sale percent anywhere. The shop works it out from the
-real prices of the products that are on sale:
+#### Open the page
 
-- The gold tag and the big line on the Sale masthead say **Up to 26% off**
-  when the discounts differ (26% is the deepest one), and **Flat 20% off**
-  when every product on sale has the same percent. Change a price list,
-  press **Publish changes**, and the numbers follow.
-- On the home page the masthead's gold button is **Shop the sale**; on the
-  Sale page it is **See all deals**, which opens **The Collection** with
-  **On sale** ticked. **Shop men** and **Shop women** sit beside it.
-- **When no product is discounted** (no active price list, or every one has
-  ended or is a Draft), the Sale link leaves the menu, the footer and the
-  search shortcuts, and the Sale card, masthead, deals row and offer strip
-  leave the home page. The Sale address still opens, with a friendly "No sale
-  right now" page that points to New arrivals and The Collection; search
-  engines are told to ignore it until a sale returns. Nothing to switch off
-  or on. **Timing:** press **Publish changes** and it happens within seconds.
-  A **Sale campaign** (3.4) that starts or ends **by its own dates** flips
-  on the shop within about a minute, with nothing to press. A **hand-made
-  price list** (3.2) with start or end dates is only picked up by the website
-  within about an hour (the shop refreshes its prices hourly), so the Sale link
-  can stay up for up to an hour after such a sale ended, and a scheduled one can
-  take up to an hour to appear; press **Publish changes** at the start or end
-  time to make it exact.
-- **The countdown** counts down to the **end of the sale itself**: the latest
-  end date among the sales running now (a Sale campaign's **Ends**, or a price
-  list's expiry date). It appears when **Pages → Sale → Prepaid offer strip**
-  has **Show the countdown** ticked **and** the sale has an end date still
-  ahead. If any running sale has no end date, or nothing is on sale, there is
-  no countdown. The old "end date" box in Pages → Sale is no longer used.
-  When the end passes the countdown removes itself from the page.
-- **The Collection** (every product on one page) is in the main menu as
-  **Shop**, on the computer and in the phone menu.
+Click **Products** in the left menu, then press **Prices and costs** (1) at
+the top of the list.
 
-#### Change, extend, end, or delete a sale
+![The Prices and costs button](assets/merchant-guide/g2-prices-button.webp)
 
-Open the list:
+#### Change prices
 
-![A price list](assets/merchant-guide/03-10-price-list-page.webp)
+1. Find the product's row.
+2. Type in **Selling price** (1), **Cost price** (2), or both. You can change
+   many rows before saving.
+3. Press **Save changes** (3). One press saves every row you changed.
+   **Discard** throws your typing away instead.
 
-- **Edit prices** (3): the same grid — change any price, **Save**.
-- **Add products** (2): add more products to the sale.
-- **End it now or change its dates**: **Configuration** (4) → **⋯ → Edit** →
-  set the expiry date to now (or move it later to extend) → **Save**.
+![The Prices and costs table](assets/merchant-guide/g2-prices-and-costs.webp)
 
-  ![Configuration](assets/merchant-guide/03-12-configuration-menu.webp)
+The last two columns work themselves out:
 
-  ![Dates](assets/merchant-guide/03-13-configuration-dates.webp)
+- **Profit per piece:** selling price minus cost price (৳2,200 − ৳1,300 =
+  ৳900).
+- **Margin:** that profit as a share of the selling price (41%).
 
-- **Pause it**: ⋯ (1) → **Edit** → Status **Draft**.
-- **Delete it**: ⋯ (1) → **Delete**. Prices go back to normal.
+If a product's sizes have different prices, its selling price cannot be
+changed here. The row says "Sizes have different prices. Open the product,
+then press a size's price" (see 3.2).
 
-  ![Menu](assets/merchant-guide/03-11-price-list-menu.webp)
+The cost is remembered on each order when the order is placed. Changing a cost
+later does not change the profit of old orders.
 
-After any of these, press **Publish changes**.
+### 3.4 Start a sale
 
-### 3.3 Which price wins
+**When:** "20% off the sweaters this weekend", "৳300 off everything for Eid".\
+**What:** you say how much off and on what. The shop works out every price.
 
-- **Sale:** the shopper pays the lower of the normal price and the sale
-  price. A sale can never make something dearer.
-- **Override:** for the customers it covers, it simply replaces the normal
-  price — even if it is higher. Use it deliberately (a wholesale price).
-- Two sales on the same product: the lower one wins.
+In the left menu click **Sale campaigns**, then **New sale**. The page has
+these boxes. The numbers match the picture.
 
-### 3.4 Sale campaigns — a percent off, in one form
+![The New sale page filled in](assets/merchant-guide/g2-sale-new.webp)
 
-**When:** "20% off all the Sweaters this weekend", "Eid sale: 15% off
-everything until Friday".\
-**Who:** Admin and above. Staff see a message and cannot start sales.\
-**Where:** the **Sale campaigns** item in the left menu.
+**1. Name**
 
-This is the quick way to run a sale. You do not type prices: you say how much
-off and for which products, check the preview, and press one button. (3.2 is
-still there for special cases, like a wholesale price list.)
+- **Name:** your name for the sale, for example "Winter weekend sale".
+- **Name shoppers see (optional):** a different name for the shop. If you
+  leave it empty, shoppers see the **Name**. So do not write a private note in
+  the Name.
 
-> Screenshots for this section are **to reshoot**: the page is new.
+**2. Discount**
 
-#### Start a sale
+- **Percent off:** a whole number from 1 to 90. 20 means 20% off.
+- **Taka off each item:** a fixed amount off every piece, for example ৳500. If
+  the amount is as big as a product's price or bigger, the page shows it in
+  red and will not start the sale.
+- **Round sale prices:** round to the nearest 1, 5 or 10 taka. With "nearest
+  10", a price of ৳1,487 becomes ৳1,490.
 
-1. Open **Sale campaigns** in the left menu.
-2. **Name**: only you see it ("Eid sale").
-3. **Percent off**: a whole number from 1 to 90. Prices are rounded to the
-   nearest whole taka.
-4. **Applies to**, pick one:
-   - **Everything in the shop**
-   - **One category**, then choose the category
-   - **Men** or **Women**, which includes unisex pieces because they show on
-     both pages
-   - **Picked products**: search by name and press **Add**
-5. **Starts** and **Ends** are both optional. Empty start: the sale begins as
-   soon as you press the button. Empty end: it runs until you end it. Press
-   **Clear** to empty one.
-6. Read the **Preview**: each product, its normal price, its sale price and
-   the percent off, and above it how many products and sizes will be on sale.
-   Sizes that are left out are explained (for example, a size that already has
-   a lower price from another sale).
-7. Press **Start this sale**, or **Schedule this sale** when you chose a start
-   time in the future. A box repeats what will happen; confirm it.
+**3. What it covers.** Under **Applies to**, choose one:
 
-The shop shows the sale within a minute of its start time. You do not press
-anything else, and you do not need **Publish changes**.
+| Choice | What goes on sale |
+| --- | --- |
+| **Everything** | Every product on the shop |
+| **A collection** | One group you made, for example "Winter" |
+| **A category** | For example Sweaters, and anything filed under Sweaters |
+| **Men** | Men's pieces and unisex pieces |
+| **Women** | Women's pieces and unisex pieces |
+| **A shop section** | For example Kids (chapter 13) |
+| **Picked products** | Only the products you tick |
 
-#### Your sales
+**Leave some things out (optional)**: click it, then **Pick products to leave
+out** (tick them, **Done**) or **Leave out a category**. Those keep their normal
+price. In a product list, **Select everything shown** ticks them all.
 
-The table lists every sale, newest first:
+For **Picked products**, press **Pick products**, tick the products, then press **Done** at the bottom right. Only products
+that are on the shop are listed.
 
-| Status        | What it means                       | What you can do          |
-| ------------- | ----------------------------------- | ------------------------ |
-| **Scheduled** | Starts later; shoppers see nothing  | **Change** or **Cancel** |
-| **Live**      | On the shop now                     | **End this sale now**    |
-| **Ended**     | Finished; kept so you can look back | Nothing: it is history   |
+![Ticking products for a sale](assets/merchant-guide/g2-sale-picker.webp)
 
-**End this sale now** asks you to confirm and then puts prices back to normal
-on the shop within a minute.
+> On this screen a small **Start sale** box can lie over the bottom of the
+> list. Do not press it there. Press **Done** first.
 
-#### Good to know
+The products you picked are listed on the form. **Remove** takes one out,
+**Clear all** takes all out, and **Change picked products** opens the list
+again.
 
-- Two sales cannot run at the same time on the same product. If you try, the
-  page says which sale is in the way: end or cancel that one first, or pick
-  other products or dates.
-- A sale made by hand in **Price lists** (3.2) keeps working. If it already has
-  a lower price for a size, the shop charges the lower price, and the preview
-  says that size is left out.
-- **Sale prices are fixed when you start or schedule the sale.** If you change
-  a product's normal price during the sale, the sale price does not move, so
-  the discount gets deeper or shallower. A size or product you add later is not
-  in the sale. To include them, end the sale and start a new one.
-- Each sale you make here also appears in **Price Lists**. Look, but do not
-  edit it there: change, end or cancel it from **Sale campaigns**, or the page
-  and the shop can disagree.
-- The countdown on the Sale page counts to the end date of the sale (3.2).
-- If the shop could not be told about a start or an end (for example the
-  website was restarting), the page tries again every minute until it works.
+**4. When**
+
+- **Starts (optional):** leave it empty to start as soon as you press the
+  button. Give a date and time to start later.
+- **Ends (optional):** leave it empty and the sale runs until you stop it.
+- **Clear** empties a date.
+
+**5. Start sale.** The sentence above the button says what will happen. If the
+button is grey, the sentence says what is missing. Check the Sale summary (6)
+first, then press **Start sale**. There is no second "are you sure" question.
+
+**6. Sale summary** (on the right). It shows how many products and sizes go on
+sale, the lowest and highest new price, the first products with the old price
+crossed out, and anything that is left out and why. It changes as you type.
+
+The shop shows the new prices within about a minute of the start time. You
+press nothing else.
+
+### 3.5 Your sales: see, change, cancel, end
+
+Click **Sale campaigns**. Every sale is listed with its **Discount**, what it
+**Covers**, **Status**, **Starts** and **Ends**.
+
+| Status | What it means | What you can do |
+| --- | --- | --- |
+| **Scheduled** | Starts later. Shoppers see nothing yet. | Change it, or cancel it |
+| **Live** | On the shop now | End it |
+| **Ended** | Finished. Kept as a record. | Look at it |
+| **Not started** | A sale made by hand that was never switched on | Look at it |
+
+Press **⋯** at the end of a row (2 in the picture) for that sale's menu (3).
+**New sale** is at the top right (1).
+
+![The list of sales and a row menu](assets/merchant-guide/g2-sale-list.webp)
+
+Rows that say **Made by hand** are older sales that were not made with this
+form. You can end a live one. You cannot change it.
+
+#### Change a sale that has not started
+
+1. Click the sale in the list.
+2. Press **Change this sale** (1).
+3. The same form opens, already filled in. Change what you want.
+4. Press **Save changes**.
+
+![A scheduled sale with its two buttons](assets/merchant-guide/g2-sale-scheduled.webp)
+
+#### Cancel a sale that has not started
+
+1. On the sale's page press **Cancel this sale** (2 in the picture above).
+2. Read the message and press the red **Cancel this sale** (3). **Keep it**
+   closes the message and changes nothing.
+
+![Confirming the cancel](assets/merchant-guide/g2-sale-cancel.webp)
+
+The sale is removed. Shoppers never saw it.
+
+#### End a sale that is running
+
+1. Click the live sale.
+2. Press the red **End this sale now** at the top right.
+3. Read the message and press **End this sale now** again. **Keep it running**
+   closes it without ending.
+
+Prices go back to normal at once. The shop can take a minute to show it. The
+sale stays in the list as **Ended**.
+
+A sale that is running **cannot be changed**. To change it, end it and start a
+new one.
+
+### 3.6 Things that surprise people
+
+- **Sale prices are fixed when the sale starts.** If you change a product's
+  normal price during the sale, its sale price does not move. A size or
+  product you add later is not in the sale. To include it, end the sale and
+  start a new one.
+- **Two sales cannot run on the same product at the same time.** The page
+  tells you which sale is in the way. End or cancel that one, or choose other
+  products or dates.
+- **A shopper may already have the product in their bag** when a sale starts
+  or ends. When they press Place order, the order is held back once with "A
+  price in your bag changed. Please check the new total, then place your order
+  again."
+- **When nothing is on sale**, the shop hides its sale links and sale banners
+  by itself.
+
+### 3.7 How did the sale do?
+
+Click a sale in **Sale campaigns** and scroll down to **Results**.
+
+![The Results box of a sale](assets/merchant-guide/g2-sale-results.webp)
+
+| Line | Meaning |
+| --- | --- |
+| **Orders** | How many orders bought something from this sale |
+| **Pieces sold** | How many garments |
+| **Revenue** | Money from those garments at sale price |
+| **Discount given** | How much cheaper they were than the normal price |
+| **Average per order** | Revenue divided by orders |
+| **Pieces per order** | Pieces divided by orders |
+| **Average discount** | The usual percent off |
+| **Revenue per day** | A bar for each day |
+| **Best sellers in this sale** | The products that sold most |
+
+The line at the bottom says from which day orders are counted. A scheduled
+sale says "Results appear once the sale is live and orders come in."
 
 ---
 
-## 4. Discount codes and offers (promotions)
+## 4. Discount codes
 
-**When:** a code you hand out ("`EID20` for 20% off"), or an offer that
-applies by itself ("free delivery", "buy 2 get 1").\
-**Who:** Admin and above.
+**When:** you want to hand out a word such as `EID10`, or run an offer such as
+free delivery or "buy 2 get 1".\
+**What:** money comes off at checkout. The price tags on the shop do not change
+(for that, use a sale, 3.4).\
+**Who:** an Admin or a Super Admin.
 
-Shoppers type codes in the **Discount code** box in the checkout summary.
-One code per order: a second code replaces the first. The discount shows
-as its own line at checkout, on the confirmation page and on the
-customer's order page.
+A few words the screen uses: **promotion** means a discount code or offer.
+**BDT** and **৳** mean taka. **Cart** means the shopper's bag.
 
-![A code applied at checkout](assets/merchant-guide/04-13-checkout-code.webp)
+### 4.1 The six kinds, and the list of your codes
 
-If a code is refused, the box says why: **"That code isn't valid"** (no
-such code, or it is switched off), **"This code can't be used on this
-bag"** (its conditions are not met), or **"Choose your district first"**
-(a free-delivery code, before a district is chosen).
+| Kind | Takes money off | Example | Where |
+| --- | --- | --- | --- |
+| **Amount off products** | A fixed sum off chosen products | ৳200 off a sweater | 4.2 |
+| **Amount off order** | A fixed sum off the whole order | ৳300 off | 4.3 |
+| **Percentage off product** | A percent off chosen products | 15% off a sweater | 4.4 |
+| **Percentage off order** | A percent off the whole order | 10% off with `EID10` | 4.5 |
+| **Buy X Get Y** | Free or cheaper extra pieces | Buy 2, get 1 free | 4.6 |
+| **Free shipping** | The delivery charge | Free delivery | 4.7 |
 
-### 4.1 The six kinds
+You **cannot change the kind** after saving. To change it, delete the code and
+make a new one.
 
-Sidebar **Promotions → Create** → choose the kind → **Continue**.
+Click **Discount codes** in the left menu to see every code, with its **Method**
+(typed code or automatic) and **Status**. **⋯** at the end of a row
+has **Edit** and **Delete**. **Create** (1) makes a new one.
 
-![Promotions](assets/merchant-guide/04-01-promotions.webp)
+![The list of discount codes](assets/merchant-guide/g2-codes-list.webp)
 
-![Kinds](assets/merchant-guide/04-02-promo-type.webp)
+### 4.2 Amount off products
 
-| Kind                       | Example                                             |
-| -------------------------- | --------------------------------------------------- |
-| **Amount off products**    | ৳200 off the logo tee                               |
-| **Amount off order**       | ৳300 off any order                                  |
-| **Percentage off product** | 20% off everything in Sweaters                      |
-| **Percentage off order**   | 10% off the whole order (`TUNE10`)                  |
-| **Buy X Get Y**            | Buy 2 T-shirts, get 1 free                          |
-| **Free shipping**          | Free delivery (`FREESHIP`), for everyone or a group |
+**Use it when:** you want a fixed number of taka off certain products only.\
+**Example:** ৳200 off each Harbour Knit Sweater, up to 2 per order. A shopper
+buying one pays ৳2,000 instead of ৳2,200.
 
-### 4.2 The settings every kind shares
+#### Screen 1: Type
 
-![Method and status](assets/merchant-guide/04-06-method-status.webp)
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Amount off products** (1), then press **Continue** (2).
 
-- **Method — Promotion code** (1): shoppers must type the code. **Automatic**
-  (2): applies by itself to every bag that qualifies — no code.
-- **Status — Active** (3) to use it now; **Draft** keeps it switched off.
-- **Code** — what shoppers type, e.g. `EID20` (capitals; shoppers can type
-  it in any case).
-- **Who can use this code?** — leave empty for everyone, or **Add
-  condition** → **Customer group** to limit it (e.g. VIP customers).
-- **Usage Limit** — how many times it can be used across all orders, e.g.
-  100 for "first 100 orders". Empty = unlimited.
+![Choosing Amount off products](assets/merchant-guide/g2-d-amt-prod-type.webp)
 
-### 4.3 Value, and which items
+#### Screen 2: Details
 
-![Value and allocation](assets/merchant-guide/04-07-value-allocation.webp)
+1. **Method** (1). **Promotion code**: the shopper has to type the code.
+   **Automatic**: the offer works by itself for every bag that fits, and nobody
+   types anything. For this example keep **Promotion code**.
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type the word, here `KNIT200`. Use capital letters and
+   numbers with no spaces. A shopper may type it in small letters too.
+4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+   To limit it, see 4.8.
 
-- **Promotion Value** (1) — the percentage or the amount.
-- **Maximum Quantity** — how many pieces in one bag get the discount.
-- **Allocation** (2) — **Each**: every matching piece is discounted;
-  **Once**: only up to the maximum quantity.
-- **What items will the promotion be applied to?** — **Add condition** →
-  **Select Attribute** (1) → Product, Category, Type or Tag → the values.
-  "20% off Sweaters" = Category **In** Sweaters.
+![The top half of the Details screen](assets/merchant-guide/g2-d-amt-prod-top.webp)
 
-![Item conditions](assets/merchant-guide/04-08-item-conditions.webp)
+5. **Promotion Value** (5). The taka to take off each piece, here 200. BDT and
+   ৳ mean taka.
+6. **Maximum Quantity** (6). The most pieces that get the discount, here 2.
+7. **Allocation** (7). How to count that maximum:
+   - **Each**: the maximum is counted for every line in the bag separately (size
+     M is one line, size L is another).
+   - **Once**: the maximum is counted for the whole bag together.
 
-### 4.4 Amount off — pick Taka
+   Example with ৳200 off, maximum 1, and a bag holding 2 in size M and 2 in
+   size L: **Each** takes ৳400 off (one M and one L); **Once** takes ৳200 off.
+8. **What items will the promotion be applied to?** (8). Press
+   **Add condition**. Three boxes appear:
+   - first box: choose **Product** (4.8 lists the other choices);
+   - second box: choose **In**;
+   - third box: type part of the product's name and click the product. Click
+     outside the list to close it. The box then reads "1 Selected".
 
-For **Amount off order**, the **Currency Code** (1) condition starts empty
-and the amount box shows **USD $**. Choose **BDT** in the currency
-condition, then type the amount in Taka (2). Without BDT the code does
-nothing on a Taka order.
+   If you add no condition, the discount goes on **every** product.
+9. **Usage Limit** (9). How many times the code can be used by all shoppers
+   together, here 30. Leave it empty for no limit. A cancelled order gives
+   its use back. You **cannot change this number later**, so choose with care.
 
-![Currency](assets/merchant-guide/04-09-currency.webp)
+Press **Continue** at the bottom right.
 
-### 4.5 Buy X Get Y
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-amt-prod-bottom.webp)
 
-"What needs to be in the cart to unlock the promotion?" — the minimum
-quantity and the product(s) that must be bought. "What items will the
-promotion be applied to?" — the free (or discounted) piece(s).
+#### Screen 3: Dates & budget
 
-![Buy X Get Y](assets/merchant-guide/04-10-buy-x-get-y.webp)
+1. Keep **No dates or budget** (1). The code works until you switch it off.
+   (The other two choices are explained in 4.9.)
+2. Press **Save** (2) at the bottom right.
 
-### 4.6 Free delivery
+![The Dates and budget screen with No dates or budget chosen](assets/merchant-guide/g2-d-amt-prod-dates.webp)
 
-Choose **Free shipping**. Leave "What shipping methods…" empty for every
-delivery, or limit it to one delivery type (e.g. Inside Dhaka). Make it
-**Automatic** for "free delivery for everyone this week", or give it a
-code. The shopper sees the delivery charge and then a Discount line taking
-it off, as soon as they pick their district.
+#### Check it on the shop
 
-> **Not possible here: "free delivery over ৳3,000".** Medusa's conditions
-> are customer group, region, country, sales channel and currency — there
-> is no minimum order amount. A minimum-spend offer needs a developer.
+Open the shop, put one Harbour Knit Sweater in the bag, and go to checkout.
+Type `KNIT200` in **Discount code** and press **Apply**. ৳200 comes off (1),
+and the total goes from ৳2,260 (with ৳60 delivery) to ৳2,060.
 
-![Free shipping](assets/merchant-guide/04-11-free-shipping.webp)
+![KNIT200 at checkout](assets/merchant-guide/g2-proof-amt-prod.webp)
 
-### 4.7 Dates and budgets — campaigns
+#### Change it later
 
-The last step, **Campaign**, groups promotions with a **start and end
-date** and a **budget** (a total number of uses, or a total amount of
-discount). When the end date passes or the budget runs out, the promotion
-stops by itself. Choose **Without campaign** for an open-ended code.
+1. In the left menu click **Discount codes**, then click `KNIT200` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
 
-![Campaign](assets/merchant-guide/04-04-promo-campaign.webp)
+![The page of KNIT200 with its menu open](assets/merchant-guide/g2-m-amt-prod-page.webp)
 
-![Created](assets/merchant-guide/04-05-promo-created.webp)
+3. A panel opens on the right. You can change the status, the method, the code word, whether it is a fixed amount or a percentage, the amount, **Allocation** and **Maximum Quantity**.
+4. Press **Save** at the bottom.
 
-![Details](assets/merchant-guide/04-03-promo-details.webp)
+#### Switch it off
 
-### 4.8 Pause, change or delete
+1. Open `KNIT200`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
 
-Open the promotion → **⋯** → **Edit** (set Status to **Draft** to pause it,
-or change the value) or **Delete**.
+![Switching KNIT200 off](assets/merchant-guide/g2-m-amt-prod-off.webp)
 
-![Promotion menu](assets/merchant-guide/04-12-promotion-page.webp)
+At checkout the shopper who types it now reads "This code can't be used on
+this bag." To switch it on again, choose **Active** and press **Save**.
+
+#### Delete it
+
+1. Open `KNIT200`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `KNIT200` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for KNIT200](assets/merchant-guide/g2-m-amt-prod-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+### 4.3 Amount off order
+
+**Use it when:** you want a fixed number of taka off the whole order, whatever
+is in the bag.\
+**Example:** ৳300 off any order. A ৳2,200 sweater costs ৳1,900 plus delivery.
+
+#### Screen 1: Type
+
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Amount off order** (1), then press **Continue** (2).
+
+![Choosing Amount off order](assets/merchant-guide/g2-d-amt-order-type.webp)
+
+#### Screen 2: Details
+
+1. **Method** (1). **Promotion code**: the shopper has to type the code.
+   **Automatic**: the offer works by itself for every bag that fits, and nobody
+   types anything. For this example keep **Promotion code**.
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type the word, here `SAVE300`. Use capital letters and
+   numbers with no spaces. A shopper may type it in small letters too.
+4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+   To limit it, see 4.8.
+
+![The top half of the Details screen](assets/merchant-guide/g2-d-amt-order-top.webp)
+
+5. **Promotion Value** (5). The taka to take off the order, here 300.
+6. **Usage Limit** (6). How many times the code can be used by all shoppers
+   together, here 100. Leave it empty for no limit. A cancelled order gives
+   its use back. You **cannot change this number later**, so choose with care.
+
+Press **Continue** at the bottom right. There are no product conditions on
+this kind, because it is taken off the whole order.
+
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-amt-order-bottom.webp)
+
+#### Screen 3: Dates & budget
+
+1. Keep **No dates or budget** (1). The code works until you switch it off.
+   (The other two choices are explained in 4.9.)
+2. Press **Save** (2) at the bottom right.
+
+![The Dates and budget screen with No dates or budget chosen](assets/merchant-guide/g2-d-amt-order-dates.webp)
+
+#### Check it on the shop
+
+With one sweater in the bag, type `SAVE300` at checkout and press **Apply**.
+৳300 comes off (1) and the total is ৳1,960 including ৳60 delivery.
+
+![SAVE300 at checkout](assets/merchant-guide/g2-proof-amt-order.webp)
+
+#### Change it later
+
+1. In the left menu click **Discount codes**, then click `SAVE300` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
+
+![The page of SAVE300 with its menu open](assets/merchant-guide/g2-m-amt-order-page.webp)
+
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the amount. Leave **Allocation** as it is (**Across** means the money is spread over the items).
+4. Press **Save** at the bottom.
+
+#### Switch it off
+
+1. Open `SAVE300`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
+
+![Switching SAVE300 off](assets/merchant-guide/g2-m-amt-order-off.webp)
+
+At checkout the shopper who types it now reads "This code can't be used on
+this bag." To switch it on again, choose **Active** and press **Save**.
+
+#### Delete it
+
+1. Open `SAVE300`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `SAVE300` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for SAVE300](assets/merchant-guide/g2-m-amt-order-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+### 4.4 Percentage off product
+
+**Use it when:** you want a percent off certain products, only for people who
+have the code. (For everyone, with the old price crossed out, use a sale:
+3.4.)\
+**Example:** 15% off the Harbour Knit Sweater. ৳330 comes off one sweater.
+
+#### Screen 1: Type
+
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Percentage off product** (1), then press **Continue** (2).
+
+![Choosing Percentage off product](assets/merchant-guide/g2-d-pct-prod-type.webp)
+
+#### Screen 2: Details
+
+1. **Method** (1). **Promotion code**: the shopper has to type the code.
+   **Automatic**: the offer works by itself for every bag that fits, and nobody
+   types anything. For this example keep **Promotion code**.
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type the word, here `HARBOUR15`. Use capital letters and
+   numbers with no spaces. A shopper may type it in small letters too.
+4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+   To limit it, see 4.8.
+
+![The top half of the Details screen](assets/merchant-guide/g2-d-pct-prod-top.webp)
+
+5. **Promotion Value** (5). The percent, here 15. Type only the number.
+6. **Maximum Quantity** (6). The most pieces that get the discount, here 2.
+7. **Allocation** (7). **Each**: the maximum is counted for every line in the
+   bag separately (size M is one line, size L another). **Once**: the maximum is
+   counted for the whole bag together.
+8. **What items will the promotion be applied to?** (8). Press
+   **Add condition**. Three boxes appear:
+   - first box: choose **Product** (4.8 lists the other choices);
+   - second box: choose **In**;
+   - third box: type part of the product's name and click the product. Click
+     outside the list to close it. The box then reads "1 Selected".
+
+   If you add no condition, the discount goes on **every** product.
+9. **Usage Limit** (9). How many times the code can be used by all shoppers
+   together, here 40. Leave it empty for no limit. A cancelled order gives
+   its use back. You **cannot change this number later**, so choose with care.
+
+Press **Continue** at the bottom right.
+
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-pct-prod-bottom.webp)
+
+#### Screen 3: Dates & budget
+
+1. Keep **No dates or budget** (1). The code works until you switch it off.
+   (The other two choices are explained in 4.9.)
+2. Press **Save** (2) at the bottom right.
+
+![The Dates and budget screen with No dates or budget chosen](assets/merchant-guide/g2-d-pct-prod-dates.webp)
+
+#### Check it on the shop
+
+With one sweater in the bag, type `HARBOUR15` at checkout and press **Apply**.
+৳330 comes off (1) and the total is ৳1,930 including ৳60 delivery.
+
+![HARBOUR15 at checkout](assets/merchant-guide/g2-proof-pct-prod.webp)
+
+#### Change it later
+
+1. In the left menu click **Discount codes**, then click `HARBOUR15` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
+
+![The page of HARBOUR15 with its menu open](assets/merchant-guide/g2-m-pct-prod-page.webp)
+
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, the percent, **Allocation** and **Maximum Quantity**.
+4. Press **Save** at the bottom.
+
+#### Switch it off
+
+1. Open `HARBOUR15`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
+
+![Switching HARBOUR15 off](assets/merchant-guide/g2-m-pct-prod-off.webp)
+
+At checkout the shopper who types it now reads "This code can't be used on
+this bag." To switch it on again, choose **Active** and press **Save**.
+
+#### Delete it
+
+1. Open `HARBOUR15`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `HARBOUR15` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for HARBOUR15](assets/merchant-guide/g2-m-pct-prod-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+### 4.5 Percentage off order
+
+**Use it when:** you want a percent off everything in the bag. This is the
+usual "Eid code".\
+**Example:** `EID10` takes 10% off. ৳220 comes off a ৳2,200 sweater.
+
+This example also puts the code in the "Eid 2027" box of dates and budget. Make
+that box first (4.9).
+
+#### Screen 1: Type
+
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Percentage off order** (1), then press **Continue** (2).
+
+![Choosing Percentage off order](assets/merchant-guide/g2-d-pct-order-type.webp)
+
+#### Screen 2: Details
+
+1. **Method** (1). **Promotion code**: the shopper has to type the code.
+   **Automatic**: the offer works by itself for every bag that fits, and nobody
+   types anything. For this example keep **Promotion code**.
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type the word, here `EID10`. Use capital letters and
+   numbers with no spaces. A shopper may type it in small letters too.
+4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+   To limit it, see 4.8.
+
+![The top half of the Details screen](assets/merchant-guide/g2-d-pct-order-top.webp)
+
+5. **Promotion Value** (5). The percent, here 10.
+6. **Usage Limit** (6). How many times the code can be used by all shoppers
+   together, here 50. Leave it empty for no limit. A cancelled order gives
+   its use back. You **cannot change this number later**, so choose with care.
+
+Press **Continue** at the bottom right.
+
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-pct-order-bottom.webp)
+
+#### Screen 3: Dates & budget
+
+1. Choose **Use one you already made** (1).
+2. In the box that appears (2), choose **Eid 2027**. The page shows that box's
+   dates and limit under it.
+3. Press **Save** at the bottom right.
+
+![Choosing the Eid 2027 dates and budget](assets/merchant-guide/g2-code-dates.webp)
+
+(If you do not want dates, keep **No dates or budget** and press **Save**.)
+
+#### Check it on the shop
+
+With one sweater in the bag, type `EID10` at checkout and press **Apply**.
+৳220 comes off (1) and the total is ৳2,040 including ৳60 delivery.
+
+![EID10 at checkout](assets/merchant-guide/g2-proof-pct-order.webp)
+
+#### Change it later
+
+1. In the left menu click **Discount codes**, then click `EID10` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
+
+![The page of EID10 with its menu open](assets/merchant-guide/g2-m-pct-order-page.webp)
+
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the percent. Leave **Allocation** as it is (**Across** means the discount is spread over the items).
+4. Press **Save** at the bottom.
+
+#### Switch it off
+
+1. Open `EID10`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
+
+![Switching EID10 off](assets/merchant-guide/g2-m-pct-order-off.webp)
+
+At checkout the shopper who types it now reads "This code can't be used on
+this bag." To switch it on again, choose **Active** and press **Save**.
+
+#### Delete it
+
+1. Open `EID10`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `EID10` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for EID10](assets/merchant-guide/g2-m-pct-order-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+### 4.6 Buy X Get Y
+
+**Use it when:** you want "buy 2, get 1 free". "X" is what the shopper buys and
+"Y" is what they get free.\
+**Example:** buy 2 Harbour Knit Sweaters and get a third one free. The bag holds
+3 sweaters (৳6,600) and ৳2,200 comes off.
+
+This example is **Automatic**: the shopper types nothing.
+
+#### Screen 1: Type
+
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Buy X Get Y** (1), then press **Continue** (2).
+
+![Choosing Buy X Get Y](assets/merchant-guide/g2-d-bxgy-type.webp)
+
+#### Screen 2: Details
+
+1. **Method** (1). Choose **Automatic**, so it works by itself. (Choose
+   **Promotion code** if shoppers should type a word to get it.)
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type a name, here `BUY2GET1`. For an automatic offer this is
+   only your own label; shoppers do not type it.
+4. **Who can use this code?** (4). Leave it alone for everyone (4.8).
+
+![The top half of the Details screen](assets/merchant-guide/g2-d-bxgy-top.webp)
+
+5. **Maximum Quantity** (5). The most free pieces in one order, here 1. A bag
+   with 6 sweaters still gets only 1 free.
+6. **What needs to be in the cart to unlock the promotion?**
+   - **Minimum quantity of items** (6): how many must be bought, here 2.
+   - **Product** (7): which product they must buy. In the box under it choose
+     **In**, then in the next box type the name and click the product. It reads
+     "1 Selected".
+7. **What items will the promotion be applied to?**
+   - **Quantity of items promotion will apply to** (8): how many are free, here
+     1.
+   - **Product** (9): which product is free. Choose **In** again and pick the
+     product. It can be the same one or a different one.
+8. **Usage Limit** (10). **Leave it empty for an automatic offer.** If you type
+   a number, Save is refused with "Invalid request: Automatic promotions cannot
+   have a usage limit". With **Promotion code** you may set a limit.
+
+Press **Continue** at the bottom right.
+
+> Choose **In**, not **Equals**, in both Product lines. With **Equals** the box
+> looks empty after you pick a product, and you cannot tell what you chose.
+
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-bxgy-bottom.webp)
+
+#### Screen 3: Dates & budget
+
+1. Keep **No dates or budget** (1). The code works until you switch it off.
+   (The other two choices are explained in 4.9.)
+2. Press **Save** (2) at the bottom right.
+
+![The Dates and budget screen with No dates or budget chosen](assets/merchant-guide/g2-d-bxgy-dates.webp)
+
+#### Check it on the shop
+
+Put **3** sweaters in the bag and go to checkout. Without typing anything,
+**Discount** shows ৳2,200 off (1): the total is ৳4,460 including ৳60 delivery.
+
+The free piece has to be in the bag too. With only 2 in the bag nothing comes
+off.
+
+![BUY2GET1 at checkout](assets/merchant-guide/g2-proof-bxgy.webp)
+
+A shopper can use a typed code on top of an automatic offer. Both come off.
+
+#### Change it later
+
+1. In the left menu click **Discount codes**, then click `BUY2GET1` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
+
+![The page of BUY2GET1 with its menu open](assets/merchant-guide/g2-m-bxgy-page.webp)
+
+3. A panel opens on the right. You can change the status, the method, the name, fixed amount or percentage, the percent (100% means free; 50 would mean half price), **Allocation** and **Maximum Quantity**.
+4. Press **Save** at the bottom.
+
+#### Switch it off
+
+1. Open `BUY2GET1`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
+
+![Switching BUY2GET1 off](assets/merchant-guide/g2-m-bxgy-off.webp)
+
+To switch it on again, choose **Active** and press **Save**. (If you made it
+with a typed code instead, a shopper who types it now reads "This code can't be
+used on this bag.")
+
+#### Delete it
+
+1. Open `BUY2GET1`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `BUY2GET1` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for BUY2GET1](assets/merchant-guide/g2-m-bxgy-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+After you switch off an automatic offer, the discount simply stops appearing at
+checkout.
+
+### 4.7 Free shipping
+
+**Use it when:** you want to give free delivery.\
+**Example:** `FREEDEL` removes the ৳60 delivery charge inside Dhaka. A ৳2,200
+sweater then costs exactly ৳2,200.
+
+#### Screen 1: Type
+
+1. In the left menu click **Discount codes**.
+2. Press **Create** at the top right.
+3. Choose **Free shipping** (1), then press **Continue** (2).
+
+![Choosing Free shipping](assets/merchant-guide/g2-d-ship-type.webp)
+
+#### Screen 2: Details
+
+1. **Method** (1). **Promotion code**: the shopper has to type the code.
+   **Automatic**: the offer works by itself for every bag that fits, and nobody
+   types anything. For this example keep **Promotion code**.
+   (For "free delivery for everyone this week", choose **Automatic**, and leave
+   the usage limit empty.)
+2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
+   Draft code does not work at checkout. Use Draft when you want to prepare a
+   code today and switch it on later.
+3. **Code** (3). Type the word, here `FREEDEL`. Use capital letters and
+   numbers with no spaces. A shopper may type it in small letters too.
+4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+   To limit it, see 4.8.
+
+![The top half of the Details screen](assets/merchant-guide/g2-d-ship-top.webp)
+
+5. **What shipping methods will the promotion be applied to?** (5). **Do not
+   press Add condition.** Left empty, delivery is free both inside and outside
+   Dhaka. (The choices there are **Inside Dhaka** and **Outside Dhaka**.)
+6. **Usage Limit** (6). How many times the code can be used by all shoppers
+   together, here 20. Leave it empty for no limit. A cancelled order gives
+   its use back. You **cannot change this number later**, so choose with care.
+
+Press **Continue** at the bottom right.
+
+![The bottom half of the Details screen](assets/merchant-guide/g2-d-ship-bottom.webp)
+
+#### Screen 3: Dates & budget
+
+This example makes a new box of dates for this code.
+
+1. Choose **New dates & budget** (1).
+2. **Name** (2): type a name, here "Free delivery week".
+3. **Description**: optional.
+4. **Start date** and **End date**: optional. The code works only between them.
+5. **Limit (optional)**: leave empty, or see 4.9.
+6. Press **Save** (3).
+
+![Making new dates and budget for a code](assets/merchant-guide/g2-d-ship-dates.webp)
+
+#### Check it on the shop
+
+Put one sweater in the bag, go to checkout and **choose your district first**
+(there is no delivery charge to remove before that). Type `FREEDEL` and press
+**Apply**. ৳60 comes off (1) and the total is ৳2,200.
+
+![FREEDEL at checkout](assets/merchant-guide/g2-proof-ship.webp)
+
+A minimum order, such as "free delivery over ৳3,000", is not possible here.
+
+#### Change it later
+
+1. In the left menu click **Discount codes**, then click `FREEDEL` in the list.
+2. Press the three dots **⋯** (1) beside the status, then **Edit**.
+
+![The page of FREEDEL with its menu open](assets/merchant-guide/g2-m-ship-page.webp)
+
+3. A panel opens on the right. You can change the status, the method and the code word.
+4. Press **Save** at the bottom.
+
+#### Switch it off
+
+1. Open `FREEDEL`, press **⋯**, then **Edit**.
+2. Under **Status** choose **Inactive** (2).
+3. Press **Save** (3).
+
+![Switching FREEDEL off](assets/merchant-guide/g2-m-ship-off.webp)
+
+At checkout the shopper who types it now reads "This code can't be used on
+this bag." To switch it on again, choose **Active** and press **Save**.
+
+#### Delete it
+
+1. Open `FREEDEL`, press **⋯**, then **Delete**.
+2. A window asks you to type the code. Type `FREEDEL` in the box.
+3. Press **Delete**. The button stays grey until the word is typed exactly.
+   **Cancel** closes the window and keeps the code.
+
+![The delete window for FREEDEL](assets/merchant-guide/g2-m-ship-delete.webp)
+
+Deleting **cannot be undone**. If you may need the code again, switch it off
+instead.
+
+Deleting the code does not delete its "Free delivery week" dates. Delete those
+separately (4.9).
+### 4.8 Conditions: who can use it, and on what
+
+A **condition** is a rule that narrows a code. No condition means no limit.
+
+#### Who can use this code?
+
+1. On the **Details** screen, under **Who can use this code?**, press **Add
+   condition**.
+2. In the first box (1) choose:
+   - **Customer Group**: only people in a group you made (chapter 8.3);
+   - **Sales Channel**: only orders from one place (TuneWear Storefront is the
+     website; Facebook DM and Insta DM are orders you type in yourself).
+3. In the second box choose **In** (any of the ones you pick). **Not In** means
+   everyone except them.
+4. In the third box (2) click the group or channel.
+
+![A code limited to a customer group](assets/merchant-guide/g2-code-who.webp)
+
+A shopper has to be signed in to their account for the shop to know they are in
+a group.
+
+#### What items will the promotion be applied to?
+
+The first box offers:
+
+| Choice | Picks |
+| --- | --- |
+| **Product** | Single products |
+| **Product Category** | For example Sweaters |
+| **Product Collection** | A group you made, for example Winter |
+| **Product Type** | Who it is for: men, women, unisex, Kids |
+| **Product Tag** | Products with one of your tags |
+
+Then choose **In** or **Not In**, and pick from the list in the third box. The
+list shows only the first few: type part of the name to find the others.
+
+The **×** at the right of a condition removes it. **Clear all** removes every
+condition in that block. With two conditions, a product must match both.
+
+#### Change the conditions of a saved code
+
+Open the code. Its page has the boxes **Who can use this code?** and **What
+items will the promotion be applied to?** (Buy X Get Y also has the box for
+what must be bought). Press **⋯** on the box, then **Edit**, change the
+conditions and press **Save**.
+
+### 4.9 Code dates & budgets
+
+A box of rules for codes: a start date, an end date and a shared limit. It
+does **nothing** until a code is inside it, and it never changes prices.
+
+Click **Discount codes**, then **Code dates & budgets** under it. **Create** (1)
+makes a new box. Click a row to open one.
+
+![The list of dates and budgets](assets/merchant-guide/g2-groups-list.webp)
+
+#### Make one
+
+1. Press **Create**.
+2. **Name** (1): for example "Eid 2027". **Description** is optional.
+3. **Start date** and **End date** (2): optional.
+4. **Limit (optional)**. One limit shared by every code in this box.
+   - **Usage**: a number of times. Type it in **Limit** (3).
+   - **Spend**: a total amount of discount money, for example ৳10,000. An order
+     that would go past it gets no discount at all.
+   - **Limit usage per**: leave empty to count everyone together. **Customer**
+     counts each customer separately; **Email** counts each email address
+     separately, so the shopper must type an email (it is otherwise optional for
+     Cash on Delivery). Someone with a second email can get round it.
+5. Press **Create** (4).
+
+![The form for new dates and budget](assets/merchant-guide/g2-code-group.webp)
+
+You can also make one while making a code (**New dates & budget**, see 4.7).
+
+#### Its page
+
+![The page of the Eid 2027 dates and budget](assets/merchant-guide/g2-group-page.webp)
+
+- **Add** (1) puts existing codes in the box. Tick the codes and press **Save**.
+
+  ![Ticking codes to add](assets/merchant-guide/g2-group-add.webp)
+
+- **⋯** (2) beside **Configuration** changes the start and end dates.
+- **⋯** (3) beside **Budget limit** changes the limit. **Budget used** shows how
+  much of it is gone.
+- **⋯** (4) at the top has **Edit** (name and description) and **Delete**.
+- To take a code out of the box, press **⋯** on the code's row, or tick it, and
+  choose **Remove**.
+
+On a code's own page, the box **Dates & budget** shows which box it is in.
+**⋯** there has **Go to dates & budget** and **Edit** (to choose another or
+none). A code with none shows **Add dates or budget**.
+
+![The dates and budget menu on a code](assets/merchant-guide/g2-code-dates-menu.webp)
+
+#### Delete one
+
+Open it, press **⋯** at the top, then **Delete**, and **Delete** again.
+
+![Confirming the delete](assets/merchant-guide/g2-group-delete.webp)
+
+This cannot be undone.
+
+### 4.10 What the shopper sees
+
+The shopper types the code in **Discount code** at checkout and presses
+**Apply**. The discount gets its own line, and it shows on the order afterwards.
+The **×** beside the applied code removes it. **One typed code per order**: to
+use another, remove the first.
+
+![A switched off code refused at checkout](assets/merchant-guide/g2-proof-off.webp)
+
+| Message | Means |
+| --- | --- |
+| **That code isn't valid.** | There is no such code. Check the spelling. |
+| **This code can't be used on this bag.** | It is switched off, or the bag does not meet its conditions, dates or limit. |
+| **... A free delivery code needs your district chosen first.** | Choose the district, then press Apply again. |
+| **That discount code has been used up. Remove it, then place your order again.** | Its limit ran out while the shopper was checking out. |
+
+### 4.11 Good to know
+
+- A code also works on a sale price (3.1).
+- The **offer strip** on the home page shows while a sale is running. It does
+  not check the code written on it. After switching a code off, change or hide
+  the strip (chapter 11).
+- The two codes already in your shop, `TUNE10` and `FREESHIP`, work like the
+  ones above.
 
 ---
 
 ## 5. Delivery charges
 
-**When:** the courier's rate changes, or you want a different charge
-inside or outside Dhaka.\
-**Who:** Admin and above.
+**When:** your courier's price changes, or you want a different charge inside
+or outside Dhaka.\
+**What:** what a shopper pays for delivery.\
+**Who:** an Admin or a Super Admin.
 
-Checkout charges by district:
+There are two charges:
 
-| Delivery          | For                         | Staging price |
-| ----------------- | --------------------------- | ------------- |
-| **Inside Dhaka**  | the **Dhaka district** only | ৳60           |
-| **Outside Dhaka** | every other district        | ৳160          |
+| Charge | Used for | Today |
+| --- | --- | --- |
+| **Inside Dhaka** | Dhaka district | ৳60 |
+| **Outside Dhaka** | Every other district | ৳160 |
 
-The shopper sees the charge the moment they pick their district, and the
-order is charged exactly that. Change a price here and checkout shows the
-new one straight away — no code, no deploy. The website's **Shipping**
-page lists the same deliveries and prices, read from here, so it changes
-too within a few seconds; there is nothing to edit in Payload.
+The shopper sees the charge as soon as they pick their district at checkout.
 
-> **Notice (M52, 2026-12-15).** Payload was removed; the Shipping page's words are now edited in the page editor (**Pages**).
+### 5.1 Change a charge
 
-> **Only change prices — never add or delete a delivery.** Checkout picks
-> the delivery by a hidden setting, not by its name, so a second delivery
-> can be charged instead of the real one: a leftover "Test" delivery
-> charged ৳180 instead of ৳60. To try a new price, change the real
-> delivery (5.1).
+1. In the left menu click **Site settings** (1).
+2. Press the card **Delivery charges** (2).
 
-### 5.1 Change a delivery charge
+   ![Site settings with the Delivery charges card](assets/merchant-guide/g2-delivery-card.webp)
 
-1. **Settings** (bottom of the sidebar) → **Locations & Shipping** (1) →
-   **Dhaka Warehouse** (2).
+3. Type the new amount in **Inside Dhaka** (1), **Outside Dhaka** (2), or both.
+4. Press **Save** (3). The button stays grey until you change a number.
 
-   ![Locations](assets/merchant-guide/04b-01-locations.webp)
+![The Delivery charges screen](assets/merchant-guide/g2-delivery.webp)
 
-2. Under **Shipping options**, the **⋯** (1) beside the delivery to change.
+The new charge applies to new orders at once. Orders already placed keep the
+old charge. The **Shipping** page of your shop shows the new numbers too.
+**Back to site settings** returns to the cards.
 
-   ![Shipping options](assets/merchant-guide/04b-02-option-menu.webp)
+### 5.2 Free delivery
 
-3. **Edit prices** (1).
+Do not type 0 to give free delivery for a few days: it is easy to forget to
+change it back. Make a **Free shipping** code or automatic offer instead
+(4.7). You can give it an end date.
 
-   ![Edit prices](assets/merchant-guide/04b-03-edit-prices.webp)
+### 5.3 What not to do
 
-4. Click the price (1), type the new amount, **Save** (2).
-
-   ![Price](assets/merchant-guide/04b-04-price-grid.webp)
-
-   ![Saved](assets/merchant-guide/04b-05-saved.webp)
-
-> **Free delivery is a promotion** (4.6), not a ৳0 price here — a ৳0
-> price would make delivery free for everyone, always.
-
-### 5.2 Shipping profiles — you do not need one
-
-Inside and outside Dhaka are **not** shipping profiles; they are the
-deliveries above. Every product uses the one **Default Shipping Profile**,
-and every delivery belongs to it. Do not create another profile: a product
-moved to a profile with no delivery cannot be ordered at all — checkout
-has nothing to charge it.
-
-### 5.3 A delivery is missing
-
-If **Inside Dhaka** or **Outside Dhaka** is no longer in the list, do not
-create a new one — tell your developer. A new delivery needs a hidden
-setting the admin cannot show clearly, and a wrong one charges the wrong
-price at checkout.
+- Do not add, rename or delete delivery options anywhere under **Settings**.
+  The shop offers only the two above, and changing them there can break
+  checkout.
+- If checkout offers no delivery at all, call your developer.
 
 ---
 
 ## 6. Inventory (stock)
 
-**When:** new stock arrives, a count is wrong, a size sells out.\
-**Who:** Staff and above.
+**When:** new pieces arrive, a count is wrong, or you want to see what is
+running out.
+**What:** one table with the stock of every product.
+**Who:** see chapter 12 for what each role may do.
 
 ### 6.1 The Inventory page
 
-Sidebar **Inventory** (1). One table: a row for every garment and colour, a
-column for every size, and in each a box with the number **in stock**.
-Find one by name, or narrow the list by **Category**, **Type** or **Tag**
-(2); **Clear filters** shows everything again. **Running low** (3 or
-fewer left) and **Sold out** (3) show only those. These always look through
-every product, not just the page on screen; 20 products show per page, with
-**Next** and **Prev** at the bottom.
+Click **Inventory** on the left.
 
-Under each box (4): **in orders** — pieces already sold but not yet shipped
-— and how many are **left** to sell. The website sells only what is left.
-Worked example: Cable Knit Turtleneck, size L — 45 in stock, 6 in
-orders, 39 left.
+![The Inventory page](assets/merchant-guide/g1-06-inventory.webp)
 
-![The Inventory page](assets/merchant-guide/05-10-stock-page.webp)
+Each line is a product in one colour. Each column is a size. The number in a
+box is how many are **on your shelf**. A dash means the product has no such
+size.
 
-### 6.2 Changing a count
+- The buttons and boxes marked (1) and (2) only narrow the list.
+- **Set the count** and **+ Received** (3): what your typing means (6.2 and
+  6.3).
+- Click a product's name to open its page.
+- 20 products show on a page. Use **Next** and **Prev** at the bottom.
 
-Type the new number **in stock** in the box (1) — not what is left;
-the shop takes the orders off by itself. Then, under the table (2):
-**Save** puts it on the website; **Undo** puts the boxes back. Change as
-many boxes as you like, then Save once. A box cannot go below what is in
-orders: those pieces are already sold.
+Under some boxes you see small words:
 
-![Change a count, then Save](assets/merchant-guide/05-11-stock-save.webp)
+- **in orders**: pieces customers have ordered that are not packed yet. They
+  are still on your shelf, but promised.
+- **left**: how many can still be sold. The shop sells only these.
+- **Sold out**: none left to sell.
 
-The same boxes are on each product's own page, in the **Sizes and stock**
-box (1), next to each size's photo, SKU and price.
+Example: a box says 45, with **6 in orders** and **39 left**.
 
-![Sizes and stock on the product page](assets/merchant-guide/05-12-product-stock.webp)
+Under a product's name, **Running low** (3 or fewer left) or **Sold out** is a
+quick warning, and **Draft** means it is not on the shop.
 
-Every size is always counted: when it reaches 0 the website shows it
-crossed out as sold out, and nobody can buy it.
+### 6.2 Set the count: "I counted them"
 
-### 6.3 When stock really goes down
+Use this when you have counted the shelf and want the number to be right.
 
-1. **Order placed** → the pieces are **reserved**. In stock stays the same;
-   available drops at once, so nobody else can buy the last one.
-2. **Order fulfilled** (packed, chapter 7) → in stock goes down and the
-   reservation disappears. Available does not change again.
-3. **Order cancelled before fulfilling** → the reservation is released and
-   the piece is available again.
+![Set the count, then Save](assets/merchant-guide/g1-06-set-count.webp)
+
+1. Make sure **Set the count** (1) is dark. It is, when the page opens.
+2. Type the number you counted in the box (2). Type everything on the shelf,
+   including pieces waiting in orders. Do not take them off yourself.
+3. A bar appears at the bottom. Click **Save** (3). **Undo** puts the old
+   numbers back.
+
+Example: you counted **20** size M. Type `20`. The box now says 20, whatever
+it said before.
+
+You can change many boxes and click **Save** once. A number cannot be smaller
+than the pieces in orders; the box says **At least …** and **Save** stays
+off.
+
+### 6.3 + Received: "more arrived"
+
+Use this when a new lot comes in. You type only what arrived, and the admin
+adds it.
+
+![+ Received, then Add to stock](assets/merchant-guide/g1-06-received.webp)
+
+1. Click **+ Received** (1). The boxes become empty. Under each one, **Now**
+   shows what you have.
+2. Type how many arrived (2). **Will be** shows the new total.
+3. Click **Add to stock** (3). **Undo** clears what you typed.
+
+Example: you have 8 and **10 more arrived**. Type `10`. You now have 18.
+
+**Set the count or + Received?** If you type 10 with **Set the count** you end
+up with 10. If you type 10 with **+ Received** you end up with 8 + 10 = 18.
+
+To switch between them, save or undo your typing first.
+
+If the screen says it **could not tell whether they were added**, do not press
+again. Look at the **Now** numbers first, or you may add them twice.
+
+### 6.4 Stock on a product's own page
+
+The **Sizes and stock** box on a product's page (1.9) also changes stock. It
+works like **Set the count**. **+ Received** is only on the Inventory page.
+
+### 6.5 When the numbers change
+
+1. **An order is placed:** the pieces are held. The box keeps its number,
+   **in orders** goes up and **left** goes down.
+2. **You pack the order** (chapter 7): the number in the box goes down.
+3. **You cancel the order before packing:** the hold is released.
+
+A hold never ends by itself. An order you leave unpacked keeps those pieces
+from other shoppers until you pack it or cancel it.
 
 ---
 
 ## 7. Orders
 
-**Who:** Staff and above — except **Capture payment** and **Refund**, which
-need Admin (7.6).
+**When:** every day.\
+**What:** see new orders, pack them, send them, take the money, and handle
+cancellations and returns.\
+**Who:** every staff login can open, pack and send orders. Taking money and
+giving money back need an **Admin** or a **Super Admin**.
 
-### 7.1 What the shopper sees
+Three things the screen says about an order:
 
-At checkout the shopper picks **Cash on Delivery** or **Online Payment**
-(card, bKash, Nagad through SSLCommerz):
+| Word | Means |
+| --- | --- |
+| **Fulfilled** | Packed. ("Fulfillment" is the parcel.) |
+| **Captured** | The money is in. |
+| **Authorized** | Cash on Delivery: the money is still to be collected. |
 
-![Checkout](assets/merchant-guide/06-01-checkout-cod.webp)
+**Stock:** when an order is placed, the piece is only held for it. Stock goes
+down when you pack it. A held piece stays held until you pack or cancel the
+order, so do not leave old orders lying.
 
-After placing an order the shopper gets this page, with an order reference
-like **TW-Q2NG7A**. That is what they will quote on WhatsApp.
+### 7.1 What the shopper does
 
-![Order confirmed](assets/merchant-guide/06-02-order-confirmed.webp)
+At checkout the shopper gives a name, a Bangladesh mobile number (11 digits,
+starting 01), an address, district and area. A landmark and postal code are
+optional. **Email** is optional for Cash on Delivery and needed for online
+payment. Then they choose how to pay:
 
-### 7.2 Finding an order
+- **Cash on Delivery** (1): they pay the rider.
+- **Online Payment** (2): card, bKash or Nagad on the SSLCommerz page.
+  SSLCommerz is the company that takes the money online.
 
-Sidebar **Orders**. Paste the shopper's `TW-…` reference — or their phone
-number — into the search box to find it. The list shows each order's
-customer by **name** and their **Phone**.
+![The two ways to pay](assets/merchant-guide/g2-checkout-payment.webp)
 
-To show or hide columns, press the **sliders** button above the list:
-**Search columns** at the top of that menu finds one by name.
+After ordering they see an order reference such as **TW-27957F** (1). This is
+what they quote when they message you.
 
-![Orders](assets/merchant-guide/06-03-orders-list.webp)
+![The order confirmed page](assets/merchant-guide/g2-order-confirmed.webp)
 
-![Search by reference](assets/merchant-guide/06-04-orders-search-reference.webp)
+An order placed while signed in also appears in the shopper's account. An order
+placed without signing in does not move into an account later.
 
-### 7.3 From placed to done — the four steps
+One phone number can place only about five Cash on Delivery orders in an hour.
+After that the shop says "Too many orders were placed with this phone number in
+the last hour. Please try again a little later."
 
-| Step                  | What it means                                              | What happens to stock and money |
-| --------------------- | ---------------------------------------------------------- | ------------------------------- |
-| **Fulfill**           | You picked and packed the items — "ready for the courier". | Stock goes down for real (6.3). |
-| **Mark as shipped**   | Handed to the courier. Say which courier, and its link.    | —                               |
-| **Mark as delivered** | The customer has it.                                       | —                               |
-| **Capture payment**   | For Cash on Delivery: the rider handed over the cash.      | The order counts as paid.       |
+The shop sends **no email or SMS** to you or the shopper. Message the shopper
+yourself.
 
-**Fulfill** — order page → **⋯** → **Fulfill items**. The number beside
-each item is **how many of it go in this package** (not stock) — send
-part of an order now and the rest later if one piece is late. It also
-shows which location the stock leaves from.
+### 7.2 Know when a new order comes
 
-![Fulfill](assets/merchant-guide/06-05-fulfill-menu.webp)
+**The bell** at the top right (1) lists new orders and sizes running low or
+sold out. Click a line in the list to open that order or product.
 
-![Fulfill form](assets/merchant-guide/06-06-fulfill-form.webp)
+![The bell](assets/merchant-guide/g2-bell-icon.webp)
 
-![Fulfilled](assets/merchant-guide/06-07-fulfilled.webp)
+While the admin is open on your screen, a small box also appears at the bottom
+right for each new one. Click **Open** (1) to go to it, or **✕** to close the
+box.
 
-**Mark as shipped** → the two boxes are already open:
+![The pop-up for a new order](assets/merchant-guide/g5-07-new-order-popup.webp)
 
-- **Courier provider** — pick the courier from the list (Pathao,
-  Steadfast, RedX…). Not there? Pick **Other courier** and type its name
-  in the box that appears.
-- **Tracking URL** — paste the parcel's tracking link from the courier's
-  app or website (it starts `https://`).
+Press the bell. At the top are two switches:
 
-**Save.** On the order page the courier's name then appears under
-**Tracking**, as a link to that parcel. Leave both boxes empty and the
-order is still marked shipped, just without a courier.
+- **Sound** (2): a short chime when something new arrives, while the admin is
+  open.
+- **Desktop alerts** (3): a pop-up on your computer for new orders, even when
+  the admin page is closed. The browser must be running.
 
-![Mark as shipped](assets/merchant-guide/06-08-mark-shipped.webp)
+![The bell panel with its two switches](assets/merchant-guide/g2-bell.webp)
 
-![Tracking](assets/merchant-guide/06-09-tracking.webp)
+Each person sets their own switches. Turning **Desktop alerts** off stops them
+on all your computers; turning it on sets up the computer in front of you. The
+pop-up's own sound is controlled by your computer, not by the **Sound** switch.
+The **Orders** page may also show a button **Turn on alerts on this computer**;
+it does the same. Your browser asks for permission: choose **Allow**. Alerts do
+not work in a private window.
 
-![Shipped](assets/merchant-guide/06-10-shipped.webp)
+The bell can also say:
 
-**Mark as delivered.**
+| Message | What to do |
+| --- | --- |
+| **Running low** or **Sold out** | Order more stock (chapter 6). |
+| **A payment arrived with no matching order: check SSLCommerz** | See 7.13. |
+| **Refund this online payment in the SSLCommerz merchant panel** | See 7.9. |
+| **Risky online payment on order TW-…** | SSLCommerz is not sure about this payment. Call the customer before you send the parcel. |
 
-![Mark as delivered](assets/merchant-guide/06-11-mark-delivered.webp)
+A risky order is not stopped or cancelled, so you decide. If you are not
+satisfied after the call, refund the money in the SSLCommerz merchant panel,
+then cancel the order.
 
-![Confirm](assets/merchant-guide/06-12-delivered-confirm.webp)
+If a customer says the checkout shows **Too many tries**, ask them to wait a
+few minutes and try again.
 
-**Capture payment** — for Cash on Delivery, once the cash is in. Online
-payments (SSLCommerz: card, bKash, Nagad) are captured already.
+### 7.3 The Orders list
 
-![Capture](assets/merchant-guide/06-13-capture.webp)
+Click **Orders**. The newest is at the top. The list refreshes by itself while
+open; **Refresh** checks at once.
 
-![Confirm](assets/merchant-guide/06-14-capture-confirm.webp)
+![The Orders list](assets/merchant-guide/g2-orders-list.webp)
 
-![Done](assets/merchant-guide/06-15-order-complete.webp)
+- The buttons **To pack**, **To ship** and **Cash to collect** (1) show only
+  those orders. Press the same button again to see all.
+- **Code** is the TW reference. Scroll sideways to see **Delivery charge**,
+  **Discount** and **Total**.
 
-**Printing an invoice.** On any order, at the top of the **Summary** box,
-beside the **⋯** menu, there are two buttons:
+Click any row to open the order.
 
-| Button                    | For                                                               |
-| ------------------------- | ----------------------------------------------------------------- |
-| **Print invoice (A4)**    | A normal printer. One A4 page (more for a very long order).       |
-| **Print receipt (80 mm)** | A small receipt printer (80 mm paper roll). A narrow paper strip. |
+#### To pack
 
-Each opens the invoice in a new tab; press **Print** there (or `Ctrl+P`).
-Use the button that matches your printer — an A4 invoice sent to a receipt
-printer comes out tiny.
+1. Press **To pack**. The list shows the orders waiting to be packed.
+2. Press **Pack all new orders**. The number on the button is how many.
+3. A question asks **Pack all … orders?** Press **Pack all**, or **Not yet** to
+   stop.
+4. **Print invoices** and **Print receipts** appear for the orders just
+   packed. If one could not be packed, a message names it: open it to see why.
 
-The invoice shows the shop's phone, email and address exactly as they are
-on the website's **Contact** page — change them there (11.4) and every
-invoice follows. Its number is the order reference the customer saw
-(`TW-…`). It always shows the order as it is now, so print again after a
-change. There are no pictures on it, on purpose.
+Use this only when every one of those parcels is really packed, because their
+stock goes down.
 
-Under each item, the order page now says which size (and colour) was
-ordered — **Size: S** — rather than a bare "S".
+![The To pack filter](assets/merchant-guide/g2-filter-pack.webp)
 
-### 7.4 DM orders — Draft orders
+#### To ship
 
-**When:** someone orders on Instagram, Facebook or WhatsApp. Type the order
-in so stock, sales and Analytics include it.
+Press **To ship**, then **Print invoices** (A4 paper) or **Print receipts**
+(receipt printer). All the packed parcels open together in a new tab, up to 100
+at a time. In that tab press the printer picture, or **Ctrl** and **P**.
 
-Sidebar **Orders → Drafts** (1) → **Create** (2). The list shows each draft's
-customer, phone, where it came from and its total.
+![The To ship filter](assets/merchant-guide/g2-filter-ship.webp)
 
-![Draft orders](assets/merchant-guide/06-16-drafts.webp)
+#### Cash to collect
 
-1. **Order came from** (1): **Facebook DM**, **Insta DM** or the website.
-   Then the **Customer** (2) if they have bought before, or just their
-   **Email**. Then the **delivery address** (3): name, address, area /
-   thana, **District** and **Phone**. The phone is needed: every order gets
-   a call before packing. Bangladesh and the billing address are filled in
-   for you. **Save** (4).
+Orders sent or delivered whose cash you have not recorded yet.
 
-   ![Draft form](assets/merchant-guide/06-17-draft-form.webp)
+![The Cash to collect filter](assets/merchant-guide/g2-filter-cash.webp)
 
-   Choosing a customer (1) fills in their name, address, district and
-   phone (2) by itself — from their saved address, or else their last
-   order. A note at the top says where it came from. Check it with the
-   customer and change anything that is different before you save.
+#### Export to a file
 
-   ![The customer's details filled in](assets/merchant-guide/06-17b-draft-customer-filled.webp)
+1. Press **Export**.
+2. Press **Export** (1). The file downloads by itself after a few seconds. It
+   opens in Excel.
 
-2. **Items** → **Edit** → **+** → **Add items** → pick the size → **Save**.
+![The export panel](assets/merchant-guide/g2-orders-export.webp)
 
-   ![Edit items](assets/merchant-guide/06-18-draft-edit-items.webp)
+Export needs an Admin.
 
-   ![Plus](assets/merchant-guide/06-19-draft-add-plus.webp)
+### 7.4 From new order to money, step by step
 
-   ![Add items](assets/merchant-guide/06-20-draft-add-items.webp)
+Open the order. The **Next step** box at the top always shows the one button to
+press now.
 
-   ![Pick size](assets/merchant-guide/06-21-draft-pick-variant.webp)
+![An order page](assets/merchant-guide/g2-order-page.webp)
 
-   ![Save](assets/merchant-guide/06-22-draft-items-save.webp)
+**First, check it** (call or message before packing):
 
-3. **Delivery** → **Add delivery charge** (1).
+- **WhatsApp customer** (3) opens a chat with the shopper.
+- The phone number (4) is under **Contact**; the small button beside it copies
+  it. Confirm the size, the address and that they still want it.
+- The payment label (5) says **Authorized** (collect cash) or **Captured**
+  (already paid online).
 
-   ![Add delivery charge](assets/merchant-guide/06-23-draft-add-shipping.webp)
+The shop keeps no record of your call.
 
-   Pick **Inside Dhaka** or **Outside Dhaka** (1) — Inside Dhaka for the
-   Dhaka district. **Different amount** (2) only if this order's delivery
-   costs something else. **Add** (3).
+**Step 1: Pack.** Press **Pack all** (1), then **Pack all** again in the window
+(**Not yet** closes it). The pieces leave your stock.
 
-   ![Delivery charge](assets/merchant-guide/06-24-draft-shipping-option.webp)
+**Step 2: Print.** **Print invoice (A4)** (2) is for a normal printer. **Print
+receipt (80 mm)** is for a small receipt printer. It opens in a new tab; press
+the printer picture there, or Ctrl+P. The invoice shows your shop details, the
+TW reference and what is still due.
 
-   Then **Save** (1) on the Delivery page.
+**Step 3: Give it to the courier.** Paste the courier's tracking link (1) if
+you have one, press **Given to courier** (2), and confirm.
 
-   ![Save](assets/merchant-guide/06-26-draft-shipping-save.webp)
+![The Next step box for the courier](assets/merchant-guide/g2-order-ship.webp)
 
-4. **Convert to order** → confirm. It is now a normal order (7.3).
+**Step 4: Delivered.** When the shopper has the parcel and you have the cash,
+press **Delivered and cash received** (1) and confirm. Undoing this needs a
+refund.
 
-   ![Convert](assets/merchant-guide/06-27-draft-convert.webp)
+![The Delivered and cash received button](assets/merchant-guide/g2-order-delivered.webp)
 
-   ![Confirm](assets/merchant-guide/06-28-draft-convert-confirm.webp)
+The order now shows **Captured** and **Delivered**.
 
-   ![Converted](assets/merchant-guide/06-29-draft-converted.webp)
+#### The other things you may see in Next step
 
-### 7.5 Orders in a customer's account
+| Button or sentence | When | What to do |
+| --- | --- | --- |
+| **Delivered** | The order was paid online, or your login may not record cash (Staff) | Press it and confirm. It only marks the parcel delivered. |
+| **Cash received** | The parcel is marked delivered but the cash is not recorded | Press it and confirm when the money is in your hand. |
+| "… Use the panels below." | The order has a return or a change, is only partly packed, or went out in two parcels | There is no one button. Use the boxes lower on the page (7.6 to 7.10). |
 
-An order placed while the customer is **logged in** appears in their
-account (/account and /account/orders). An order placed **as a guest**
-stays a guest order — it does not move into an account later, even with
-the same email. At checkout a logged-in customer's email is locked to
-their account's.
+The **Payments** box also has **Capture payment**, for money you get before the
+parcel is delivered (for example the shopper sent bKash first). Press it only
+when the money is really in.
 
-### 7.6 When a new order arrives — what to do, in order
+#### Pack only some of the pieces
 
-**When:** every new order, from the first look to a refund if it comes
-back. The pictures follow one demo order (#20) the whole way through.
+**When:** one piece is not ready yet and you want to send the rest.
 
-**Who:** Staff and above for 7.6.1–7.6.6. **Capture payment** (7.6.4) and
-**Refund** (7.6.7) need **Admin** — a Staff login does not have permission
-for either. Ask an Admin, or your developer if Staff should be allowed.
+1. In the **Unfulfilled Items** box press **⋯**, then **Fulfill items**.
+2. **Location** and **Shipping method** are filled in already. Leave them.
+3. Under **Items to fulfill**, type how many of each piece are in this parcel
+   (1). Type `0` for a piece that is not going yet.
+4. Press **Create Fulfillment** (2). Those pieces leave your stock.
 
-| Step  | What                              | Every order?            |
-| ----- | --------------------------------- | ----------------------- |
-| 7.6.1 | Open the newest order             | Yes                     |
-| 7.6.2 | See how it was paid               | Yes                     |
-| 7.6.3 | Call first (no system check now)  | Yes                     |
-| 7.6.4 | Pack, ship, deliver, take payment | Yes                     |
-| 7.6.5 | Cancel                            | Only if it is not going |
-| 7.6.6 | A customer sends something back   | Only for a return       |
-| 7.6.7 | Give the money back               | Only for a refund       |
-| 7.6.8 | The reason lists                  | Rarely                  |
+![Choosing what goes in the parcel](assets/merchant-guide/g5-07-fulfill-form.webp)
 
-#### 7.6.1 Open the newest order
+Each parcel gets its own **Fulfillment** box (#1, #2). Send each one with
+**Mark as shipped** in its box. Do the same later for the pieces you left.
 
-**The shop does not email or text you about new orders yet.** Open
-**Orders** at least every morning and evening.
+The **Activity** box on the right lists everything that happened to the order:
+placed, paid, packed, sent, returned.
 
-1. Sidebar **Orders** (1).
-2. The list checks for new orders every 2 minutes while it is open, and
-   again whenever you come back to it. **Refresh** (2) checks straight
+#### Choose the courier by name (another way for step 3)
+
+To record which courier, use the **Fulfillment #1** box lower down instead:
+press **Mark as shipped**, choose the courier (1) (Pathao, Steadfast, RedX,
+Paperfly, eCourier, Sundarban Courier, SA Paribahan or Other courier), paste
+the tracking link (2), and press **Save** (3). **Mark as delivered** in the
+same box marks it delivered without recording cash.
+
+![Choosing the courier](assets/merchant-guide/g2-courier.webp)
+
+### 7.5 Online payment orders
+
+An online order appears only after SSLCommerz has confirmed the money, so it is
+already **Captured**. Pack and send it the same way. There is no cash step.
+
+### 7.6 Change an order
+
+#### Change the items (before packing)
+
+1. In the **Summary** box press **⋯**, then **Edit order**.
+2. **Add items** (1) opens a list of every size: tick the one you want and
+   press **Save**. Change the number (2). The **⋯** (3) has **Duplicate** and
+   **Remove**. A removed line stays, marked **Removed**; its **⋯** then offers
+   **Undo**.
+3. **Note** is for your own team.
+4. Press **Confirm Edit** (4), then **Continue**. It cannot be undone.
+   **Cancel Edit** keeps the order as it was.
+
+![Editing an order](assets/merchant-guide/g2-edit-order.webp)
+
+"Estimated difference" includes money not yet paid, so it is not zero for an
+unpaid Cash on Delivery order.
+
+#### Change the address or email
+
+Press **⋯** on the **Customer** box. Choose **Shipping address**, **Billing
+address** or **Email**, change it and press **Save**.
+
+**Move the order to another customer** (it was placed under the wrong email):
+the same **⋯**, then **Transfer ownership**. Under **Account type** choose
+**Guest**, type the right email in **New owner email** and press **Save**. Do
+not use **Registered**: it waits for the other person to accept, and this shop
+sends no email to ask them.
+
+![The customer menu](assets/merchant-guide/g2-customer-menu.webp)
+
+### 7.7 Cancel an order
+
+**When:** the shopper changed their mind, never answers, or the order is fake.
+
+#### Not packed yet
+
+1. Press **⋯** (1) in the top box of the order, then **Cancel** (2).
+
+   ![Cancel in the order menu](assets/merchant-guide/g2-cancel-menu.webp)
+
+2. Press the red **Continue**. It cannot be undone. There is no reason box.
+
+   ![Confirming the cancel](assets/merchant-guide/g2-cancel-confirm.webp)
+
+The held pieces are free to sell again, and a discount code gets its use back.
+The order still shows an "Outstanding amount"; ignore it, nobody owes it.
+
+#### Packed but not sent
+
+Cancel says "All fulfillments must be canceled before canceling an order".
+
+1. In the **Fulfillment #1** box press **⋯** (1), then **Cancel**.
+2. Then cancel the order as above.
+
+![Cancelling the parcel first](assets/merchant-guide/g2-unpack.webp)
+
+#### Already with the courier
+
+It cannot be cancelled. When the parcel comes back, make a return (7.8).
+
+#### Paid online and cancelled
+
+Give the money back (7.9).
+
+### 7.8 A return: the shopper sends something back
+
+**When:** wrong size, damaged, not as pictured. The order must be
+**Delivered**.
+
+1. In **Summary** press **⋯** (1), then **Create Return** (2).
+
+   ![Create Return](assets/merchant-guide/g2-return-menu.webp)
+
+2. Press **Add items**. Tick the piece that came back (1), then **Save** (2).
+
+   ![Ticking the returned piece](assets/merchant-guide/g2-return-pick.webp)
+
+3. The **qty.** box is how many are coming back; lower it if the shopper keeps
+   some. On that item press **⋯**, then **Add Reason**, and pick one (1).
+   **⋯**, then **Add Note**, lets you write a line for your team.
+4. **Location** (2) must say **Dhaka Warehouse**. Leave **Return shipping**
+   empty.
+5. Press **Confirm Return** (3), then **Continue**. It cannot be undone.
+
+   ![The return form](assets/merchant-guide/g2-return-form.webp)
+
+6. When the parcel is in your hands, press **Receive items** (1).
+
+   ![Receive items and Refund buttons](assets/merchant-guide/g2-return-buttons.webp)
+
+7. Check how many arrived (1) and press **Save** (2). Stock goes back up.
+
+   ![Receiving the items](assets/merchant-guide/g2-return-receive.webp)
+
+8. Give the money back (7.9).
+
+**A piece came back damaged?** Before you press **Save** in step 7, press the
+broken heart beside it and type how many are damaged. Lower the big number to
+the good ones only. Damaged pieces do not go back into stock.
+
+To stop before confirming, press **Cancel Return** on the return form. If you
+closed the form half way, the order page shows **Return initiated**: press
+**Continue** to finish it, or **Cancel Return** to throw it away. Exchanges and
+claims left half way show the same kind of box.
+
+### 7.9 Give money back (a refund)
+
+**Who:** Super Admin only.
+
+**Pressing Refund sends no money.** It only writes down that you sent it. Send
+the money first:
+
+| The shopper paid | Send it back |
+| --- | --- |
+| Cash on Delivery | By bKash, Nagad or cash |
+| Online | In the **SSLCommerz merchant panel**, the website SSLCommerz gave you. Find the payment by its amount and date and refund it there. |
+
+Then record it:
+
+1. On the order press the **Refund** button with the amount (2 in the picture
+   in 7.8).
+2. **Select payment to refund** (1): choose the payment.
+3. **Amount** (2) fills in by itself. Check it matches what you sent.
+4. **Refund Reason** (3): pick one.
+5. **Note** (4): how and when you sent it.
+6. Press **Save** (5).
+
+![The refund form](assets/merchant-guide/g2-refund-form.webp)
+
+The **Payments** box then shows the refund and the reason, and the order says
+**Partially refunded** or **Refunded**.
+
+![The refund on the order](assets/merchant-guide/g2-refund-done.webp)
+
+The delivery charge is not part of a return's amount. In the example the
+shopper gets back ৳1,980: what they paid for the sweater after the code.
+
+Do not use **⋯** on the payment line to refund: check the amount carefully if
+you ever do, because a saved refund cannot be undone.
+
+### 7.10 Exchange and claim
+
+Both are in **Summary**, **⋯**, on an order that was sent.
+
+#### Exchange: swap for another size or product
+
+1. Choose **Create Exchange**.
+2. **Inbound** (1): press **Add items** and tick what comes back.
+3. **Outbound** (2): press **Add items** and pick what you send instead.
+4. **Location:** choose **Dhaka Warehouse**. Leave **Return shipping** empty.
+5. **Outbound shipping:** choose **Inside Dhaka** or **Outside Dhaka** for the
+   new parcel. The pencil beside the amount lower down changes it, for example
+   to `0` if you pay for it yourself.
+6. If the order used a discount code, turn on **Carry over promotions** to give
+   the new piece the same discount.
+7. Check **Estimated difference**: what the shopper still owes, or is owed.
+8. Press **Confirm Exchange** (3), then **Continue**. **Cancel Exchange** throws
+   it away.
+
+![The exchange form](assets/merchant-guide/g2-exchange.webp)
+
+#### Claim: your mistake (damaged or wrong item)
+
+1. Choose **Create Claim**.
+2. **Inbound** (1): the pieces coming back. **Outbound** (2): the replacements.
+3. Choose **Location** and, if you send something, **Outbound shipping**, as for
+   an exchange. To say why, press the returned item's **⋯**, then **Add
+   Reason**.
+4. Press **Confirm Claim** (3), then **Continue**. **Cancel Claim** throws it
    away.
-3. The newest order is always at the top (3). Click anywhere on its row to
-   open it.
 
-![Newest order at the top](assets/merchant-guide/06-30-new-order-list.webp)
+![The claim form](assets/merchant-guide/g2-claim.webp)
 
-#### 7.6.2 See how it was paid
+#### After confirming an exchange or a claim
 
-On the order page, scroll to the **Payments** box and read the label at
-its top right (1):
+1. **The old piece arrives:** press **Receive items** under **Summary** (7.8).
+2. **Send the new piece:** in **Unfulfilled Items** press **⋯**, **Fulfill
+   items**, then **Create Fulfillment**. In the new **Fulfillment** box press
+   **Mark as shipped** when the courier has it, and **Mark as delivered** when
+   the shopper has it.
+3. **Money:** if the shopper owes you, press **Mark as paid** once you have it.
+   If you owe the shopper, refund it (7.9).
 
-![Payment label](assets/merchant-guide/06-31-payment-authorized.webp)
+A swapped sale item is not counted again in the sale's results.
 
-| Label shows            | Means                                                                    |
-| ---------------------- | ------------------------------------------------------------------------ |
-| **Authorized**         | Cash on Delivery. Nothing paid yet — the rider collects it.              |
-| **Captured**           | Paid: online (card, bKash, Nagad), or COD after you captured it (7.6.4). |
-| **Partially refunded** | Some of the money was given back (7.6.7).                                |
-| **Canceled**           | The order was cancelled (7.6.5).                                         |
+### 7.11 Orders from Facebook, Instagram or the phone
 
-An online order only appears here **after** SSLCommerz has confirmed the
-money, so an online order you can see is a paid one.
+**When:** someone orders in a message or call. Type it in so stock and reports
+include it. The screen calls this a **draft order**.
 
-#### 7.6.3 Call the customer first: the fraud / fake order check
+1. Click **Orders**, then **Drafts** under it, then **Create**.
+2. Fill in the form:
+   - **Order came from** (1): Facebook DM, Insta DM or the website.
+   - **Customer** (2): choose them if they bought before. Their details fill
+     in; check them.
+   - **Email** (3).
+   - **Delivery address** (4): name, address, area, district and phone.
+3. Press **Save** (5).
 
-> **Notice (2026-12-15).** The fake order check is removed. There is no **Fraud / fake order check** column on the Orders list and no such box on the order page any more, so the table, the box and the buttons below no longer exist (**Suspicious**, **Verified**, **Customer confirmed**, **No answer**). Calling the customer before you pack the order is still a good habit, but you do it by hand now and nothing records it. This section is being rewritten.
+![The new draft order form](assets/merchant-guide/g2-draft-form.webp)
 
-**Every order gets a phone call before it is packed.** A fake order is one
-nobody meant to receive: a made-up address, a prank, or someone who will
-refuse the parcel at the door. Each one costs two courier trips and keeps
-the pieces off sale. The shop helps you spot them. It never cancels
-anything by itself: you decide.
+#### Add the pieces
 
-**On the Orders list,** the **Fraud / fake order check** column shows each
-order's state:
+4. In **Summary** press **⋯** (1), then **Edit items**. (**Edit promotions**
+   there adds a discount code.)
 
-| Shows           | Means                                                      |
-| --------------- | ---------------------------------------------------------- |
-| **Suspicious**  | Not called yet, and something looks wrong. Call carefully. |
-| **Unverified**  | Not called yet. Nothing looks wrong.                       |
-| **No answer**   | Someone called and nobody answered. Call again.            |
-| **Verified**    | The customer confirmed on the phone. Safe to pack.         |
-| **Paid online** | Already paid online. A call is up to you.                  |
-| **—**           | An older order, from before this check existed.            |
+   ![The draft Summary menu](assets/merchant-guide/g2-draft-items-menu.webp)
 
-**On the order page,** the **Fraud / fake order check** box (right-hand
-side) shows:
+5. Press **+** (1), then **Add items**. (**Add custom item** is for something
+   that is not a product in your shop.)
 
-- **Why it looks suspicious**, in plain words. For example: "This number
-  had 2 orders cancelled or returned before (#21, #20)", "Another order
-  from this number within a day (#24)", or "The address looks incomplete".
-- **This number at TuneWear**: how many earlier orders were delivered,
-  cancelled or returned. Click an order number to open it.
+   ![The plus button](assets/merchant-guide/g2-draft-plus.webp)
 
-**What to do:**
+6. Tick the size (2) and press **Update items** (3).
 
-1. In the **Customer** box, the second line under **Contact** is the
-   phone number (1). The copy button beside it copies it.
-2. Ring it and confirm the **size**, the **address**, and that they still
-   want it. If the box says **Suspicious** and you are not sure, ask for
-   the delivery charge by bKash before you send it.
-3. Record what happened in the **Fraud / fake order check** box:
-   - They said yes: click **Customer confirmed**. The order shows
-     **Verified**.
-   - Nobody answered: click **No answer**, and try again later. The box
-     counts the tries.
-   - Clicked by mistake: **Undo** puts it back.
-4. Pack only **Verified** orders. If the order is fake, cancel it (7.6.5)
-   so the pieces go back on sale. The next order from that number will
-   then show **Suspicious**.
+   ![Ticking the size](assets/merchant-guide/g2-draft-pick.webp)
 
-![Customer phone](assets/merchant-guide/06-32-customer-phone.webp)
+7. Press **Save** (4).
 
-#### 7.6.4 Pack, ship, deliver, take payment
+   ![The item added](assets/merchant-guide/g2-draft-items.webp)
 
-These four steps are in 7.3, with a picture for every click:
+#### Add delivery
 
-1. **Fulfill** — **Unfulfilled Items** box → **⋯** → **Fulfill items** →
-   check the numbers → confirm. Stock goes down now.
-2. **Mark as shipped** — pick the courier, paste its tracking link →
-   **Save**.
-3. **Mark as delivered** — when the courier says it arrived → confirm.
-4. **Capture payment** (Cash on Delivery only, **Admin**) — once the
-   courier hands you the cash: **Payments** box → **Capture payment** →
-   **Continue**. Online orders were captured already; skip this.
+8. In the **Delivery** box press **Add shipping**.
+9. Press **Add delivery charge** (2).
 
-When all four are done the order shows **Captured** and **Delivered**.
+   ![Add delivery charge](assets/merchant-guide/g2-draft-delivery.webp)
 
-#### 7.6.5 Cancel an order
+10. Choose **Inside Dhaka** or **Outside Dhaka** (3). **Different amount** is
+    only if this delivery costs something else. Press **Add** (4).
 
-**When:** the customer changed their mind before it was packed, the phone
-never answers, or it is a fake order. **Do it before Fulfill** — the
-pieces go back on sale at once (6.3).
+    ![Choosing the delivery charge](assets/merchant-guide/g2-draft-delivery-option.webp)
 
-1. Top box of the order → **⋯** (1) → **Cancel** (2).
+11. Press **Save** (5).
 
-   ![Cancel](assets/merchant-guide/06-33-cancel-menu.webp)
+    ![Saving the delivery](assets/merchant-guide/g2-draft-delivery-save.webp)
 
-2. Read the message, then **Continue** (1). This cannot be undone.
+#### Turn it into an order
 
-   ![Confirm cancel](assets/merchant-guide/06-34-cancel-confirm.webp)
+12. Press **Convert to order** (1), then **Confirm**.
 
-3. The order now shows **Canceled** (1).
+    ![Convert to order](assets/merchant-guide/g2-draft-convert.webp)
 
-   ![Cancelled](assets/merchant-guide/06-35-cancelled.webp)
+If a yellow **Edit pending** box says there are no changes, press **Cancel** in
+that box.
 
-**Already fulfilled?** Cancel refuses. If it has **not** left the shop:
-cancel the fulfilment first (**Fulfillment** box → **⋯** → **Cancel**),
-then cancel the order. If it already went to the courier, it is a return
-(7.6.6) once it comes back.
+#### Extra things you can do before converting
 
-**Paid online and cancelled?** Give the money back too (7.6.7), with the
-reason **Cancelled order**.
+- **Charge for something that is not a product** (gift wrapping): in **Edit
+  items** press **+**, **Add custom item**, type the **Title**, **Unit price**
+  and **Quantity**, press **Add item**, then **Save**.
+- **Add a discount code:** **Summary**, **⋯**, **Edit promotions**. Click the
+  box, click the code, press **Save**. The **✕** beside a code takes it off.
+- **Fix the address or email:** **⋯** on the **Customer** box, then **Edit
+  shipping address**, **Edit billing address** or **Edit email**, and **Save**.
+  **Transfer ownership** there works as in 7.6.
+- **Fix where it came from:** **⋯** beside **Draft Order**, **Edit sales
+  channel**, choose, **Save**.
+- **Throw the draft away** (Admin): **⋯** beside **Draft Order**, **Delete draft
+  order**. It is deleted **at once, with no question**.
 
-#### 7.6.6 A customer sends something back (a return)
+#### Send it and record the money
 
-**When:** a delivered piece comes back — wrong size, damaged, not as
-pictured. Worked example: the customer returns the **Cable Knit Button
-Cardigan** from order #20 because it is too small, and keeps the sweater.
+A typed order shows **Not paid**. Use the **Next step** box as usual (7.4):
+**Pack all**, **Given to courier**, then **Delivered and cash received**
+(Admin). If they paid before delivery and you added a delivery charge, you can
+press **Mark as paid** under Summary.
 
-The order must be **Delivered**. Do the return when the parcel is in your
-hands, so what you type matches what came back.
+### 7.12 The reason lists
 
-1. **Summary** box → **⋯** (1) → **Create Return** (2).
-
-   ![Create Return](assets/merchant-guide/06-36-return-menu.webp)
-
-2. **Add items** (1).
-
-   ![Add items](assets/merchant-guide/06-37-return-add-items.webp)
-
-3. Tick the piece that came back (1) → **Save** (2). Tick only what
-   actually came back; the sweater stays unticked.
-
-   ![Pick the item](assets/merchant-guide/06-38-return-pick-item.webp)
-
-4. On the item, **⋯** (1) → **Add Reason** (2).
-
-   ![Add reason](assets/merchant-guide/06-39-return-add-reason.webp)
-
-5. Open the **Reason** box and pick why it came back (1). The list is
-   already filled in (7.6.8); here, **Wrong size / doesn't fit**.
-
-   ![Reason list](assets/merchant-guide/06-40-return-reason-list.webp)
-
-6. Check the form:
-
-   - (1) **Reason** — the one you picked.
-   - (2) **Location** — **Dhaka Warehouse**. This box starts **empty**:
-     pick it, or the return has nowhere to put the stock.
-   - (3) **Return shipping** — **leave it empty.** It is optional, and
-     the shop has no return delivery option. If the customer paid the
-     courier themselves, there is nothing to enter here.
-   - (4) **Confirm Return**.
-
-   ![Return form](assets/merchant-guide/06-41-return-form.webp)
-
-7. **Continue** to confirm.
-
-   ![Confirm return](assets/merchant-guide/06-42-return-confirm-dialog.webp)
-
-8. Back on the order, the Summary shows the return and its reason (1).
-   Press **Receive items** (2) once the piece is checked and back on the
-   shelf. **Refund** (3) is the next section — do it **after** receiving.
-
-   ![Return requested](assets/merchant-guide/06-43-return-requested.webp)
-
-9. The number (1) is how many came back — normally the number already
-   there. **Save** (2). Stock goes back up by that number straight away;
-   the piece is on sale again.
-
-   ![Receive items](assets/merchant-guide/06-44-receive-items.webp)
-
-**Stopped halfway?** A **Return initiated** box appears at the top of the
-order with **Continue** (carry on where you left off) and **Cancel
-Return** (throw it away; nothing changes).
-
-#### 7.6.7 Give the money back (a refund)
-
-**Who:** Admin.
-
-**Pressing Refund here does NOT send any money.** It records, on the
-order, that money went back and why — so sales and Analytics stay right.
-Send the money first, then record it:
-
-| The customer paid by                | Send the money back                                                    |
-| ----------------------------------- | ---------------------------------------------------------------------- |
-| Online (card, bKash, Nagad)         | In the **SSLCommerz merchant panel** — find it by its amount and date. |
-| Cash on Delivery (already captured) | By bKash, Nagad or cash, the way you agreed with the customer.         |
-
-When an online payment is refunded (or its paid order is cancelled), the
-bell at the top right shows **Refund this online payment in the SSLCommerz
-merchant panel**, with the order and the amount. That is your reminder: the
-shop cannot send the money itself.
-
-Then:
-
-1. Order page → **Refund ৳…** (1), under the order totals. It appears
-   whenever the shop owes the customer money (after a return is received,
-   or a paid order is cancelled) and already holds the right amount.
-
-   ![Refund button](assets/merchant-guide/06-45-refund-button.webp)
-
-2. **Select payment to refund** → the one payment on the order.
-3. **Refund Reason** → pick why (1). For a return, **Returned item**.
-
-   ![Refund reasons](assets/merchant-guide/06-46-refund-reason-list.webp)
-
-4. Check the form:
-
-   - (1) the payment;
-   - (2) **Amount** — filled in already with what is owed. **Check it**
-     matches what you actually sent;
-   - (3) the reason;
-   - (4) **Note** — how and when you sent it, e.g. "Sent 2,150 Tk by
-     bKash to 01700000001 on 10 Oct." The next person to open the order
-     will thank you;
-   - (5) **Save**.
-
-   ![Refund form](assets/merchant-guide/06-47-refund-form.webp)
-
-5. The **Payments** box shows the refund with its reason (1), and
-   **Total paid by customer** drops by that amount.
-
-   ![Refund recorded](assets/merchant-guide/06-48-refund-recorded.webp)
-
-**Do not refund from the payment's own ⋯ menu.** It fills in the **whole
-payment**, not what is owed, and saving a wrong amount cannot be undone.
-Use the **Refund ৳…** button from step 1.
-
-**"I paid but there is no order."** If a customer says this, look the
-payment up in the SSLCommerz merchant panel. If SSLCommerz shows it paid
-and there is no order here, refund it there or type the order in as a
-Draft order (7.4) — tell your developer either way, because it should not
-happen.
-
-You will usually be told first: the bell shows **A payment arrived with no
-matching order: check SSLCommerz**, with the transaction number and the
-amount when the shop knows them. Search that number in the SSLCommerz panel,
-then refund it there or enter the order by hand as above.
-
-#### 7.6.8 The reason lists
-
-The shop comes with these, ready to pick:
-
-| Return reasons (7.6.6)   | Refund reasons (7.6.7)                          |
-| ------------------------ | ----------------------------------------------- |
-| Wrong size / doesn't fit | Returned item                                   |
-| Damaged or faulty        | Cancelled order                                 |
-| Wrong item sent          | Shipping Issue — lost, late or wrong address    |
-| Not as pictured          | Customer Care Adjustment — goodwill, "sorry" Tk |
-| Changed mind             | Pricing Error — charged too much, missed a code |
-
-To add, rename or remove one (**Admin**): **Settings → Return Reasons**
-(1) or **Refund Reasons** (1) → **Create** (2), or **⋯** on a row to edit
-or delete it. **Label** is what you will see in the list. **Value** (or
-**Code**) is a short name for the computer: small letters and `_`, no
-spaces — for "Sleeves too long", type `sleeves_too_long`.
-
-![Return reasons](assets/merchant-guide/06-50-settings-return-reasons.webp)
-
-![Refund reasons](assets/merchant-guide/06-51-settings-refund-reasons.webp)
+The return form and the refund form pick from these.
+
+| Return reasons | Refund reasons |
+| --- | --- |
+| Wrong size / doesn't fit | Returned item |
+| Damaged or faulty | Cancelled order |
+| Wrong item sent | Shipping Issue (lost, late, wrong address) |
+| Not as pictured | Customer Care Adjustment (goodwill) |
+| Changed mind | Pricing Error (charged too much) |
+
+To change a list (Admin): **Settings** at the bottom of the left menu, then
+**Return Reasons** or **Refund Reasons**. **Create** (1) adds one: give a
+**Label** (what you will see) and a **Value** or **Code** (small letters with
+`_` instead of spaces, for example `sleeves_too_long`). **⋯** on a row edits or
+deletes it.
+
+![Return reasons](assets/merchant-guide/g2-return-reasons.webp)
+
+![Refund reasons](assets/merchant-guide/g2-refund-reasons.webp)
+
+### 7.13 "I paid but there is no order"
+
+1. Find the payment in the SSLCommerz merchant panel (the bell message gives a
+   number to search for when it knows it).
+2. If it is paid there and there is no order here, either refund it in the
+   panel, or type the order in (7.11) and use **Mark as paid**.
+3. Tell your developer. It should not happen.
 
 ---
 
 ## 8. Customers and password resets
 
-### 8.1 Customers
+**When:** you want to see who bought, group your shoppers, or help one who
+cannot sign in.
 
-Sidebar **Customers**. **Has Account** (1) says whether the person
-registered on the website (Yes) or only ordered as a guest (No). The same
-email can appear twice: once as a guest, once registered.
+### 8.1 The customer list
 
-![Customers](assets/merchant-guide/08-01-customers.webp)
+Click **Customers**. **Has Account** (1) says **Yes** when the person
+registered on the website and **No** when they only ordered as a guest (without
+signing up). The same email can appear twice: once as a guest and once
+registered. That is normal.
 
-Open one to see their orders, addresses and details.
+![The customer list](assets/merchant-guide/g2-customers.webp)
 
-![A customer](assets/merchant-guide/08-02-customer-page.webp)
+#### Add a customer yourself
 
-**Customer groups** (sidebar **Customers → Customer Groups → Create**)
-collect customers for a special price list (3.2) or a promotion (4.2),
-for example "Wholesale" or "VIP".
+1. Press **Create** (2 in the picture above).
+2. Type the **Email** (needed). Name, company and phone are optional.
+3. Press **Create** (2 below). This does not give them a password.
 
-![Customer groups](assets/merchant-guide/08-03-customer-groups.webp)
+![The new customer form](assets/merchant-guide/g2-customer-new.webp)
 
-### 8.2 Resetting a customer's password
+### 8.2 One customer's page
 
-**When:** a customer cannot log in and asks for help.\
-**Who:** Super Admin, or an Admin marked **Trusted** (12.3). Never Staff.
+Click a customer.
 
-The shop does not send emails yet, so you make the link and send it
-yourself (WhatsApp, SMS). You never see or type their password.
+![A customer's page](assets/merchant-guide/g2-customer-page.webp)
 
-1. Sidebar **Password resets** → type their name or email (1) →
-   **Search** (2).
+- **⋯** (1): **Edit** changes the name, email or phone. **Delete** removes the
+  customer and cannot be undone.
+- **Orders** lists what they ordered.
+- **Customer Groups**, **Add** (2): put them in a group.
+- **Addresses**, **Add** (3): save an address for them.
 
-   ![Search](assets/merchant-guide/08-04-password-resets.webp)
+### 8.3 Customer groups
 
-2. **Generate reset link** (1) on the right person.
+**What:** a named list of customers, for example "Regular buyers". Use it to
+give a discount code to only those people (4.8).
 
-   ![Result](assets/merchant-guide/08-05-reset-search.webp)
+#### Make a group
 
-3. **Copy** (1) and send it to them. It works once, for 7 days; the page
-   will not show it again.
+1. In the left menu click **Customers**, then **Customer Groups**.
+2. Press **Create** (1).
 
-   ![The link](assets/merchant-guide/08-06-reset-link.webp)
+   ![The customer groups list](assets/merchant-guide/g2-groups-customers.webp)
+
+3. Type the **Name** (2) and press **Create** (3).
+
+   ![Naming the group](assets/merchant-guide/g2-customer-group-new.webp)
+
+#### Put a customer in it
+
+From the customer's page press **Add** beside **Customer Groups**, tick the
+group (1), and press **Save** (2).
+
+![Ticking a group](assets/merchant-guide/g2-customer-add-group.webp)
+
+#### Change the group
+
+![A customer group page](assets/merchant-guide/g2-customer-group-page.webp)
+
+- **Add** (1): add more customers. Tick them and press **Save**.
+- **⋯** on a customer's row: **Remove** takes them out of the group.
+- **⋯** at the top (2): rename or delete the group. Deleting a group does not
+  delete the customers.
+
+### 8.4 A customer forgot their password
+
+**Who:** a Super Admin, or an Admin marked **Trusted** (chapter 12). Never
+Staff.
+
+The shop sends no email, so you make a one-time link and send it yourself. You
+never see or type their password.
+
+1. In the left menu click **Password resets**.
+2. Type their name or email (1) and press **Search** (2).
+
+   ![Looking up the customer](assets/merchant-guide/g2-reset-search.webp)
+
+3. Press **Generate reset link** (3) on the right person. A row marked "Guest —
+   no account" has no password to reset.
+
+   ![The Generate reset link button](assets/merchant-guide/g2-reset-result.webp)
+
+4. Press **Copy** (4) and send the link to them on WhatsApp or by message.
+
+   ![The one-time link](assets/merchant-guide/g2-reset-link.webp)
+
+The link works once, for 7 days. The page will not show it again; make a new
+one if it is lost. Send it only to the person who owns the account. (The link
+in the picture is from a test copy; yours starts with your shop's address.)
 
 ---
 
-## 9. Shop claims — what the site says about the business
+## 9. Shop claims: what the shop says about you
 
-**When:** to set the three tiles under every product photo — happy
-customers, rating, and a quality claim.\
-**Who:** Admin and above.
+**When:** you want to change the three small boxes under a product's
+photos: how many happy customers, the star rating, and a quality line.\
+**Who:** Admin and Super Admin. Staff can save the numbers for one product
+(9.4), but not the three boxes for the whole shop.
 
-Sidebar **Shop claims**. Anything left empty is left off the site — an
-unsaid claim is better than an untrue one.
+Where shoppers see them: on a product's page, under the photos, **on a
+computer**. Phones do not show these boxes.
 
-- **Happy customers** — a number you type, or **Use real** to show the
-  real count of customers who ordered. "From real orders at 10" means the
-  real number takes over once the shop has 10.
-- **Product rating** — used by every garment without its own. Leave it
-  empty if no one has rated your products.
-- **Third tile** — your own wording and icon, for example "100% Premium
-  quality".
-- **One garment at a time** — a product's own rating or customer count,
-  where it differs. A faded number means it is using the shop's.
+![The boxes under a product photo on the website](assets/merchant-guide/g3-09-claims-shop.webp)
 
-![Shop claims](assets/merchant-guide/09-01-shop-claims.webp)
+Open it: click **Shop claims** in the left menu.
 
-A rating tells shoppers other customers scored the piece. Only enter one
-you can stand behind.
+![The Shop claims screen](assets/merchant-guide/g3-09-claims.webp)
+
+**The golden rule:** a box with nothing true to say is not shown at all. If
+you have no rating, leave it empty. The shop then shows two boxes, not
+three.
+
+### 9.1 Happy customers
+
+The shop can count this by itself. It counts your real orders (cancelled
+and unfinished orders are not counted). The number appears only once you
+have **10 or more** orders. The line under the name tells you where you are,
+for example "From real orders at 10 — you have 20".
+
+**To show your own number:**
+
+1. Click the box beside **Happy customers** (1) and type a whole number, for
+   example `500`.
+2. Press **Save** on the same line (3).
+3. The message "Saved. The shop updates in a moment." appears. The shop now
+   shows **500+**.
+
+**To go back to the real count:**
+
+1. Press **Use real** (2) on the same line. The box empties.
+2. Press **Save**. Nothing changes until you press Save.
+
+If you type something that is not a whole number, the words "Whole number,
+or empty" appear in red and you cannot save.
+
+### 9.2 Product rating
+
+This is the star score shown on every product that has no score of its own.
+
+1. Click the box beside **Product rating** (4) and type a number from 1 to 5,
+   for example `4.7`.
+2. Press **Save**. The shop shows **4.7/5**.
+
+To remove it: empty the box, press **Save**. A wrong entry shows "1 to 5,
+like 4.7" in red.
+
+Only type a score that real customers gave. A made-up score misleads your
+shoppers.
+
+### 9.3 Third box (your own words)
+
+It starts as **100%** / **Premium quality** with a ribbon picture.
+
+1. In the first small box (5), type the big text, for example `100%` (24 letters
+   at most).
+2. In the second box, type the line under it, for example `Premium quality`
+   (48 letters at most).
+3. Click the third box, the one with a small picture and a name, and choose a
+   picture from the list. You can type in the list to find one, for example
+   `truck` or `leaf`.
+4. Press **Save** on that line. **Save** stays grey if one of the two text
+   boxes is empty.
+
+### 9.4 One product at a time
+
+Lower on the same screen, under **One garment at a time**, every product has
+its own **Rating** and **Happy customers** boxes. Fill them only where a
+product is different from the shop's numbers. A faded (grey) number in a box
+means the product is using the shop's number.
+
+![One product at a time](assets/merchant-guide/g3-09-claims-garment.webp)
+
+1. Type the product's name in **Search garments** (1), or scroll. The list shows
+   20 products at a time; use **Prev** and **Next** at the bottom for more.
+2. Type in **Rating** (2; a score from 1 to 5) and/or **Happy customers** (3;
+   a whole number).
+3. **Use real (10)** (4) beside the customers box writes in the number of real
+   orders that contain this product (here, 10). It is written as a fixed
+   number: it does not keep counting by itself. It is grey when the product
+   has no orders yet.
+4. Press **Save** (5) on that product's line. To save several changed lines
+   together, press **Save all** at the top; it counts them, for example
+   "Save all 3".
+
+To give a product back to the shop's numbers, empty its box and press
+**Save**.
+
+If you leave the screen with unsaved typing, the admin asks first.
 
 ---
 
 ## 10. Sales channels
 
-Sidebar **Settings → Sales Channels**. There are three: **TuneWear
-Storefront** (the website), **Facebook DM** and **Insta DM** (orders taken
-in messages, typed in as Draft orders — 7.4). Every new product is put in
-all three by itself. There is **no Facebook or Instagram shop connected**.
+A sales channel is a label for **where an order or a product belongs**. The
+shop has three:
 
-![Sales channels](assets/merchant-guide/10-01-sales-channels.webp)
+| Channel                 | What it is                              |
+| ----------------------- | --------------------------------------- |
+| **TuneWear Storefront** | The website.                            |
+| **Facebook DM**         | Orders people send you in Facebook chat. |
+| **Insta DM**            | Orders people send you in Instagram chat. |
+
+**You do not need to set anything up.** Every new product is put into all
+three by itself. There is **no** Facebook or Instagram shop connected: the
+two "DM" channels are only labels for orders that you type in yourself.
+
+**The one time you meet it:** when you type in an order from a chat (a
+"draft order", chapter 7), you choose the channel, so later you can see
+where that order came from.
+
+**Where the list lives** (Admin and Super Admin only): **Settings** (bottom
+left) → **Sales Channels**.
+
+![The sales channels](assets/merchant-guide/g3-10-sales-channels.webp)
+
+**Do not** delete or switch off **TuneWear Storefront**, and do not press
+**Create**: a product that is not in the website's channel does not appear in
+the shop.
 
 ---
 
-## 11. The website's words and photos (Payload)
+## 11. The website's words and photos
 
-> **Notice (M52, 2026-12-15).** This chapter describes the old website editor (Payload), which has been removed. The new editor is in the Medusa admin (**Pages**, **Media library**, **Site settings**). This chapter is being rewritten.
+Everything a shopper reads or sees that is not a product is changed here, in
+the same admin, with three items in the left menu:
 
-**Where:** `https://tunewear.<domain>/admin` — a different login from
-Medusa.\
-**Who:** anyone with a Payload login. Payload has its own two roles:
-**Super Admin** (can add and remove Payload logins) and **Admin** (edits
-everything else). Medusa's roles do not apply here.
+| Left menu         | What you do there                                                      |
+| ----------------- | ---------------------------------------------------------------------- |
+| **Pages**         | The pages of the website: home, men, women, sale, about, and your own. |
+| **Media library** | All the photos and videos the pages use.                               |
+| **Site settings** | What shows on every page: menu, footer, strip, shop details and more.  |
 
-![Payload](assets/merchant-guide/10-01-payload-dashboard.webp)
+**Who:** Admin and Super Admin. Staff see "Only Admin and Super Admin can see
+the pages", "Admins only" on Site settings, and may only look at the Media
+library.
 
 ### 11.1 Three things that surprise people
 
-1. **Save publishes immediately.** There is no draft: the live page shows
-   the change within about 2 seconds.
-2. **Live Preview** — the eye button beside Save (1) opens the real page
-   beside the form. It refreshes **when you press Save**, not as you type.
-3. **Sale prices are not here** — they are Medusa's (chapter 3).
+1. **On a page, saving and publishing are two different things.** **Save
+   draft** keeps your work but shoppers do not see it. **Publish** puts it on
+   the website.
+2. **In Site settings there is only one button, Save changes.** It saves and
+   puts the change on the website at once.
+3. **Give it a minute.** A change usually appears on the website within
+   seconds; a change that touches every page takes up to about 16 seconds.
+   Reload the website page to see it. If the admin says "Saved. The shop could
+   not be reached just now", your change is kept and appears within the hour.
+
+### 11.2 The list of pages
+
+Click **Pages** in the left menu.
+
+![The Pages list](assets/merchant-guide/g3-11-pages-list.webp)
+
+Each line is one page:
+
+| Column           | Means                                                             |
+| ---------------- | ----------------------------------------------------------------- |
+| **Name**         | The page's name. A grey **Built-in** label marks the shop's own pages; **Landing** marks an ad page (11.11). |
+| **Web address**  | What comes after your website name, for example `/returns`.       |
+| **Status**       | See below.                                                        |
+| **Last changed** | When, and by whom.                                                |
+
+| Status                    | Means                                                               |
+| ------------------------- | ------------------------------------------------------------------- |
+| **Live**                  | Shoppers see it, and there is nothing waiting.                      |
+| **Changes not published** | Shoppers see the old version. Your newer saved work waits for Publish. |
+| **Scheduled**             | It goes live by itself at the time you picked.                      |
+| **Not live yet**          | Shoppers cannot see it.                                             |
+| **Could not go live as scheduled** | The timed publish failed. Open the page, **Schedule** says why; fix it and schedule again. |
+
+Above the list:
+
+- **New page** makes a page (11.5).
+
+Click a line to open the page. The **⋯** at the end of a line offers:
+
+- **Edit**: opens the page.
+- **Preview**: shows you the page as it will look.
+- **Copy address**: copies the page's web address so you can paste it in a
+  message.
+- **Delete**: removes the page (11.8). Built-in pages do not have this.
+
+### 11.3 The page editor, button by button
+
+![The page editor](assets/merchant-guide/g3-11-editor.webp)
+
+1. **Blocks**: the pieces you can add to a page (a heading, a photo, a button
+   and so on). Each one is explained in 11.6.
+2. **The preview**: your page as it will look.
+3. **The settings of what you clicked.** Click any piece in the preview and
+   its boxes appear here. Click the word **Page** at the top of this panel to
+   go back to the settings of the whole page.
+4. The small **phone, tablet and computer** pictures show how the page looks
+   on each. The magnifying glasses and the percentage make the preview bigger
+   or smaller. They change only your view, not the page.
 
-![Footer, with Live Preview open](assets/merchant-guide/11-06-footer.webp)
+On the left edge, **Outline** (under **Blocks**) lists the pieces on the page
+from top to bottom. Click a name there to select that piece.
 
-### 11.2 The pages
+**The top bar**
 
-| Sidebar entry                          | What it edits                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Pages → Home**                       | Hero, the Men / Women / Sale cards, the sale section on/off, section headings, brand story       |
-| **Pages → Men**, **Women**             | Each aisle's hero and text (the category tiles are Medusa's, chapter 2)                          |
-| **Pages → Sale**                       | Masthead wording and photo, Mix & Match photo, the prepaid-offer strip (strip on/off, countdown on/off; the countdown's end comes from the sale itself). The sale percent is not typed here: it comes from the prices (3.2) |
-| **Pages → New arrivals**, **The Collection** | Page headings                                                                              |
-| **Pages → About us, FAQ, Contact…**    | One link per page: About us, FAQ, Contact, Shipping, Returns, Size guide, Privacy policy, yours  |
-| **Site content → Footer**              | The line under the shop name, the four column headings and the last line                                              |
-| **Site content → Trust Bar**           | The reassurance strip (delivery, returns, secure payment)                                        |
-| **Site content → Announcement strip**  | The scrolling words under the header — one list for home, one for other pages                    |
-| **Media**                              | Every uploaded photo and video, with a focal point for photos (what stays in frame when cropped) |
+![The buttons at the top of the editor](assets/merchant-guide/g3-11-editor-top.webp)
 
-**Which products appear is not set here.** Payload holds the words and
-photos; the products come from Medusa. New arrivals lists the products
-tagged `new-arrival` (1.11). The Sale page's row lists the products in a
-sale price list (3.2).
+At the left: **← Back** (to the list), the page's name, its status, and a
+short note: _Nothing saved yet_, _Unsaved changes_, _Saved, not on the shop
+yet_ or _Everything saved is live_.
+
+1. **Earlier versions**: go back to an older version (11.8).
+2. **Copy preview link**: a private link to show someone your saved draft
+   (11.8).
+3. **Schedule**: publish later, by itself (11.8).
+4. **Save draft**: keep your work without showing it. Grey when there is
+   nothing to save.
+5. **Delete page**: remove your own page (11.8). Built-in pages have no such
+   button.
+6. **Publish**: put it on the website.
 
-Example — the Home page: open **Pages → Home**, change a heading, **Save**.
+Sometimes a note such as **1 thing to check** appears beside Publish (11.8).
 
-![The Pages section](assets/merchant-guide/11-01-pages-list.webp)
+**Add a piece**
 
-![Home tabs](assets/merchant-guide/10-02-home-tabs.webp)
+1. Press and hold the piece's name in **Blocks**.
+2. Drag it onto the preview, to where you want it.
+3. Let go. The piece appears with sample words, and its boxes open on the
+   right.
 
-![Before saving](assets/merchant-guide/10-03-home-edit-before-save.webp)
+**Change its words**: type in the boxes on the right. The preview follows as
+you type.
 
-![After saving](assets/merchant-guide/10-04-home-edit-after-save.webp)
+**Move, copy or remove a piece**
 
-![Trust Bar](assets/merchant-guide/11-07-trust-bar.webp)
+- **Move:** drag the piece up or down in the preview, or drag its name in
+  **Outline**.
+- **Copy:** click the piece, then press the **two squares** picture on its
+  small bar.
+- **Remove:** click the piece, then press the **bin** picture on that bar.
 
-![Announcement strip](assets/merchant-guide/11-08-announcement.webp)
+Nothing changes on the website until you press **Publish**.
+
+**Formatting longer text.** Some boxes (the text of a Text block, an answer)
+have a small toolbar above them. Select words with your mouse first, then
+press:
+
+| Button        | Does                                |
+| ------------- | ----------------------------------- |
+| **H** ▾       | Makes the line a smaller heading.   |
+| **List** ▾    | A list with dots or numbers.        |
+| **B**         | Bold.                               |
+| **I**         | Slanted (italic).                   |
+| **U**         | Underline.                          |
+| **Lines** ▾   | Line up left, centre or right.      |
 
-#### Hiding the sale, the offer strip or the timer — and bringing them back
+**Choosing where a button or link goes.** Wherever you see **Where it goes**,
+pick from the list. You never type a web address for your own shop.
 
-Three switches. Untick to hide, tick to show again, then **Save**. What
-you typed is kept while hidden; nothing has to be retyped.
+![Choosing where a button goes](assets/merchant-guide/g3-11-button-link.webp)
 
-| To hide…                                                                 | Go to                                      | Switch                    |
-| ------------------------------------------------------------------------ | ------------------------------------------ | ------------------------- |
-| Just the countdown timer                                                 | **Pages → Sale** → **Prepaid offer strip** | **Show the countdown**    |
-| The whole offer strip ("Extra 10% off…"), on the home page and Sale page | **Pages → Sale** → **Prepaid offer strip** | **Show this strip**       |
-| The sale section on the home page (Sale masthead, best-deals row, strip) | **Pages → Home** → **Sale section**        | **Show the sale section** |
-
-The last one only changes the home page; `/sale` itself stays. The change
-is live within seconds of **Save**. The countdown also needs the **sale to have an end date**
-that is still ahead, or it stays hidden. (The countdown's end now comes from
-the sale itself, not from a date typed here.) When nothing is discounted the shop
-hides every sale link by itself (3.2); these switches are for hiding a sale
-that is running.
-
-### 11.3 The FAQ
+| Choice                                             | Then                                              |
+| -------------------------------------------------- | ------------------------------------------------- |
+| **No link**                                        | The button is not shown on the website.           |
+| **A page of the shop (Home, Men, Sale...)**        | Pick the page from the second list.               |
+| **One of my own pages**                            | Pick the page.                                    |
+| **A category**                                     | Pick the category.                                |
+| **A shop section**                                 | Pick the section (for example Kids).              |
+| **A product**                                      | Pick the product.                                 |
+| **Another website, an email or a phone number**    | Type it. It must start `https://`, `mailto:` or `tel:`, for example `tel:+8801712345678`. |
 
-**Pages → FAQ** → the FAQ block → one row per
-question: **Question** (1), **Topic** (2), **Answer** → **Save**.
-
-- **Topic** groups questions under headings. One topic only = a plain list.
-- Topic buttons appear with two or more topics; a search box with six or
-  more questions.
-- The "Still have a question?" card uses the WhatsApp number from Contact.
-- The questions on staging are **demo text** — replace them before launch.
-
-![FAQ](assets/merchant-guide/11-02-faq.webp)
-
-### 11.4 The Contact page
-
-WhatsApp, phone, email, address, hours and social links live in the
-Contact block. A field left empty (or still `[Add …]`) never becomes a
-dead link. There is no message form on purpose — customers message you
-directly.
-
-![Contact](assets/merchant-guide/11-03-contact.webp)
-
-### 11.5 Adding a page (Shipping, Returns, Size guide…)
-
-**Pages → + Add a page** → **Title** (1, only
-shown in this list), **Slug** (2, the address: `shipping` → `/shipping`)
-→ **Add Block** (3) → **Save**. Then link it from **Site content →
-Footer**. Addresses the site already uses (`men`, `sale`, `checkout`…) are
-refused with a message saying where that page is edited.
-
-![Add a page](assets/merchant-guide/11-04-add-page.webp)
-
-![Blocks](assets/merchant-guide/11-05-block-picker.webp)
-
-A **Section (columns)** block puts other blocks side by side, with its own
-tablet and phone layouts ("Reverse the column order when stacked" puts the
-photo first on phones).
-
-A **Text** block has three widths: **Narrow** (short lines at the left),
-**Centred column** (wider, in the middle of the page — use it for every
-section of a long page like Shipping, Returns or the Privacy policy) and
-**Full width** (short lines only).
-
-The **Shipping** and **Returns** pages are filled in from what the shop
-already says (delivery time, payment, exchanges). The delivery charges on
-Shipping are the **Delivery charges (from Medusa)** block: they always
-match checkout, and change only in Medusa (chapter 5). The line in
-[square brackets] on Returns — how many days a return can be asked for,
-what cannot be returned, how refunds are paid — is yours to write.
-
-The **Size charts (from Medusa)** block shows every category's size chart
-(2.5). It is already on the **Size guide** page; it has only an optional
-heading, because the charts themselves are edited in Medusa.
-
-### 11.6 Privacy policy
-
-**Pages → Privacy policy** (`/privacy-policy`,
-linked from the footer). It arrives as a draft written from how the site
-works. Replace every part in **[square brackets]** — business name and
-address, courier, how long you keep records, your WhatsApp and email —
-have it checked, delete the first "[Draft …]" line, and **Save**.
-
-### 11.7 Photo guide — sizes, shapes, and the focal point
-
-**When you need this:** every time you upload a photo, anywhere. The
-website crops each photo to fit a frame, and a photo in the wrong shape
-loses its head or its garment to the crop. Get the shape right before you
-upload and it always looks right.
-
-**Quick reference — size and aspect ratio of every photo**
-
-Aspect ratio is width : height. The last column says whether the focal
-point (below) works for that photo.
-
-| Photo                                              | What it does                                                                                 | Upload size                                    | Aspect ratio                                      | Focal point |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------- | ----------- |
-| Product photo                                      | The pictures you add to a product. Shown on the shop cards and the product page.             | 1200 × 1800 px                                 | **2 : 3** (tall)                                  | No          |
-| Category tile                                      | The picture on each tile on /men and /women.                                                 | 1200 × 1200 px                                 | About 1 : 1 (4 : 5 on phones, 5 : 4 on computers) | No          |
-| Home page hero                                     | The big banner photos that slide at the top of the home page.                                | 1845 × 560 px                                  | About 3.3 : 1 (wide band)                         | Yes         |
-| Home page hero **video**                           | Plays instead of the sliding photos when Background is **Video** (11.9). Silent, loops.      | 1920 × 1080 px · MP4 · under 6 MB · up to 20 s | 16 : 9 (trimmed to the wide band)                 | No          |
-| Home page hero **phone video** (optional)          | The same clip cut tall for phones. Recommended: phones download less and see the whole shot. | 1080 × 1350 px · MP4 · under 4 MB · up to 20 s | 4 : 5 (tall)                                      | No          |
-| Men and Women page heroes                          | The banner at the top of /men and /women.                                                    | 1845 × 560 px                                  | About 3.3 : 1 (wide band)                         | Yes         |
-| Men / Women / Sale cards (home)                    | The three photo cards under the home page hero.                                              | 1600 × 900 px                                  | 16 : 9 (wide strip)                               | Yes         |
-| Sale page banner                                   | The banner at the top of /sale.                                                              | 1845 × 560 px                                  | About 3.3 : 1 (wide band)                         | No          |
-| Mix & Match photo (Sale)                           | The photo behind the Mix & Match strip on the Sale page.                                     | 1845 × 560 px                                  | About 3.3 : 1 (wide band)                         | Yes         |
-| Brand story (home)                                 | The photo beside the "Made in Dhaka" story on the home page.                                 | 1600 × 1000 px                                 | 16 : 10                                           | No          |
-| Photograph block, **Wide**                         | One photo with a caption, in a wide shape.                                                   | 1600 × 900 px                                  | 16 : 9                                            | Yes         |
-| Photograph block, **Square**                       | The same block, in a square shape.                                                           | 1200 × 1200 px                                 | 1 : 1                                             | Yes         |
-| Photograph block, **Tall**                         | The same block, in a tall shape.                                                             | 1200 × 1500 px                                 | 4 : 5                                             | Yes         |
-| Photo slider block                                 | A sideways-scrolling row of tall photos with captions.                                       | 1200 × 1500 px                                 | 4 : 5                                             | Yes         |
-| Gallery block (called **Photo grid** in Add Block) | Shows several photos as square tiles, 2 to 4 across, so a set of photos reads as one grid.   | 1200 × 1200 px                                 | 1 : 1                                             | Yes         |
-| Image Text block                                   | A photo beside a paragraph and a button, like "Built for the cold snap" on About.            | 1600 × 1200 px                                 | 4 : 3                                             | Yes         |
-| Section (columns) background                       | The photo behind a whole Section (columns) block.                                            | 1845 × 900 px                                  | About 2 : 1                                       | Yes         |
-
-The **blocks** in this table (Photograph, Photo slider, Photo grid, Image
-Text, Section) are the pieces you add to a page with **Add Block** (section
-11.5). Each has its own photo box, so each has its own shape. The rest of
-this section explains each one.
-
-**The four rules**
-
-1. **Crop to the frame's shape before you upload** — the table below says
-   which. This is more reliable than anything the website can do for you.
-2. **Keep the person or garment in the middle**, with space around them.
-3. **Bigger in pixels is fine, smaller is not — but every file must be
-   under 2 MB.** A photo smaller than the size in the table looks soft.
-   Save it as JPEG or WebP; a file over 2 MB is refused with a message.
-   Too big? Drop it into **tinypng.com** (free), download the smaller copy
-   and upload that. The website still makes it lighter for phones by
-   itself. Every upload box says the size it wants (1):
-
-   ![Each photo box says its size and the file rule](assets/merchant-guide/11-16-photo-field-size.webp)
-
-4. **Give every photo a description** in the **Alt** box. It is read to
-   people who cannot see the photo, and it is required.
-
-**Where each photo goes**
-
-| Photo                                                  | Where you upload it                             | Shape                                      | Upload about                                             | Keep in mind                                                                                                          |
-| ------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Product photos**                                     | Medusa → the product → Media (1.10)             | Tall, **2 : 3**                            | 1200 × 1800 px                                           | The big photo on the product page trims a little off the top and bottom (4 : 5)                                       |
-| **Category tile** (the pictures on /men and /women)    | Medusa → the category → Tile photograph (2.3)   | Nearly square                              | 1200 × 1200 px                                           | Head well below the top edge; no focal point here                                                                     |
-| **Home page hero** and the **Men / Women** page heroes | Payload → Pages → Home, Men, Women              | A wide band                                | 1845 × 560 px                                            | On a phone the band is almost square, so only the **middle third** of the width shows — keep the person in the middle |
-| **Home page hero video** (11.9)                        | Payload → Pages → Home → Hero → **Video**       | Wide video, **16 : 9**                     | 1920 × 1080 px, MP4, under 6 MB, up to 20 seconds        | The top and bottom are trimmed to a wide band — keep the action in the middle                                         |
-| **Home page hero phone video** (11.9, optional)        | Payload → Pages → Home → Hero → **Phone video** | Tall video, **4 : 5**                      | 1080 × 1350 px, MP4, under 4 MB, up to 20 seconds        | Recommended: phones download less and show the whole shot                                                             |
-| **Men / Women / Sale cards** under the home hero       | Payload → Pages → Home                          | Wide strip                                 | 1600 × 900 px                                            | The words sit over the left side, so put the person on the **right**                                                  |
-| **Sale page banner** and the **Mix & Match** photo     | Payload → Pages → Sale                          | Wide band                                  | 1845 × 560 px                                            | Darkened so the words stay readable                                                                                   |
-| **Photograph** block, a page you add (11.5)            | Payload → the page → Photograph                 | You pick: **Wide**, **Square** or **Tall** | Wide 1600 × 900, Square 1200 × 1200, Tall 1200 × 1500 px | The photo is cropped to the shape you pick                                                                            |
-| **Photo slider** and **Photo grid** blocks             | Payload → the page                              | Slider tall (4 : 5), grid square           | 1200 × 1500 px / 1200 × 1200 px                          | Use photos of one shape in the same block                                                                             |
-| **Image Text** block                                   | Payload → the page                              | Landscape (4 : 3)                          | 1600 × 1200 px                                           |                                                                                                                       |
-| **Brand story** (home)                                 | Payload → Pages → Home                          | Landscape (16 : 10)                        | 1600 × 1000 px                                           |                                                                                                                       |
-| **Section (columns)** background photo                 | Payload → the page → Section                    | Fills the whole section                    | 1845 × 900 px                                            | Darkened; keep the subject in the middle                                                                              |
-
-If you are unsure, upload the **biggest, cleanest** version you have, with
-the person in the middle. The website never stretches a photo; it trims.
-
-**One photo for computers and another for phones**
-
-Payload has no "phone photo" box: a photo you upload is used on every
-screen. If a picture needs to look different on a phone, do it in two
-steps: build the part as **two Section (columns) blocks**, one with the
-computer photo and one with the phone photo, and set **Show on** in each
-(**Computers only** for one, **Phones and tablets only** for the other).
-Only one of them shows on any screen. Use this for the odd banner, not
-for every photo; one well-framed photo is easier to look after.
-
-**The focal point — choosing what stays in the picture**
-
-When a photo has to be trimmed, the website keeps the part around its
-**focal point**, which starts in the middle. Move it onto the face or
-the garment and every trimmed version stays centred on that.
-
-1. **Media** (sidebar) → click the photo.
-2. Click **Edit Image** (1).
-3. In the **Focal Point** box drag the **+** on the picture onto what
-   matters most, or type the **X %** (left to right) and **Y %** (top to
-   bottom) numbers. **50** and **50** is the middle.
-4. **Apply Changes**, then **Save**. The change is live within seconds.
-
-![Edit Image on a photo](assets/merchant-guide/11-11-media-edit.webp)
-
-![The focal point, the round + on the photo](assets/merchant-guide/11-12-media-focal.webp)
-
-**Where the focal point is used.** It works for the **home page hero**,
-the **Men and Women page heroes**, the **Men / Women / Sale cards**, the
-**Mix & Match** photo, the **Brand story** photo, and the **Section
-(columns)**, **Hero**, **Photograph**, **Photo slider**, **Photo grid** and
-**Image Text** blocks. The Brand story photo also reads its description
-from **Media** as alt text for screen readers.
-It does **not** work for the **Sale banner**, product
-photos or category tiles: those are framed by hand or managed in Medusa
-and always trim from the middle, so crop those photos to shape before you
-upload.
-
-The focal point belongs to the **photo**, not to the place it is used, so
-a photo used in two places is framed the same in both. It only changes
-how a photo is trimmed: a photo already in the right shape shows the same
-either way.
-
-### 11.8 Photos and logins
-
-![Media](assets/merchant-guide/11-09-media.webp)
-
-![Payload users](assets/merchant-guide/11-10-users.webp)
-
-### 11.9 The home page hero — a video, and how dark it is
-
-**Where:** Payload → **Pages → Home** → **Hero** tab. Press **Save** when
-done; the shop changes within seconds.
-
-**How dark the picture is.** The photo or video behind the words is
-darkened so the white words stay readable. Drag the **Darkness** slider
-(1): left is lighter, right is darker. **0** is not darkened at all,
-**100** is black, **40** is how the shop has always looked. The small
-picture under the slider shows the result straight away, on your own first
-photo or video. Bright daylight shots usually need more.
-
-![The Darkness slider and its preview](assets/merchant-guide/11-15-hero-darkness.webp)
-
-**A video instead of the sliding photos.**
-
-1. Under **Background**, choose **Video** (1). The photo list hides — it
-   is kept, so choosing **Sliding photos** again brings it back — and a
-   box appears saying how to prepare the video.
-
-   ![Background: Video, and how to prepare it](assets/merchant-guide/11-13-hero-background.webp)
-
-2. Under **Video**, **Create New** and choose the file (or **Choose from
-   existing** if it is already in Media). Give it a short description in
-   **Alt**, then **Save** in that panel.
-3. Wait a few seconds for **Cover ready**. The website takes the video's
-   first frame as its **cover**: shoppers see it the moment the page opens,
-   and the video takes its place as soon as it is playing, so there is no
-   black gap. You do not upload a cover yourself.
-4. **Phone video (recommended):** add the same clip cut tall, 4 : 5, the
-   same way. Phones then download the smaller file and show the whole
-   shot; without it, phones show only the middle of the wide video.
-5. Set the **Darkness**, then **Save**.
-
-Shoppers who have asked their phone to **reduce motion** or **save data**
-see the cover only, and do not download the video.
-
-**What the website checks for you**
-
-- A video over **6 MB** (phone video over **4 MB**), or a file that is not
-  MP4, is refused with the reason:
-
-  ![A video that is too big](assets/merchant-guide/11-17-video-too-big.webp)
-
-- A video this browser cannot play — usually an iPhone **.mov** — gets no
-  cover, and the hero will not save until it is replaced. It would not
-  play for shoppers either.
-- A video the wrong shape for its box is flagged (1) — for example a tall
-  phone clip in the **Video** box, where computers would show only a thin
-  strip from its middle. It still saves; swap it if the warning is right.
-
-  ![A tall video in the computer box](assets/merchant-guide/11-14-hero-video-cover.webp)
-
-**How to prepare a video** (the same steps are in the box in Payload)
-
-| What   | Computer video ("Video")     | Phone video             |
-| ------ | ---------------------------- | ----------------------- |
-| Shape  | Wide, **16 : 9**             | Tall, **4 : 5**         |
-| Size   | 1920 × 1080 px               | 1080 × 1350 px          |
-| File   | **MP4**, under **6 MB**      | **MP4**, under **4 MB** |
-| Length | Up to **20 seconds**         | The same clip           |
-| Sound  | Not played — it does no harm | Not played              |
-
-1. **Cut it in CapCut** (phone or computer, free): trim the clip to 20
-   seconds or less; for the phone video set the ratio to **4 : 5**; export
-   at **1080p, 30 fps**. A clip that ends where it starts loops best.
-2. **Shrink it with FreeConvert** (free, in the browser — the TinyPNG of
-   video): open **freeconvert.com/video-compressor**, add the video, open
-   the settings, choose **Target a file size** — about **5 MB** for the
-   computer video, **3 MB** for the phone video — keep the codec **H.264**,
-   compress, and download.
-3. Upload that file as above.
-
-**Changing the video later.** Choose the new one in the hero and **Save**;
-the cover is made again and shoppers get the new video at once. If you
-replaced the file inside **Media** instead, open **Pages → Home → Hero**
-once, wait for **Cover ready**, and **Save**, so the cover matches.
-
-Each time a video is chosen, its cover is saved in **Media** as a photo
-named "… (first frame)". Covers of videos you no longer use can be
-deleted there.
+Under the list, **Goes to:** shows the address it made. If the page or
+product is later removed, the button disappears from the website by itself.
+
+**Putting a photo in.** Every photo box in the editor works the same:
+
+1. **Upload a photo**: pick a file from your computer. It is also saved in the
+   Media library.
+2. **Choose from the library**: pick a photo you added before. Click the photo
+   and it is used.
+3. Once a photo is in, you get **Change photo** (pick another), **Set focal
+   point** (choose the part that must always show, see 11.7) and **Remove
+   photo**.
+
+Under the buttons the box tells you the shape and size to use. If your photo
+is a very different shape, a red sentence says how much of it will be cut off.
+
+A **video** box is the same, with **Upload a video**, **Change video** and
+**Remove video**.
+
+
+### 11.4 The Contact page and the FAQ page
+
+These two, and **About**, are built-in: you can change what is on them and
+you can take them offline, but you cannot delete them or change their web
+address.
+
+#### The Contact page
+
+**When:** you want to change the welcome line on the Contact page.
+
+1. **Pages** → click **Contact**.
+2. Click the **Contact details** piece in the preview.
+3. Type in the box on the right. It holds the line under the word "Contact".
+4. Press **Publish** → **Make these changes live**.
+
+**Your phone, WhatsApp, email, address, opening hours and social pages are
+not typed here.** Type them once in **Site settings → Shop details** (11.13).
+They then show on the Contact page, on invoices, on the sign-in screens and
+on the FAQ page. A line you leave empty is simply not shown.
+
+![The one box of the Contact page](assets/merchant-guide/g3-11-contact.webp)
+
+#### The FAQ page (questions and answers)
+
+**When:** you want to add, change or remove a question shoppers ask.
+
+1. **Pages** → click **FAQ**.
+2. Click the **Questions and answers** piece in the preview. Its boxes open on
+   the right:
+   - **Heading**: leave it empty here; the page has its own title.
+   - **Line above the questions**: a short sentence. The shop starts with
+     "Replace these with your own questions...". **Replace that sentence
+     before you launch.**
+   - **Questions**: one row for each question.
+
+![The questions, with one question open](assets/merchant-guide/g3-11-faq-question.webp)
+
+**Change a question**
+
+1. Click its row. It opens.
+2. **Question**: what the shopper asks.
+3. **Topic**: pick one. Questions with the same topic are grouped under that
+   heading on the website. The topics are **Orders & delivery**, **Sizing &
+   fit**, **Returns & exchanges**, **Payment**, **Products & care**, **Your
+   account** and **General**.
+4. **Answer**: type the answer. The small toolbar makes words bold or makes a
+   list.
+5. Press **Publish** → **Make these changes live**.
+
+**Add a question:** press the **+** under the last row, then fill it in.\
+**Copy or remove:** open the row or point at it, then press the **two
+squares** (copy) or the **bin** (remove).\
+**Change the order:** drag a row by the six dots on its right.
+
+The website shows a search box above the questions once there are 6 or more.
+You can have up to 60.
+
+### 11.5 Adding a page (Shipping, Returns, a story...)
+
+**When:** you need a new page, for example "Eid drop".
+
+1. **Pages** → **New page**.
+2. Choose **Normal page** (1). (**Landing page for an ad** is 11.11.)
+
+   ![What kind of page](assets/merchant-guide/g3-11-new-page-kind.webp)
+
+3. **Page name** (1): for example `Eid drop`.
+4. **Web address** (2): the end of the link, for example `eid-drop`. Small
+   letters, numbers and dashes only, no spaces. Addresses the shop already
+   uses (such as `men` or `sale`) are refused with a sentence saying why.
+5. Press **Create and open** (3).
+
+   ![Name and web address](assets/merchant-guide/g3-11-new-page-name.webp)
+
+6. The page is empty. Drag pieces onto it from **Blocks** (11.3, 11.6). A good
+   first page: a **Page header**, a **Text** and a **Button**.
+7. Press **Save draft** to keep your work, or **Publish** to show it (11.8).
+
+The page is now on the website at your address. A new page is **not** in the
+menu. To put it in the top menu or the footer, see 11.14 and 11.15.
+
+![The finished example page on the website](assets/merchant-guide/g3-11-shop-page.webp)
+
+The **Shipping**, **Returns**, **Size guide** and **Privacy policy** pages
+that came with the shop are ordinary pages: you can change, hide or delete
+them. The **Returns** page has a paragraph starting "[Add ..." that is yours
+to write: fill it in before you launch.
+
+### 11.6 Every piece (block) you can add
+
+Drag a piece in, click it, fill the boxes on the right. In the list below,
+"optional" means you may leave it empty.
+
+**Two words used below**
+
+- **Photo box**: the box with **Upload a photo** and **Choose from the
+  library** (11.3).
+- **Rows**: some pieces hold a list (cards, photos, questions). Press **+**
+  to add a row, click a row to open it, use the **two squares** to copy it
+  and the **bin** to remove it, and drag the six dots to change the order.
+
+#### Page header
+
+The big title at the top of a page, over a wide photo.
+
+![Page header](assets/merchant-guide/g3-11-block-page-header.webp)
+
+| Box                        | What to put                                       |
+| -------------------------- | ------------------------------------------------- |
+| **Small heading above**    | A few words in gold, for example `Just landed`.   |
+| **Title**                  | The big words.                                    |
+| **Lines under the title**  | One line per row.                                 |
+| **Photo**                  | Wide photo, about 1845 × 560. Keep the person in the middle. |
+
+#### Text
+
+Headings and paragraphs.
+
+![Text](assets/merchant-guide/g3-11-block-text.webp)
+
+| Box         | What to put                                                                     |
+| ----------- | ------------------------------------------------------------------------------- |
+| **Heading** | Optional. Leave empty for none.                                                 |
+| **Text**    | Your words. The toolbar formats them (11.3).                                    |
+| **Width**   | **Narrow, easiest to read**; **Centred column, for policies and long pages**; **Full width, only for short text**. |
+| **Align**   | **Left** or **Centred**.                                                        |
+
+#### Space
+
+An empty gap between two pieces.
+
+![Space](assets/merchant-guide/g3-11-block-space.webp)
+
+**How much space:** Small, Medium or Large. **Draw a line across the gap:**
+No line, or With a line.
+
+#### Quote
+
+Something a customer or you said, shown large.
+
+![Quote](assets/merchant-guide/g3-11-block-quote.webp)
+
+**The words**: type them without quotation marks. **Who said it**: optional,
+for example `Nabila, Dhaka`.
+
+#### Button
+
+![Button](assets/merchant-guide/g3-11-block-button.webp)
+
+| Box                      | What to put                                                       |
+| ------------------------ | ----------------------------------------------------------------- |
+| **What the button says** | For example `Shop the collection`.                                |
+| **Where it goes**        | Pick from the list (11.3). With no link the button is not shown.  |
+| **Look**                 | **Gold, the main action (use once per page)** or **Outlined, a secondary action**. |
+| **Place it**             | **Left** or **Centred**.                                          |
+
+#### Cards in a row
+
+Short boxes side by side, such as "Made in Dhaka", "Limited drops".
+
+![Cards in a row](assets/merchant-guide/g3-11-block-cards.webp)
+
+**Cards** (rows, 1 to 6): each has a **Title** and a **Text**.
+
+#### Photograph
+
+One photo, with a line under it if you want.
+
+![Photograph](assets/merchant-guide/g3-11-block-photograph.webp)
+
+| Box                      | What to put                                                           |
+| ------------------------ | --------------------------------------------------------------------- |
+| **Photo**                | A photo box. The shape to use follows **Shape** below.                |
+| **Line under the photo** | Optional.                                                             |
+| **Shape**                | **Wide (landscape)**, **Square** or **Tall (portrait)**.              |
+| **Width**                | **Full width** or **Narrow, centred**.                                |
+
+#### Photo and text
+
+A photo beside a paragraph.
+
+![Photo and text](assets/merchant-guide/g3-11-block-photo-text.webp)
+
+| Box                      | What to put                                                     |
+| ------------------------ | --------------------------------------------------------------- |
+| **Photo**                | A wide photo, about 1600 × 1200.                                |
+| **Heading**, **Text**    | Your words.                                                     |
+| **Where the photo goes** | **Photo on the left** or **Photo on the right**.                |
+| **Button under the text**| **What the button says** and **Where it goes**. Leave the words empty for no button. |
+
+#### Photo grid
+
+Several square photos in rows.
+
+![Photo grid](assets/merchant-guide/g3-11-block-photo-grid.webp)
+
+**Title above the grid** (optional). **Photos** (rows, 1 to 40): each is a
+photo box, square, about 1200 × 1200. **How many across on a computer:** 2, 3
+or 4 (phones show fewer).
+
+#### Photo slider
+
+Tall photos that shoppers slide through sideways.
+
+![Photo slider](assets/merchant-guide/g3-11-block-photo-slider.webp)
+
+**Title above the slider** (optional). **Slides** (rows, 2 to 40): each has a
+photo box (tall, about 1200 × 1500; use one shape for all) and a **Line under
+this slide** (optional). For a single photo use **Photograph**.
+
+#### Video
+
+![Video](assets/merchant-guide/g3-11-block-video.webp)
+
+1. **Where the video comes from**: **A video from my library**, or **A
+   YouTube or Vimeo link**.
+2. From your library: press **Upload a video** or **Choose from the library**.
+3. From YouTube or Vimeo: paste the link from the address bar or the **Share**
+   button into the box that appears.
+4. **Line under the video** (optional).
+
+Shoppers press play themselves; this video never starts on its own.
+
+#### Questions and answers
+
+The same piece as on the FAQ page (11.4), for any page.
+
+![Questions and answers](assets/merchant-guide/g3-11-block-faq.webp)
+
+#### Columns
+
+Puts other pieces side by side.
+
+![Columns](assets/merchant-guide/g3-11-block-columns.webp)
+
+**To fill a column:** drag a piece from **Blocks** and drop it **inside** one
+of the dashed boxes. A column can hold Text, Photograph, Photo grid, Photo
+slider, Video, Quote, Button, Space, Photo and text, Cards in a row,
+Questions and answers, or Contact details.
+
+| Box                                  | Choices and meaning                                              |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| **Heading above the columns**        | Optional.                                                        |
+| **Short text under the heading**     | Optional.                                                        |
+| **Columns**                          | Rows, 1 to 4. Open a row to set **Width on a computer**: Share the row equally, A quarter, A third, Half, Two thirds, Three quarters, The full row. The widths in one row should add up to a full row. |
+| **On tablets**                       | Same as on a computer, Two per row, or One per row (stacked).    |
+| **On phones**                        | One per row (stacked), or Two per row.                           |
+| **When stacked, which column comes first** | Same order, or Reversed (for example the photo first on a phone). |
+| **Space between columns**            | Small, Medium, Large.                                            |
+| **Line the columns up**              | At the top, In the middle, At the bottom, Same height.           |
+| **Background**                       | None, Raised card, Gold tint, or Photo (darkened). With Photo, two more boxes appear: the photo and **how dark** it is. |
+| **Width of the block**               | Page width, Narrow (easier to read), Edge to edge.               |
+| **Space above and below**            | Normal, Tight, None, Generous.                                   |
+| **Show it on**                       | Every device, Computers only, Phones and tablets only.           |
+
+#### Contact details
+
+Your contact cards on any page. The one box is the line above them; the
+details themselves come from **Site settings → Shop details** (11.13).
+
+![Contact details](assets/merchant-guide/g3-11-block-contact.webp)
+
+#### Size charts
+
+Shows every size chart of the shop. You only type an optional **Heading above
+the charts**, for example `Find your size`. The charts themselves are changed
+under **Size charts** in the left menu (chapter 2).
+
+![Size charts](assets/merchant-guide/g3-11-block-size-charts.webp)
+
+#### Delivery charges
+
+Shows the delivery options and prices the checkout uses. You type a
+**Heading above the list** and an optional **Line under the list**. The prices
+themselves are changed in chapter 5. In the editor the prices are examples.
+
+![Delivery charges](assets/merchant-guide/g3-11-block-delivery.webp)
+
+#### Brand story
+
+A small heading, a title, a paragraph, a photo and a button, side by side.
+
+![Brand story](assets/merchant-guide/g3-11-block-brand-story.webp)
+
+**Small heading** (like "Made in Dhaka"), **Title**, **Text**, **Photo**
+(wide, about 1600 × 1000), and **Button under the text** (**What the button
+says** and **Where it goes**; leave the words empty for no button).
+
+#### Home page header
+
+The large opening picture with your shop name, as on the Home page.
+
+![Home page header](assets/merchant-guide/g3-11-block-home-header.webp)
+
+Its boxes are explained under the Home page in 11.9.
+
+#### Products
+
+A row of your products.
+
+![Products](assets/merchant-guide/g3-11-block-products.webp)
+
+1. **Heading over the products**: optional.
+2. **Which products?** Choose one:
+   - **Products I pick**: press **Pick products** to open the product list, tick
+     up to 24 products, press **Done**. They show in the order you picked.
+     **Remove** takes one out, **Clear all** empties the list.
+   - **Everything in a collection**: choose the collection, then **How many to
+     show** (4, 8, 12 or 16; newest first).
+   - **Everything on sale**: choose **How many to show**.
+3. **Sold-out products**: **Hide them** or **Show them**.
+
+When there is nothing left to show, the page says "This offer has ended" with
+a **Shop all** button.
+
+
+### 11.7 Photo guide: sizes, shapes and the focal point
+
+**When:** every time you add a photo. The website cuts each photo to fit a
+frame. A photo in the wrong shape loses a head or a garment.
+
+**The shape** is written as width : height. 16:9 is wide, like a TV. 1:1 is a
+square. 2:3 is tall.
+
+| Where the photo goes                         | Shape          | Size to upload (pixels) |
+| -------------------------------------------- | -------------- | ----------------------- |
+| Product photos (on the product, chapter 1)   | 2:3 (tall)     | 1200 × 1800             |
+| Home page header, computers                  | about 3.3:1    | 1845 × 560              |
+| Home page header, phones (optional)          | 4:5 (tall)     | 1200 × 1500             |
+| Page header (Men, Women, your own pages)     | about 3.3:1    | 1845 × 560              |
+| Sale banner, Mix and match banner            | about 3.3:1    | 1845 × 560              |
+| Home cards (Men, Women, Sale)                | 16:9           | 1600 × 900              |
+| Brand story                                  | 16:10          | 1600 × 1000             |
+| Photo and text                               | 4:3            | 1600 × 1200             |
+| Photograph block, Wide                       | 16:9           | 1600 × 900              |
+| Photograph block, Square; Photo grid         | 1:1            | 1200 × 1200             |
+| Photograph block, Tall; Photo slider         | 4:5            | 1200 × 1500             |
+| Columns block, photo background              | about 2:1      | 1845 × 900              |
+| Picture when a landing page is shared        | about 1.9:1    | 1200 × 630              |
+| Category tile (chapter 2)                    | 4:5            | 1200 × 1500             |
+| Shop section photo (13.1)                    | about 2:1      | 1845 × 900              |
+| Home page video, computers                   | 16:9           | 1920 × 1080             |
+| Home page video, phones (optional)           | 4:5            | 1080 × 1350             |
+
+The photo box in the admin always says the shape and size for that exact
+spot. Follow it if it differs from this table.
+
+**Four rules**
+
+1. Keep the person or garment in the middle, with space around.
+2. Bigger is fine. Smaller looks blurry. You do not need to shrink photos: the
+   shop makes smaller copies for phones by itself.
+3. Photos must be **JPG, PNG or WebP**, at most **15 MB**. iPhone "HEIC"
+   photos are refused: on the iPhone choose Settings → Camera → Formats →
+   **Most Compatible**, or take a screenshot of the photo and upload that.
+4. A description of the photo helps blind visitors and Google (11.10).
+
+**The focal point: the spot that must always show**
+
+When a photo is cut for a phone or a wide screen, the website keeps the focal
+point in view. It starts in the middle.
+
+1. In a photo box press **Set focal point** (or open the photo in the Media
+   library, 11.10).
+2. Click the face or the garment.
+3. Press the save button. The small previews show the result.
+
+The focal point belongs to the photo, so it applies everywhere that photo is
+used.
+
+### 11.8 Saving, publishing, and undoing
+
+#### Save draft
+
+Press **Save draft**. You see "Draft saved. Visitors do not see it until you
+publish."
+
+#### Publish
+
+1. Press **Publish**.
+2. If everything is fine, a window asks **Make these changes live?** Press
+   **Make these changes live** (or **Not yet** to go back). Done.
+
+If something deserves a look, a **Before you publish** panel opens instead,
+and a note such as **1 thing to check** sits beside the Publish button while
+you work.
+
+![Before you publish](assets/merchant-guide/g3-11-before-publish.webp)
+
+| Label            | Means                                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| **Must fix**     | You cannot publish until it is fixed, for example a video that is still being prepared. |
+| **Worth a look** | You may publish anyway: an empty photo or button, a link to something that is gone, a photo without a description, a picked product that left the shop. |
+
+- **Show me** (1) takes you to the piece so you can fix it.
+- **Make these changes live anyway** (2) publishes as it is.
+- **Keep editing** closes the panel.
+
+#### Show someone your draft first
+
+1. Press **Save draft** (the link shows your last saved work).
+2. Press **Copy preview link**. You see "Preview link copied".
+3. Paste it into a message or your own browser. Anyone with it can see the
+   page without logging in. **It stops working after 10 minutes**; copy a new
+   one when you need it.
+
+#### Publish later (Schedule)
+
+**When:** an offer must appear at a set time, for example Eid morning.
+
+1. Press **Save draft**. Only saved work is published.
+2. Press **Schedule**.
+3. Type the date and time (1), from one minute to a year ahead.
+4. Press **Schedule** (2).
+
+![Schedule going live](assets/merchant-guide/g3-11-schedule.webp)
+
+The page's status shows **Scheduled**. To change your mind, open **Schedule**
+again and press **Cancel the schedule**. If the shop could not publish at the
+time, the same window says so: fix the page and schedule it again.
+
+#### Go back to an earlier version
+
+The shop keeps the last **5** times you published a page.
+
+1. Press **Earlier versions**.
+2. Find the date and press **Restore** (1), then **Restore into my draft**.
+3. The old version is now your draft. Nothing changes on the website yet.
+   Check it, then press **Publish**.
+
+![Earlier versions](assets/merchant-guide/g3-11-versions.webp)
+
+#### Change a page's web address, and how it looks in Google
+
+Open your page. The panel on the right is the page's own settings. (If it shows
+a block's boxes, click the word **Page** at the top of the panel.)
+
+![Page settings](assets/merchant-guide/g3-11-page-settings.webp)
+
+1. **Change address**: type the new ending and press **Change address**. If
+   the page is live, anyone using the old link is sent to the new one straight
+   away, without Publish. Built-in pages keep their address.
+2. **Take this page offline** (below).
+3. **Search engine title**: the headline on Google, up to 70 letters. Empty
+   uses the page name.
+4. **Search engine description**: the grey lines under it, up to 200 letters.
+   **How it looks in Google** shows the result.
+5. **Hide from search engines**: the page still opens for anyone with the
+   link, but Google is asked not to list it.
+
+Items 3 to 5 reach the website when you press **Publish**.
+
+#### Take a page offline (hide it, keep it)
+
+1. Page settings → **Take this page offline** → **Take offline**.
+2. Visitors now see the "page not found" page. Menu links to it disappear.
+   Nothing is deleted.
+3. To bring it back, press **Publish**.
+
+The Home, Men, Women, Sale, New arrivals and Shop all pages cannot be taken
+offline.
+
+#### Delete a page
+
+Only your own pages (and Shipping, Returns, Size guide, Privacy policy) can be
+deleted. Built-in pages cannot.
+
+1. In the editor press **Delete page**, or in the list press **⋯** →
+   **Delete**.
+2. If the page was ever live, choose where visitors of the old link should go
+   (1): **Show the not-found page**, or another page.
+3. Press **Delete the page** (2). This cannot be undone.
+
+![Delete a page](assets/merchant-guide/g3-11-delete-page.webp)
+
+#### Leaving without saving
+
+If you press **Back** or another menu item with unsaved work, the admin asks
+**Leave without saving?** Choose **Keep editing**, or **Leave and lose
+changes**.
+
+
+### 11.9 The built-in pages
+
+**Home, Men, Women, Sale, New arrivals and Shop all** have a fixed set of
+sections. You can change every word and photo, and hide some sections. You
+cannot add, move or remove sections, delete the page or change its address.
+
+1. **Pages** → click the page.
+2. Click a section in the preview. Or open **Outline** on the left edge and
+   click its name (2).
+3. Change the boxes on the right.
+4. **Publish** → **Make these changes live**.
+
+![The Home page in the editor](assets/merchant-guide/g3-11-home-editor.webp)
+
+The left side says the page has a fixed set of sections (1). Grey boxes marked
+**Example** in the preview stand for your real products and categories; the
+website shows the real ones.
+
+#### Home: the sections from top to bottom
+
+**Home page header, Announcement strip, Home cards, Sale banner, Best deals
+row, Offer strip, Shop by category row, Brand story, Promises row.**
+
+##### Home page header (photos or video)
+
+| Box                               | What it is                                                     |
+| --------------------------------- | -------------------------------------------------------------- |
+| **Small label above the name**    | For example "Welcome to our website". May be empty.            |
+| **Tagline under the name**        | The handwritten line, for example "Tune your style".           |
+| **A few short lines**             | One line per row.                                              |
+| **What plays behind the words**   | **Sliding photos** or **Video**.                               |
+| **What the button says**          | The button always opens Shop all.                              |
+| **How dark the photo is**         | A slider from Light to Dark. Darker makes white words easier to read. |
+
+![The video settings of the Home page header](assets/merchant-guide/g3-11-hero-settings.webp)
+
+**For sliding photos**
+
+1. Press **Sliding photos**.
+2. Under **Photos**, click **Photo 1**. It has two photo boxes: **Photo for
+   computers** (wide) and **Photo for phones (optional)** (tall).
+3. Press **+** to add another photo (up to 20). Drag the six dots to change the
+   order. Use the **bin** to remove one.
+4. Set **How dark**, then **Publish**.
+
+**For a video** (1)
+
+1. Press **Video**.
+2. **Video for computers** (2): **Upload a video** (or **Choose from the
+   library**; to replace one, **Change video**).
+3. **Video for phones (optional)** (3): the same, cut tall. Without it, phones
+   get a tall cut that the shop makes from the computer video.
+4. Set **How dark** (4). Press **Publish**.
+
+The video plays silently and repeats. Its first picture shows while it loads,
+and to visitors who asked their phone for less movement. A new video takes a
+few minutes to be prepared; until then **Publish** is refused.
+
+##### Home cards: Men, Women and Sale
+
+![The Home cards](assets/merchant-guide/g3-11-home-cards.webp)
+
+Each card has a **Title** and a **Photo**. Men and Women also have a **Small
+line under the title**. Sale has **The words beside the arrow button**; its
+"Up to ..% off" is worked out from your real prices. The words sit on the
+left of each card, so use photos with the person on the right. If you added a
+shop section such as Kids (13.1), its card appears by itself.
+
+##### Sale banner (also on the Sale page)
+
+![The Sale banner](assets/merchant-guide/g3-11-sale-banner.webp)
+
+1. **Show this section on the page**: **Show it** or **Hide it**.
+2. **Small heading above**, **Big heading**, **A few short lines**.
+3. **Badges beside the price tag** (up to three): open one to pick its
+   picture, its **Bold line** and its **Small line**.
+4. **Photo**: a wide photo; it is darkened so the words stay readable.
+5. **Words on the Men button** and **on the Women button**.
+
+The percentage comes from the running sale; you never type it. With **no sale
+running**, the Home page leaves this section out.
+
+##### Best deals row
+
+**Show it / Hide it**, and the **Heading**. The shop picks the discounted
+products by itself.
+
+##### Offer strip
+
+![The Offer strip](assets/merchant-guide/g3-11-offer-strip.webp)
+
+1. **Show this section**: Show it or Hide it.
+2. **The offer, in a few words**, for example "Extra 10% off your order".
+3. **Promo code**: the code shoppers type. Leave empty to hide the code line.
+   **The code must also exist in Discount codes (chapter 4).** The strip does
+   not check it: if you switch a code off, change or hide this strip.
+4. **Countdown clock**: Show it or No clock. With a clock you also get **When
+   the countdown ends** (empty = the end of the running sale), **Words above
+   the clock** and **Smaller line beside it**.
+
+It shows only while a sale campaign is running.
+
+##### Shop by category row, Brand story, Promises row, Announcement strip
+
+- **Shop by category row**: only the **Heading**. The categories and their
+  photos come from chapter 2.
+- **Brand story**: see **Brand story** in 11.6.
+- **Promises row** and **Announcement strip**: nothing to type here; their
+  words are in **Site settings** (11.16 and 11.17).
+
+#### Men and Women
+
+Sections: **Announcement strip, Page header, Category grid, Promises row.**
+The **Page header** is the same as in 11.6. Click **Category grid** to choose
+how the category cards sit. Men and Women are set separately.
+
+![The Category grid settings](assets/merchant-guide/g3-11-category-grid.webp)
+
+| Box                               | Choices                                                        |
+| --------------------------------- | -------------------------------------------------------------- |
+| **Cards per row on phones**       | One or two.                                                    |
+| **Cards per row on a computer**   | Two, three, four or five (tablets show two or three).          |
+| **Card shape**                    | Wide, Classic, Square, **Soft** (the shape of the tile photo, so nothing is cut) or Tall. |
+| **Space between cards**           | Tight, Normal or Roomy.                                        |
+
+#### Sale
+
+Sections: **Announcement strip, Sale banner, Product listing, Mix and match
+banner, Promises row.** Which products show is **not** chosen here: whatever
+is on sale in **Sale campaigns** appears by itself. With no sale running the
+page says so.
+
+- **Product listing**: **Big heading** and the **Line after the product
+  count** (for example "Freshly landed.").
+- **Mix and match banner**: **Small heading**, **Big heading** (press Enter
+  for a second line), **Text**, **Words on the button** (it opens Shop all)
+  and a wide **Photo**.
+
+![The Mix and match banner](assets/merchant-guide/g3-11-mix-match.webp)
+
+#### New arrivals and Shop all
+
+Sections: **Announcement strip** and **Product listing** (**Big heading** and
+the line after the count). New arrivals lists the products tagged
+`new-arrival` (chapter 1).
+
+#### About and Privacy policy
+
+**About** (built-in) has a **Page header**, a **Photo and text** and **Cards
+in a row**. Change them as in 11.6; you may also add or remove pieces.
+
+**Privacy policy** is one of your ordinary pages: **Pages** → **Privacy
+policy** → click a **Text** piece → edit → **Publish**. It was written from
+how the shop works. **Read every line before you launch** and correct what is
+not true for you: the address, the courier, how long you keep records, your
+phone and email. The Cookies paragraph is true with the Meta Pixel (11.20) on
+or off. Have the whole page checked.
+
+
+### 11.10 The Media library (all photos and videos for your pages)
+
+**When:** to add photos or videos, fix a description or the crop, swap a
+photo everywhere at once, or delete what you no longer use.\
+**Who:** Admin and Super Admin. Staff can look only.
+
+Product photos are **not** here: add them on each product (chapter 1).
+
+Click **Media library** in the left menu.
+
+![The Media library](assets/merchant-guide/g3-11-media-library.webp)
+
+1. **Add photos or videos**.
+The boxes marked 2 and 3 only narrow what you see.
+
+The newest is first. At the bottom you see how many there are, and arrows for
+more pages when you have many.
+
+#### Add photos or videos
+
+1. Press **Add photos or videos**.
+2. Drag files from your computer into the box, or press **Choose files**. You
+   can pick several, photos and videos together.
+
+   ![The empty upload window](assets/merchant-guide/g3-11-media-add-empty.webp)
+
+3. Each file gets a preview. **Click the part that must always stay in view**
+   (the face or the garment). **Centre it** puts the point back in the middle.
+4. **Describe the photo** (optional), for example _Two men in black polo
+   shirts_. Empty means the file name is used.
+5. **Remove** takes a file off the list before sending.
+6. Press **Upload**. The window closes when everything has gone through and the
+   new items are first in the library.
+
+![A file ready to upload](assets/merchant-guide/g3-11-media-add-file.webp)
+
+| Kind   | Allowed                                                                 |
+| ------ | ----------------------------------------------------------------------- |
+| Photos | JPG, PNG or WebP, up to 15 MB. The shop turns them upright, makes them smaller and removes hidden details such as where they were taken. |
+| Videos | MP4 or MOV, up to 30 seconds and 300 MB. The shop prepares a computer version and a taller phone version. They play without sound. |
+
+If a file is refused, the reason is written under it in plain words.
+
+**A video needs a few minutes** to get ready. Its card says it is being
+prepared. If it says **Could not be prepared**, the card says why; fix that and
+add it again. A page using a video that is not ready cannot be published. You
+cannot replace a video's file: add a new one and choose it instead.
+
+#### Change a photo's crop or description
+
+Point at a photo: a tick box appears on the left, and a **pencil** (edit) and
+**bin** (delete) on the right.
+
+![The buttons on a photo](assets/merchant-guide/g3-11-media-card.webp)
+
+1. Click the **pencil** (or the photo).
+2. Click the part that must stay in view. The **Wide banner**, **Square** and
+   **Tall** pictures below show the result. **Centre it** starts again.
+3. Change the description if you like.
+4. Press **Save changes** (3).
+
+![The photo window](assets/merchant-guide/g3-11-media-edit.webp)
+
+Every page using the photo follows within a minute.
+
+#### Swap a photo everywhere
+
+Open the photo → **Replace file** (1) → choose the new picture → **Replace the
+file** (or **Keep the old one**). Every page using it now shows the new one,
+and the old file is deleted. The description and focal point stay, so check
+them afterwards.
+
+#### Where is this photo used?
+
+Open the photo. **Where this photo is used** lists each page or category, and
+whether it is on the shop. Click a name to open it.
+
+![Where a photo is used](assets/merchant-guide/g3-11-media-used.webp)
+
+A photo still in use cannot be deleted: **Delete** stays grey. Take it off
+those places first, or use **Replace file**.
+
+#### Video window
+
+It plays the video, lets you edit its description and shows where it is used.
+
+![The video window](assets/merchant-guide/g3-11-media-video.webp)
+
+#### Delete
+
+1. Point at the photo and press the **bin**, or open it and press **Delete**
+   (2).
+2. Press **Delete the photo** (or **Keep it**). It cannot be brought back.
+
+![Are you sure](assets/merchant-guide/g3-11-media-delete.webp)
+
+**Several at once:** tick the boxes on the photos, or **Select all on this
+page**, then press the red **Delete** button. **Clear** unticks. Anything still
+in use is kept, and a message says how many.
+
+![Several photos ticked](assets/merchant-guide/g3-11-media-selected.webp)
+
+
+### 11.11 Landing pages (a page for one ad)
+
+**When:** you run a Facebook or Instagram ad, or print a QR code, and want the
+click to land on one focused page with no menu.\
+**Who:** Admin and Super Admin.
+
+1. **Pages** → **New page** → **Landing page for an ad**.
+2. Type a **Page name** (for example `Eid offer`) and a **Web address** (for
+   example `eid-offer`) → **Create and open**.
+3. The page is already filled in: a header, two lines of text, **Shop the
+   drop** (products) and a **Shop now** button. Change it:
+   - Click the header: your words and a photo.
+   - Click the text: what the offer is and until when.
+   - Click **Shop the drop** → **Pick products** (see below).
+   - Click the button: choose **Where it goes**. Until you do, the publish
+     check reminds you.
+4. Click the word **Page** at the top of the right panel to see the page's own
+   settings:
+
+![Landing page settings](assets/merchant-guide/g3-11-landing.webp)
+
+1. **Hide from search engines**: on from the start. Keep it on for ad pages.
+2. **Hide the menu and footer**: on from the start. Visitors see only your
+   logo and the bag. Turn it off to show the usual menu and footer.
+3. **Picture when the link is shared**: the picture shown when the link is
+   posted on Facebook, Instagram or WhatsApp (about 1200 × 630). Empty means
+   the shop's usual picture.
+
+5. Press **Publish**. Put the page's address in your ad (**⋯** → **Copy
+   address** in the list).
+
+A landing page cannot become a normal page, or the other way round. Make a new
+page instead. In the list it has a **Landing** label. After the ad ends, use
+**Take this page offline** (11.8).
+
+#### Picking products
+
+![Picking products](assets/merchant-guide/g3-11-product-picker.webp)
+
+- **Search products by name**, or narrow with **Any collection** and **Any
+  category**.
+- Tick the products (1), up to 24. **Select everything shown** ticks the whole
+  list. The bottom line counts "2 picked".
+- Press **Done** (2). Only products that are on the shop are listed.
+
+To count how many people an ad brings, set your **Meta Pixel ID** (11.20).
+
+
+### 11.12 Site settings: what shows on every page
+
+**When:** to change the menu, the footer, the gold strip, your contact
+details and other things that appear all over the shop.\
+**Who:** Admin and Super Admin. Staff see "Admins only".
+
+Click **Site settings** in the left menu.
+
+![The Site settings cards](assets/merchant-guide/g3-11-settings-home.webp)
+
+| Card                        | What it changes                                               | Section |
+| --------------------------- | ------------------------------------------------------------- | ------- |
+| **Shop details**            | Name, phone, WhatsApp, email, address, hours.                 | 11.13   |
+| **Menu**                    | The links across the top of the shop.                         | 11.14   |
+| **Footer**                  | The bottom of every page.                                     | 11.15   |
+| **Social links**            | Instagram, Facebook, TikTok. Opens Shop details.              | 11.13   |
+| **Trust bar**               | The reassurance lines ("Fast Delivery").                      | 11.16   |
+| **Announcement strip**      | The moving gold strip.                                        | 11.17   |
+| **Search engine defaults**  | How the shop looks in Google and in shared links.             | 11.18   |
+| **Shop texts**              | Fixed sentences in the cart, checkout, account and errors.    | 11.19   |
+| **Tracking**                | The Meta (Facebook) pixel.                                    | 11.20   |
+| **Delivery charges**        | Delivery price inside and outside Dhaka.                      | Chapter 5 |
+
+A card says **Saved** or **Not saved yet** (the shop then uses its built-in
+words).
+
+**How every screen here works**
+
+1. Change the boxes.
+2. A **Live preview** picture on the right shows the result as you type. (It
+   needs a wide screen, such as a laptop.) Choose **Phone** or **Computer**;
+   some screens have extra tabs. Drag the thin bar between the form and the
+   picture to make the picture wider; double-click the bar to reset.
+3. Press **Save changes** at the bottom. It goes to the website **at once**.
+   Give it a minute.
+
+If a box is wrong, it turns red with a sentence, and the bottom bar says "Fix
+the ... things marked in red before saving". If someone else saved the same
+screen while you had it open, you are told so: reload the page and type your
+change again. Leaving with unsaved changes asks first.
+
+### 11.13 Shop details and social links
+
+These are typed **once** and used on the Contact page, the footer, the
+sign-in screens, the FAQ and invoices.
+
+![Shop details, filled with example values](assets/merchant-guide/g3-11-shop-details.webp)
+
+| Box                                    | What to type                                                  |
+| -------------------------------------- | ------------------------------------------------------------- |
+| **Shop name**                          | Printed at the top of invoices.                               |
+| **WhatsApp number**, **Phone number**  | A Bangladesh mobile number, for example `01712345678`. It is saved as `+8801712345678`. A landline is refused. |
+| **Email**                              | For example `hello@yourshop.com`.                             |
+| **Address**                            | One line per row.                                             |
+| **Opening hours**                      | The way you would say it: `Saturday to Thursday, 11am to 9pm`. |
+| **Instagram, Facebook, TikTok link**   | Paste the full address, starting `https://`.                  |
+
+Everything except the name is optional. **An empty box shows nothing** on the
+website (no broken link, no empty card). Press **Save changes** (1). The
+preview tabs **Contact page** and **Invoice top** show both uses.
+
+### 11.14 Menu (the links across the top)
+
+**When:** to add, rename, hide or reorder a link at the top of the shop (and
+in the phone's menu).
+
+![The Menu screen](assets/merchant-guide/g3-11-menu.webp)
+
+Each link is one box:
+
+1. The **six dots**: drag to change the order.
+2. **Words on the link**: what shoppers read, up to 30 letters.
+3. **Where it goes**: first the kind (**A page of the shop**, **One of my own
+   pages** or **A category**), then which one. You never type a web address.
+4. **Show this link**: switch off to hide it and keep it for later (it reads
+   "Hidden: not shown on the shop").
+5. The **bin**: removes the link.
+
+**Add a link**
+
+1. Press **+ Add a link** under the last one.
+2. Type the words.
+3. Choose where it goes (both boxes turn red until you do).
+4. Press **Save changes**.
+
+![A new, empty link](assets/merchant-guide/g3-11-menu-newrow.webp)
+
+- Up to **8** links can show (10 if the names are short); 20 in the list
+  counting hidden ones. When full, hide or remove one first.
+- The **Sale** link hides itself while no sale is running.
+- A link to a page that is deleted or taken offline disappears by itself.
+- A shop section with a photo (such as Kids, 13.1) adds its own link.
+- Preview tabs: **Top menu** and **Phone menu**.
+- The footer's links are on the **Footer** screen; **Open Footer** takes you
+  there.
+
+### 11.15 Footer (the bottom of every page)
+
+![The Footer screen](assets/merchant-guide/g3-11-footer.webp)
+
+| Part                              | What to do                                                        |
+| --------------------------------- | ----------------------------------------------------------------- |
+| **The line under the shop name**  | One sentence about the shop.                                      |
+| **Column headings**               | The four headings: Shop, Categories, Help, Follow.                |
+| **The Shop column**               | Its links: same boxes and buttons as the Menu (11.14).            |
+| **The Help column**               | Its links, for example Shipping, Returns, Size guide, FAQ, Contact, Privacy policy. |
+| **Set social links**              | Opens Shop details.                                               |
+| **Words after the shop name**     | The very bottom line, after the year and shop name, for example "All rights reserved." |
+
+Press **Save changes**.
+
+- Up to **10** shown links in each column.
+- The **Categories** column fills itself from your categories; the preview
+  shows made-up names.
+- A column with every link hidden is not shown. The Follow column is hidden
+  when no social link is set.
+
+### 11.16 Trust bar (the reassurance lines)
+
+Small pictures with two short lines, near the bottom of pages and at checkout.
+
+![The Trust bar screen](assets/merchant-guide/g3-11-trust-bar.webp)
+
+There are **five** lines, each with a fixed picture: Quality (medal), Delivery
+(van), Returns (arrow), Payment (padlock) and Genuine goods (shield). For each
+type a **Heading** and a **Line under it**, up to 24 letters each. Most pages
+show the first four; the fifth appears at checkout. Press **Save changes**.
+Preview tabs: **Most pages** and **Checkout**.
+
+### 11.17 Announcement strip (the moving gold strip)
+
+![The Announcement strip screen](assets/merchant-guide/g3-11-announcement.webp)
+
+1. **Show the strip**: the switch at the top turns it on or off everywhere.
+2. **The strip on the home page** and **The strip on every other page** are
+   two separate lists.
+3. Type in a box to change a phrase (up to 40 letters). The shop shows it in
+   capital letters.
+4. **+ Add a phrase** adds one (up to 8 in each list, at least 1).
+5. Drag the six dots to reorder; the **bin** removes.
+6. **Save changes**.
+
+### 11.18 Search engine defaults (Google and shared links)
+
+Used by every page that has no words or picture of its own.
+
+![The Search engine defaults screen](assets/merchant-guide/g3-11-seo-defaults.webp)
+
+| Box                     | What to do                                                          |
+| ----------------------- | ------------------------------------------------------------------- |
+| **Title pattern**       | The words around each page's name. Keep `{page}` once: that is where the page name goes. Example: `{page} | TuneWear by NH`. Up to 80 letters. |
+| **Shop description**    | The line under the title in Google, up to 160 letters.              |
+| **Use the original**    | Beside a box: puts back the shop's own words.                       |
+| **Picture when a link is shared** | **Upload a photo** or **Choose from the library** (about 1200 × 630). With none, the shop makes a card with its name. |
+
+Press **Save changes**. The preview tabs show: **Google result**, **Share
+card**, **Shared product** and **Shared category**. A shared product or
+category uses its own photo, not this picture. Google decides what it finally
+shows; this is your suggestion.
+
+### 11.19 Shop texts (the fixed sentences)
+
+**When:** to reword a sentence a shopper reads, for example the line under
+Cash on Delivery.
+
+![Shop texts, with one sentence selected](assets/merchant-guide/g3-11-texts.webp)
+
+1. The sentences are grouped in ten areas: **Checkout, Order confirmation,
+   Payment result, Cart, Product page, Shop and search, Wishlist and sale, 404
+   and errors** (the "page not found" and error screens), **Help page** and
+   **Account and sign-in**. Click an area to open it.
+2. Click in a sentence. The preview jumps there and outlines it in gold, so
+   you see exactly where it appears. The line under the box says it too
+   ("Shows: ...").
+3. Type your words. The counter shows the limit.
+4. Press **Save changes**.
+
+- **An empty box means the original wording.** **Use the original** puts it
+  back.
+- Do not type `<` or `>`.
+- If a sentence has a word in curly brackets, such as `{colour}`, keep it
+  exactly: the shop fills in the real word there.
+- The top line counts how many you have reworded ("0 of 59 reworded"), and
+  each area says **All original** or how many are reworded.
+
+### 11.20 Tracking (Meta Pixel)
+
+**When:** you advertise on Facebook or Instagram and want Meta to count who
+looked, added to the bag, started checkout and bought.
+
+![The Tracking screen](assets/merchant-guide/g3-11-tracking.webp)
+
+1. On Meta's website open **Events Manager**, open your pixel and copy the
+   number under its name (8 to 20 digits).
+2. **Site settings → Tracking**.
+3. Paste it into **Meta Pixel ID**.
+4. Press **Save changes**. Counting starts at once.
+
+To stop: empty the box and save. The screen says "Tracking is off". The shop
+shows **no consent pop-up**, and it keeps no visitor statistics of its own.
+
+### 11.21 Delivery charges
+
+This card changes what a shopper pays for delivery inside and outside Dhaka.
+Chapter 5 explains it.
 
 ---
 
-### 11.10 The Photos and videos library (for the new page editor)
+## 12. Staff and roles: who can do what
 
-**When you need this:** when you build a page in the new page editor
-(**Pages** in the sidebar) and it needs a photo, or when you want to fix a
-photo's description, its crop, or swap it for a better one. This is a
-separate library from the Payload **Media** described above; photos do not
-move between the two on their own.
+Every person signs in with their own email and password, and has exactly one
+**role**. A role is what that person is allowed to do. There are three:
 
-**Who may use it:** Admin and Super Admin can add, change, replace and
-delete. Staff can open the library and look, nothing more.
+- **Super Admin**: the owner. Everything.
+- **Admin**: a manager who runs the shop day to day.
+- **Staff**: a helper who packs orders, adds products and counts stock.
 
-**What it does for you**
+### The table: can this person do it?
 
-- You can upload a photo straight from your phone, up to 15 MB. You do not
-  need to shrink it first. The shop turns it the right way up, makes it the
-  right size, and **removes hidden details such as the place it was taken**.
-- Every photo has a **description** (for example: _Two men in black polo
-  shirts_). It is optional, but good for search engines (SEO): it is read
-  aloud to people who cannot see the photo, and shown if the picture does
-  not load. If you leave it empty, the file name is used instead (for
-  example `summer-drop-01.jpg` becomes _summer drop 01_).
-- You choose the part of the photo that must always stay in view (a face,
-  a garment). The shop crops photos to many shapes; it follows that point.
-- A photo is stored once and used on as many pages as you like. Change it
-  here and every page that uses it follows.
+| Task (where it is in the left menu)                                  | Super Admin | Admin         | Staff |
+| -------------------------------------------------------------------- | ----------- | ------------- | ----- |
+| **Search** (shows only what the role may see)                        | Yes         | Yes           | Yes   |
+| **Orders**: see them, print invoices                                 | Yes         | Yes           | Yes   |
+| Orders: pack, ship, mark delivered                                   | Yes         | Yes           | Yes   |
+| Orders: cancel an order                                              | Yes         | Yes           | Yes   |
+| Orders: start and receive a return                                   | Yes         | Yes           | Yes   |
+| Orders: exchange or claim                                            | Yes         | Yes           | No    |
+| Orders: record cash received                                         | Yes         | Yes           | No    |
+| Orders: give money back (refund)                                     | Yes         | No            | No    |
+| Orders: **Export** the list, download the export file                | Yes         | Yes           | No    |
+| **Drafts**: type in an order from a chat                             | Yes         | Yes           | Yes   |
+| **Products**: add one (also Bulk add)                                | Yes         | Yes           | Yes   |
+| Products: change one (price, cost, photos, colours, sizes, publish)  | Yes         | Yes           | Yes   |
+| Products: delete one                                                 | Yes         | Yes           | No    |
+| Products: **Import** and **Export**                                  | Yes         | Yes           | No    |
+| **Prices and costs** page                                            | Yes         | Yes           | Yes   |
+| **Inventory**: change stock                                          | Yes         | Yes           | Yes   |
+| Categories, collections, tags: add or change                         | Yes         | Yes           | No    |
+| Product Types (shop sections such as Kids): add or change            | Yes         | Yes           | No    |
+| **Size charts**: write or change a chart                             | Yes         | Yes           | No    |
+| Size charts: choose a chart for a product                            | Yes         | Yes           | Yes   |
+| **Customers**: see and edit                                          | Yes         | Yes           | Yes   |
+| Customers: add one, customer groups                                  | Yes         | Yes           | No    |
+| **Sale campaigns**                                                   | Yes         | Yes           | No    |
+| **Discount codes** and code dates                                    | Yes         | Yes           | No    |
+| **Pages**: see, edit, publish, delete                                | Yes         | Yes           | No    |
+| **Media library**: look                                              | Yes         | Yes           | Yes   |
+| Media library: add, change, delete                                   | Yes         | Yes           | No    |
+| **Site settings** (menu, footer, delivery charges and the rest)      | Yes         | Yes           | No    |
+| **Analytics**                                                        | Yes         | Yes           | No    |
+| **Shop claims**: the three boxes for the whole shop                  | Yes         | Yes           | No    |
+| Shop claims: numbers for one product                                 | Yes         | Yes           | Yes   |
+| **Password resets** (a link for a customer)                          | Yes         | Only Trusted  | No    |
+| **Audit log**                                                        | Yes         | Only Trusted  | No    |
+| Settings: Store, Sales Channels, Locations, return and refund reasons | Yes        | Yes           | No    |
+| Settings: **Users** and **Roles** (add people, change roles)         | Yes         | No            | No    |
+| Change your own name (Settings, Profile)                             | Yes         | Yes           | Yes   |
+| Turn on order alerts on your own computer                            | Yes         | Yes           | Yes   |
 
-**Add photos or videos (one button for both)**
+**Trusted** is a switch, not a fourth role. A Super Admin turns it on for one
+Admin to open the audit log and make password reset links (12.3).
 
-1. In the sidebar, open **Photos and videos** (called **Photo library** before videos were added).
-2. Press **Add photos or videos**, then drop files into the box or press
-   **Choose files**. You can choose several, photos and videos mixed. You do
-   not say which is which: the shop works it out from the file itself, and each
-   row says "Photo" or "Video, will be prepared after upload".
-3. Under each file you see a preview with a target on it. **Click the part
-   that must always stay in view** (a face, a garment); for a video it is the
-   part that matters most on a phone, because the phone version is taller and
-   narrower and the sides are cut off. Leave it in the middle if unsure.
-4. If you like, write each file's description (optional, good for SEO). You
-   can press **Upload** without one: the file name is used instead.
-5. Press **Upload**. Each file shows a bar while it is sent. When everything
-   went through, the window closes by itself and the new items are at the top
-   of the library. If the shop cannot take one, the window stays open and the
-   reason is written under that file in plain words (for example, that it is
-   an iPhone HEIC photo and how to send it as a JPG). The files that already
-   went through are not sent again.
+**What "No" looks like.** Screens a role may not use are not in its left menu,
+and buttons it may not use are hidden. If you still read a sentence such as
+"Only Admin and Super Admin can...", nothing is broken: ask a Super Admin.
 
-**Photos the shop will not take:** anything that is not a JPG, PNG or WebP
-picture, SVG drawings (they can carry hidden code), iPhone HEIC photos,
-damaged or cut-off files, and absurdly large pictures. The message tells
-you what to do instead.
-
-**Change the crop or the description**
-
-1. Open the photo (click its row).
-2. **Click the part of the photo that must stay in view.** Three small
-   previews underneath (wide banner, square, tall) show what each shape will
-   show. Press **Centre it** to start again.
-3. Edit the description if you like (clear it to go back to the file name),
-   then **Save changes**. The window closes by itself and you are back on
-   the library. A small note under the box tells you when no description
-   is set and the file name is being used.
-
-Pages that use the photo pick up the change; the shop may take up to an
-hour to show it. If the shop could not be told at once, you are told.
-
-**Replace file:** to swap the picture for a better one without touching
-any page, open the photo, press **Replace file** and choose the new
-picture. The new picture takes the old one's place on every page that uses
-it, and the old picture is deleted. The description and focal point stay,
-so check them afterwards.
-
-**Delete:** a photo that a page still uses cannot be deleted. The photo's
-panel lists those pages (click one to open it), and **Delete** stays grey.
-Take the photo off those pages first, or use **Replace file** instead. A
-photo no page uses can be deleted; it is gone for good.
-
-**Category tile photos:** the photo on a category's tile (on the Men and Women
-pages) is chosen here too. Open **Products, Categories**, open the category and
-find **Tile photograph**: press **Choose a photo**, pick one from the library
-(or add a new one on the spot) and it shows at once, cropped the way the shop
-will crop it. To move the crop, open the photo in the **Photo library** and
-click the part that must stay in view. A category that still has an older photo
-link shows it as "Old photo link" and keeps working; pressing **Replace with a
-library photo** puts a library photo in its place (the old link stays saved and
-comes back if you press **Remove photo** later). With no photo at all, the five
-original categories show the shop's own photo and any other category shows a
-plain tile. The photo's panel in the library lists the category by name under
-"Where this photo is used", so you can see what a change will touch.
-
-**Product photos** are not in the Photo library: add and change them on each
-product's own page, as before.
-
-**Videos (the same screen, now called Photos and videos)**
-
-The sidebar entry and the screen are now called **Photos and videos**, with
-buttons **All**, **Photos** and **Videos** above the pictures to show one kind.
-
-1. Add a video with the same **Add photos or videos** button as for photos.
-   Choose it straight from your phone (MP4 or MOV, up to 30 seconds and
-   300 MB). You do not need to shrink it.
-2. Describe it in a few words (optional, good for SEO, as for photos).
-3. Click **which part of the video matters most on a phone** on its preview
-   (if your browser cannot show a preview, the grey box works the same). The
-   phone version is taller and narrower, so the sides are cut off. Leave it in
-   the middle if unsure.
-4. Press **Upload** and keep the window open until the bar is full; it then
-   closes by itself.
-
-The shop now gets the video ready, which takes a few minutes. It makes a
-version for computers and a taller one for phones, takes a still picture to
-show before the video plays, and **removes hidden details such as where it was
-filmed**. The video plays **without sound**. The card shows "Getting it ready
-for the shop..." with a bar that moves by itself, then the still picture with
-the length (for example 0:23) when it is ready.
-
-**If it fails**, the card says "Could not be prepared" and says why in plain
-words (for example: longer than 30 seconds, or a format the shop cannot read).
-Fix it as the message says and add the video again. A video that has been
-"getting ready" for over an hour is marked as failed by the shop for you.
-
-**A page with a video that is not ready cannot go live.** Pressing Publish
-tells you which video is still being prepared and how far it is, or why it
-failed. Wait until it is ready, or choose another video, then publish again.
-
-You cannot replace a video's file. To change one, add the new video and choose
-it where the old one was used; delete the old one once nothing uses it. A video
-that is still being prepared cannot be deleted. The phone version is cut from
-the part you chose when adding, so to change that part, add the video again.
-
-**In the page editor:** the Hero block's **Photo** field shows the chosen
-photo cropped the way the shop will show it. Press **Choose a photo**, pick
-one from the library (or add a new one on the spot), and **Remove photo** to
-clear it. A block with no photo says so in the editor. If a photo was
-deleted from the library, the block says that too, and shows no photo on the
-shop until you choose another.
-
----
-
-## 12. Staff and roles
+### 12.1 Add a person
 
 **Who:** Super Admin only.
 
-### 12.1 The roles
+1. **Settings** (bottom left) → **Users**.
+2. Press **Invite** (1).
 
-| Role                | Can                                                                                 | Cannot                                                                                     |
-| ------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| **Super Admin**     | Everything, including staff accounts and roles                                      | —                                                                                          |
-| **Admin**           | Products, categories, orders, prices, promotions, customers, settings, analytics    | Manage staff; see the audit log or make reset links unless **Trusted**                     |
-| **Admin + Trusted** | Everything Admin can, plus the audit log and password reset links                   | Manage staff                                                                               |
-| **Staff**           | Orders (open, pack, ship, cancel, returns), customers, products and variants, stock | Capture payment, refunds, price lists, promotions, analytics, audit log, categories, staff |
+   ![The Users list](assets/merchant-guide/g3-12-users.webp)
 
-![Roles](assets/merchant-guide/12-04-roles.webp)
+3. **Email** (1): the person's email address.
+4. **Roles** (2): pick **one**: Staff, Admin or Super Admin.
+5. Press **Send invite** (3).
 
-### 12.2 Adding someone
+   ![The invite form](assets/merchant-guide/g3-12-invite.webp)
 
-1. **Settings → Users → Invite** (1) → their email → send them the invite
-   link.
+6. **The shop does not send the email.** Under **Pending Invites**, press
+   **⋯** on the line and choose **Copy invite link** (1). Send that link to
+   the person yourself (WhatsApp, Messenger).
 
-   ![Users](assets/merchant-guide/12-01-users.webp)
+   ![Copy the invite link](assets/merchant-guide/g3-12-invite-pending.webp)
 
-   ![Invite](assets/merchant-guide/12-02-invite.webp)
+7. The person opens the link, types their first name, last name and a
+   password twice, and presses **Create account**. Then they sign in.
 
-2. Give them a role: **Settings → Roles** → the role → **Users → Add**.
+   ![What the new person sees](assets/merchant-guide/g3-12-invite-accept.webp)
 
-   ![Role page](assets/merchant-guide/12-06-role-page.webp)
+To cancel an invite that was not used: **⋯** → **Delete**.
 
-### 12.3 Pausing an account, and Trusted
+### 12.2 Change someone's role
 
-On the person's page (**Settings → Users** → them):
+**Who:** Super Admin only.
 
-- **Pause account** — blocks them at once, even mid-session, without
-  deleting anything. Resume the same way.
-- **Trusted admin → Grant access** — lets an **Admin** see the audit log
-  and make password reset links. It has no effect on Staff.
+1. **Settings** → **Users** → click the person.
+2. In the **Role** box, click **Staff**, **Admin** or **Super Admin** (2).
+3. Press **Save role** (3).
 
-![A user](assets/merchant-guide/12-03-user-page.webp)
+![The person's page](assets/merchant-guide/g3-12-user-page.webp)
 
-### 12.4 The audit log
+The person is signed out and signs in again with the new powers. You cannot
+take Super Admin away from yourself, and the shop always keeps at least one
+Super Admin.
 
-Sidebar **Audit log**: every change made in the dashboard — who, what,
-when — in plain sentences. Super Admin, or a Trusted Admin.
+### 12.3 Trusted, and pausing someone
 
-![Audit log](assets/merchant-guide/12-05-audit-log.webp)
+On the person's page:
+
+- **Grant access** under **Trusted admin** (4): lets an **Admin** see the
+  audit log and make password reset links. The box appears only for an Admin.
+  Press the button again to take it back.
+- **Pause account** (1): the person is shut out **at once**, but nothing is
+  deleted. Use it for someone on leave. The same button lets them back in.
+
+### 12.4 Remove someone
+
+**Who:** Super Admin only.
+
+1. **Settings** → **Users** → click the person.
+2. Press **⋯** at the top right → **Delete** (1).
+
+   ![Delete a user](assets/merchant-guide/g3-12-user-delete.webp)
+
+3. Type their name exactly as shown (1), then press **Delete** (2). This cannot
+   be undone.
+
+   ![Confirm by typing the name](assets/merchant-guide/g3-12-user-delete-confirm.webp)
+
+**A person forgot their password** (Super Admin): **Settings** → **Users** →
+click the person → **⋯** at the top right → **Copy reset password link**. Send
+the link to them yourself; they open it and choose a new password. The same
+**⋯** has **Edit**, to change their name.
+
+### 12.5 The Roles screen
+
+**Settings → Roles** shows the three roles. It is only for reading: you cannot
+add, rename or delete a role. **Do not press "Manage permissions".** To give
+someone a role, use their own page (12.2).
+
+![The Roles screen](assets/merchant-guide/g3-12-roles.webp)
+
+### 12.6 The audit log
+
+**Who:** Super Admin, or a Trusted Admin.
+
+Click **Audit log** in the left menu to see who did what, and when. Press the
+**eye** on a line to see more. Lines older than **90 days** are removed
+automatically every night.
+
+![The audit log](assets/merchant-guide/g3-12-audit-log.webp)
 
 ---
 
 ## 13. Store settings
 
-**Who:** Admin and above.
+**Who:** Admin and Super Admin, unless a line says otherwise. Open them with
+**Settings** at the bottom of the left menu. Press the arrow at the top left to
+come back.
 
-- **Settings → Store** — the shop's name and currency (BDT).
+| Settings entry               | What it is for                                      |
+| ---------------------------- | --------------------------------------------------- |
+| **Store**                    | The shop's name and money (BDT).                    |
+| **Users**, **Roles**         | Staff accounts, Super Admin only (chapter 12).      |
+| **Return Reasons**           | The list you pick from when starting a return.      |
+| **Refund Reasons**           | The list you pick from when giving money back.      |
+| **Sales Channels**           | Chapter 10.                                         |
+| **Locations & Shipping**     | Set up by your developer: do not change. Delivery prices are in chapter 5. |
+| **Profile** (under My Account) | Your own details.                                 |
 
-  ![Store](assets/merchant-guide/13-01-store.webp)
+**Store.** To change the name: **⋯** → **Edit** (1), type, then save. Leave the
+currency, region, sales channel and location as they are.
 
-- **Settings → Product Types** — `men`, `women`, `unisex`. **Do not rename
-  or add types**: the website reads exactly these three to decide /men and
-  /women. Any other type shows on both aisles.
+![The Store screen](assets/merchant-guide/g3-13-store.webp)
 
-  ![Product types](assets/merchant-guide/13-02-product-types.webp)
+### 13.1 Add a part of the shop (Kids, Teens...)
 
-- **Settings → Locations & Shipping** — delivery charges (chapter 5).
-- **Settings → Publishable API Keys** — **do not touch.** The website uses
-  this key to load products; revoking or deleting it takes every product
-  off the site.
+**When:** you start selling for a new group of shoppers.
 
-  ![API keys](assets/merchant-guide/13-03-api-keys.webp)
+Men, Women and Unisex are already there. They cannot be renamed or deleted,
+and Unisex products show on both Men and Women.
+
+1. **Products → Product Types** in the left menu.
+2. Press **Create** (1).
+
+   ![Product types](assets/merchant-guide/g3-13-types.webp)
+
+3. **Section name** (1): what shoppers read, for example `Teens`. The screen
+   shows the web address it makes, for example `/teens`.
+4. **Photo**: **Upload a photo** or **Choose from the library** (2). A wide
+   photo, about 1845 × 900.
+5. **One line of text** (optional, up to 120 letters): shown under the name.
+6. Leave **Show in the shop** on. Press **Create** (3).
+
+![A new shop section](assets/merchant-guide/g3-13-section-new.webp)
+
+With a photo, the section gets a card on the Home page, a link in the top menu
+and in the footer, and its own page.
+
+**Put products in it:** on a product, choose the section as its **Type** (Add
+product and Bulk add list your sections).
+
+**Change it:** **Product Types** → click the section → change the photo, the
+line or the **Show in the shop** switch → **Save** (1).
+
+![A shop section's page](assets/merchant-guide/g3-13-section.webp)
+
+**Rename:** **⋯** → **Edit** on its line. The web address stays the same.\
+**Delete:** **⋯** → **Delete**. Only when no product has that type; otherwise
+change their type first, or just switch **Show in the shop** off.
+
+Good to know:
+
+- With no products yet, the page says "New pieces coming soon".
+- With no photo there is no card and no menu link (the section's page says so).
+- To move or hide only its menu link, use **Site settings → Menu** or
+  **Footer** (11.14, 11.15).
+
+### 13.2 Return reasons and refund reasons
+
+These two lists appear when you start a return or give money back (chapter 7).
+The shop already has the common ones.
+
+**Add a return reason**
+
+1. **Settings → Return Reasons** → **Create** (1).
+
+   ![Return reasons](assets/merchant-guide/g3-13-return-reasons.webp)
+
+2. **Value** (1): a short code in small letters with `_` for spaces, for
+   example `wrong_colour`. **Label** (2): what you will read, for example
+   `Wrong colour`. **Description** is optional.
+3. Press **Save** (3).
+
+   ![Add a return reason](assets/merchant-guide/g3-13-return-reason.webp)
+
+**Add a refund reason**
+
+1. **Settings → Refund Reasons** → **Create** (1).
+
+   ![Refund reasons](assets/merchant-guide/g3-13-refund-reasons.webp)
+
+2. **Label** (1), for example `Late delivery`. **Code** (2), for example
+   `late_delivery`. **Description** is optional.
+3. Press **Save** (3).
+
+   ![Add a refund reason](assets/merchant-guide/g3-13-refund-reason.webp)
+
+**Change or remove one:** press **⋯** on its line → **Edit** or **Delete**.
+
+### 13.3 Your own account
+
+Click your email at the bottom left.
+
+![The account menu](assets/merchant-guide/g3-13-account-menu.webp)
+
+| Choice               | Does                                                        |
+| -------------------- | ----------------------------------------------------------- |
+| **Profile settings** | Opens your profile (below).                                 |
+| **Help**             | Opens this guide in a new tab.                              |
+| **Shortcuts**        | Keyboard shortcuts. You can ignore them.                    |
+| **Theme**            | **System**, **Light** or **Dark**.                          |
+| **Log out**          | Signs you out. Do this on a shared computer.                |
+
+![Your profile](assets/merchant-guide/g3-13-profile.webp)
+
+- **Name and language:** shown here; **⋯** opens the edit form.
+- **Two-factor authentication**: **Enable** asks for a code from a phone app
+  each time you sign in, so a stolen password is not enough. Only turn it on if
+  you have such an app, and keep your phone safe.
+- **Alerts on this computer**: **Turn on alerts on this computer**, then allow
+  it in the browser. You are told about new orders and sizes running out. **Turn
+  off** is on the same page.
+
+### 13.4 Screens you must not touch
+
+A few screens exist only for the developer. They are hidden from the menus, and
+only a Super Admin could reach them by typing their address. Changing one can
+take the shop offline or open it to strangers:
+
+| Screen                        | What it is                                            |
+| ----------------------------- | ----------------------------------------------------- |
+| Policies                      | The fine detail of what roles may do.                 |
+| Property labels               | Technical names of fields.                            |
+| Regions, Tax regions          | Country and tax setup.                                |
+| Translations                  | Other-language text.                                  |
+| Publishable and Secret API keys | The website's key to the shop. Deleting it empties the website. |
+| Workflows                     | Background jobs.                                      |
+| Search indexes                | The search machinery.                                 |
 
 ---
 
-## 14. Analytics
+## 14. Analytics: how the shop is doing
 
-### 14.1 Analytics (in Medusa)
+**When:** to see what you sold and what you earned.\
+**Who:** Admin and Super Admin. Staff see "Only Admin and Super Admin can view
+analytics."
 
-Sidebar **Analytics** (Admin and above). Pick the period at the top right.
+Click **Analytics** in the left menu. At the top right pick the time (1):
+**Today**, **Last 7 days**, **Last 30 days** or **Last 90 days**.
 
-> **Notice (2026-12-15).** The **Open visitor report** link is gone: the shop no longer measures visitors. **Profit** is worked out only from products that have a cost price, and the box says how much of your sales that covers. A new **Sales** section lists your best sales of the period (orders, pieces, revenue, discount given) and counts only orders placed after the shop started recording them; a sale's own page has a **Results** box too. This chapter is being rewritten.
+![The top of the Analytics page](assets/merchant-guide/g3-14-analytics.webp)
 
-| Number                  | Means                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| **Orders**              | Orders placed in the period                                                            |
-| **Revenue**             | What those orders came to                                                              |
-| **Average order value** | Revenue divided by orders                                                              |
-| **Profit**              | Revenue minus cost price — only for products with a cost price (1.9); it says how much of your sales that covers |
+### 14.1 The four boxes
 
-Below them: the revenue trend, orders per day, best sellers (with stock
-left) and revenue by product.
+| Box                     | Means                                                             |
+| ----------------------- | ----------------------------------------------------------------- |
+| **Orders**              | How many orders came in.                                          |
+| **Revenue**             | What those orders came to, in taka.                               |
+| **Average order value** | Revenue divided by orders: what one order is worth.               |
+| **Profit**              | What you earned after what the pieces cost you.                   |
 
-![Analytics](assets/merchant-guide/14-01-analytics.webp)
+Cancelled orders and unfinished drafts are not counted, and returned pieces
+are not counted as sold.
+
+Under Orders and Revenue you see how it compares with the time just before,
+for example "+12% vs last period". **New this period** means there was nothing
+before to compare with.
+
+**Profit counts only the products where you typed what they cost you.** The
+box says how much of your sales that covers and how many products have no cost
+price. Press **Add cost prices** to type them on the **Prices and costs** page.
+A cost is copied onto each order when it is placed, so changing a cost later
+does not change old orders.
+
+### 14.2 Sales
+
+Your five best sale campaigns of the period, one line each: **Orders**,
+**Pieces**, **Revenue** and **Discount given**. Click a sale's name to open it.
+If more sales ran, a line under the table says how many, with **See all
+sales**. Only orders placed after the shop started recording sales are
+counted.
+
+### 14.3 Charts and best sellers
+
+![The charts and best sellers](assets/merchant-guide/g3-14-analytics-charts.webp)
+
+| Part                        | Shows                                                         |
+| --------------------------- | ------------------------------------------------------------- |
+| **Revenue trend**           | Money day by day.                                             |
+| **Orders per day**          | How many orders each day.                                     |
+| **Best sellers by revenue** | The ring: which products brought the most money.              |
+| **Top selling products**    | Ranked by pieces sold, with **Stock left**. An orange number means 10 or fewer: order more. |
+
+Point at a bar or a slice to see its number. The shop does **not** count
+visitors, so there are no visitor numbers. For ads, use the Meta Pixel
+(11.20).
 
 ---
 
-## 15. Glossary
+## 15. Glossary: the words, in plain English
 
-| Word                | Plain meaning                                                       |
-| ------------------- | ------------------------------------------------------------------- |
-| **Option**          | A way a garment varies: Size, Colour.                               |
-| **Variant**         | One combination a shopper buys — Black / M. Has its own stock.      |
-| **SKU**             | A product code for one variant (optional).                          |
-| **Type**            | `men`, `women` or `unisex` — which aisle the product shows in.      |
-| **Category**        | A tile on /men and /women (Sweaters, Polos).                        |
-| **Tag**             | A label on a product (`featured`, `new-arrival`).                   |
-| **Price list**      | A set of different prices — a sale, or prices for a customer group. |
-| **Promotion**       | A discount code or an automatic offer.                              |
-| **Campaign**        | Dates and a budget shared by promotions.                            |
-| **Customer group**  | Customers collected for a special price or offer.                   |
-| **Reserved**        | Stock promised to orders not yet fulfilled.                         |
-| **Fulfill**         | Pick and pack an order; stock goes down.                            |
-| **Capture**         | Record that the money came in (Cash on Delivery).                   |
-| **Draft order**     | An order you type in yourself (DM orders).                          |
-| **Sales channel**   | Where products are sold — here only the website.                    |
-| **Trusted admin**   | An Admin allowed to see the audit log and make reset links.         |
-| **Publish changes** | The button that sends price-list changes to the website.            |
-| **Live Preview**    | Payload's side-by-side view of the real page, refreshed on Save (removed with Payload). |
+### Products and prices
+
+| Word                       | Plain meaning                                                              |
+| -------------------------- | -------------------------------------------------------------------------- |
+| **Variant**                | One size and colour of a product, for example Black, M. It has its own stock. |
+| **Option**                 | The way a product varies: Size or Colour.                                  |
+| **SKU**                    | Your own product code for one variant. Optional.                           |
+| **Type**                   | The part of the shop a product belongs to: Men, Women, Unisex or yours.    |
+| **Category**               | The kind of garment, such as Sweaters. It has a tile on the shop.          |
+| **Collection**             | A group you pick by hand for a moment, such as "Winter".                   |
+| **Tag**                    | A label on a product, such as `new-arrival`.                               |
+| **Draft / Published**      | A draft product is invisible to shoppers. A published one is on the shop.  |
+| **Cost price**             | What one piece cost you. Shoppers never see it.                            |
+| **Profit per piece**       | Selling price minus cost price.                                            |
+| **Margin**                 | That profit as a percent of the selling price.                             |
+| **Tile photo**             | The picture on a category's card.                                          |
+| **Size chart**             | The table of measurements shown on a product.                              |
+
+### Sales and discounts
+
+| Word                       | Plain meaning                                                              |
+| -------------------------- | -------------------------------------------------------------------------- |
+| **Sale campaign**          | Lowers product prices for a time; the old price shows crossed out.         |
+| **Discount code**          | A word a shopper types at checkout to get money off.                       |
+| **Automatic offer**        | A discount that applies itself, such as free delivery.                     |
+| **Code dates & budgets**   | A start date, end date or spending limit shared by codes.                  |
+| **Crossed-out price**      | The old price with a line through it, shown only during a sale.            |
+| **Rounding**               | Making sale prices end neatly, to the nearest 1, 5 or 10 taka.             |
+| **Leave these out**        | Products or categories a big sale does not touch.                          |
+| **Made by hand**           | A price list made before Sale campaigns. It can only be ended.             |
+| **Results**                | What a sale sold: orders, pieces, money and discount.                      |
+| **Customer group**         | Customers you collect to give a special offer.                             |
+
+### Orders and stock
+
+| Word                       | Plain meaning                                                              |
+| -------------------------- | -------------------------------------------------------------------------- |
+| **Fulfil / pack**          | Get the order ready. The stock goes down now.                              |
+| **Shipped / Delivered**    | Given to the courier / received by the customer.                           |
+| **In orders**              | Pieces promised to orders not yet packed.                                  |
+| **Record cash (Capture)**  | Note that the money came in.                                               |
+| **Refund**                 | Money given back.                                                          |
+| **Return**                 | The customer sends a piece back.                                           |
+| **Exchange**               | A piece comes back and another goes out.                                   |
+| **Claim**                  | Something was wrong with what they got.                                    |
+| **Draft order**            | An order you type in yourself, from a chat or a call.                      |
+| **Cash on Delivery**       | The customer pays the courier when the parcel arrives.                     |
+| **SSLCommerz**             | The company that takes online payments (cards, bKash, Nagad).              |
+| **Sales channel**          | A label for where an order came from.                                      |
+
+### The website
+
+| Word                       | Plain meaning                                                              |
+| -------------------------- | -------------------------------------------------------------------------- |
+| **Page editor**            | The screen where you build and change pages.                               |
+| **Block / section**        | One piece of a page, such as a text or a photo.                            |
+| **Save draft**             | Keep your work without showing it.                                         |
+| **Publish**                | Put it on the website.                                                     |
+| **Schedule**               | Publish by itself at a time you pick.                                      |
+| **Preview link**           | A private link to a saved draft. It works for 10 minutes.                  |
+| **Built-in page**          | A page the shop needs, such as Home. It cannot be deleted.                 |
+| **Web address**            | The end of a page's link, such as `/returns`.                              |
+| **Redirect**               | An old link that sends people to the new one.                              |
+| **Landing page**           | A page for one ad, without the menu.                                       |
+| **Search engine**          | Google and others. Its title and description are what people see there.    |
+| **Title pattern**          | The words around a page's name in Google, with `{page}` for the name.      |
+| **Share picture**          | The photo shown when a link is posted in a chat or on Facebook.            |
+| **Focal point**            | The spot in a photo that must stay visible when the photo is cut.          |
+| **Description (alt text)** | Words that say what a photo shows, for blind visitors and Google.          |
+| **Shape (16:9, 2:3)**      | How wide a photo is compared with its height.                              |
+| **Placeholder**            | Faded words in an empty box, showing an example. They are not saved.       |
+| **Live preview**           | The picture beside a settings form that changes as you type.               |
+| **Announcement strip**     | The moving gold line of short phrases.                                     |
+| **Trust bar**              | The reassurance lines, such as "Fast Delivery".                            |
+| **Meta Pixel**             | Meta's counter for your Facebook and Instagram ads.                        |
+
+### People and the admin
+
+| Word                          | Plain meaning                                                           |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| **Role**                      | What a person may do: Super Admin, Admin or Staff.                      |
+| **Trusted**                   | A switch for one Admin: audit log and password reset links.             |
+| **Invite link**               | The link a new person opens to make their account.                      |
+| **Audit log**                 | The list of who changed what, and when.                                 |
+| **Bell**                      | The top right button: new orders and low stock.                         |
+| **Alerts**                    | Pop-up notices on your computer for the same things.                    |
+| **Two-factor authentication** | A second check with a phone app when you sign in.                       |
