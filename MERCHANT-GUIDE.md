@@ -2017,7 +2017,8 @@ You can also make one while making a code (**New dates & budget**, see 4.7).
 
   ![Ticking codes to add](assets/merchant-guide/g2-group-add.webp)
 
-- **⋯** (2) beside **Configuration** changes the start and end dates.
+- **⋯** (2) beside **Configuration** changes the start and end dates (steps
+  below).
 - **⋯** (3) beside **Budget limit** changes the limit. **Budget used** shows how
   much of it is gone.
 - **⋯** (4) at the top has **Edit** (name and description) and **Delete**.
@@ -2030,9 +2031,41 @@ none). A code with none shows **Add dates or budget**.
 
 ![The dates and budget menu on a code](assets/merchant-guide/g2-code-dates-menu.webp)
 
+#### Change the dates from the list
+
+Example: the Eid offer must run five days longer.
+
+1. Click **Discount codes**, then **Code dates & budgets** under it.
+2. At the end of the row, press **⋯** (1). The menu has **Edit** and
+   **Delete**. Press **Edit** (2).
+
+   ![The menu on a row of Code dates and budgets](assets/merchant-guide/g2-group-row-menu.webp)
+
+3. A panel opens. Click the part of the date you want to change (month, day,
+   year or time) and type the new number (1). The **×** at the end of a date
+   box empties it.
+4. Press **Save** (2). The panel closes and the new date is stored. **Cancel**
+   closes it without changing anything.
+
+   ![Changing the start and end dates, then Save](assets/merchant-guide/g2-group-row-edit.webp)
+
+The same panel also changes the **Name** and **Description**.
+
+#### Change the dates from its page
+
+1. In the list, click the row to open it.
+2. Beside **Configuration** press **⋯** (1), then **Edit** (2).
+
+   ![The Configuration menu](assets/merchant-guide/g2-group-dates-menu.webp)
+
+3. Change the **Start date** or **End date**, then press **Save** (1).
+
+   ![The Edit dates panel with Save](assets/merchant-guide/g2-group-dates-save.webp)
+
 #### Delete one
 
-Open it, press **⋯** at the top, then **Delete**, and **Delete** again.
+Open it, press **⋯** at the top, then **Delete**, and **Delete** again. (Or use
+**⋯** on its row in the list.)
 
 ![Confirming the delete](assets/merchant-guide/g2-group-delete.webp)
 
