@@ -406,6 +406,10 @@ can **download** the picture to your computer (the arrow button at the top
 right) or delete it (the bin). After adding a picture, say which colour it shows in the
 **Photographs & image SEO** box.
 
+On a computer the shop shows as many small photos beside the main one as fit
+its height; the rest sit behind a **+N** button that opens all of them. Three
+to five photos for each colour is enough.
+
 ### 1.8 Colours
 
 **Change a colour's dot:** in the **Colours** box pick the colour in the
@@ -3735,12 +3739,13 @@ The video plays silently and repeats. Its first picture shows while it loads,
 and to visitors who asked their phone for less movement. A new video takes a
 few minutes to be prepared; until then **Publish** is refused.
 
-##### Home cards: Men, Women and Sale
+##### Home cards: Men, Women, All and Sale
 
 ![The Home cards](assets/merchant-guide/g3-11-home-cards.webp)
 
-Each card has a **Title** and a **Photo**. Men and Women also have a **Small
-line under the title**. Sale has **The words beside the arrow button**; its
+Each card has a **Title** and a **Photo**. Men, Women and **All** also have a
+**Small line under the title**. The **All** card opens the whole collection;
+empty its title to take it away. Sale has **The words beside the arrow button**; its
 "Up to ..% off" is worked out from your real prices. The words sit on the
 left of each card, so use photos with the person on the right. If you added a
 shop section such as Kids (13.1), its card appears by itself.

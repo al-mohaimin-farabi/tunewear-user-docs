@@ -72,7 +72,7 @@ We create their logins — you do not need their email addresses.
 | Category tiles (on /men, /women)                         | 1 per category                              | 1200 × 1200 px                         | Square                            |
 | Home page banner                                         | 1 or more (they slide)                      | 1845 × 560 px                          | Wide band, 3.3 : 1                |
 | Home page video (optional, instead of the banner photos) | 1, plus 1 tall cut for phones (recommended) | 1920 × 1080 px (phone: 1080 × 1350 px) | Wide, 16 : 9 (phone: tall, 4 : 5) |
-| Men / Women / Sale cards (home page)                     | 3                                           | 1600 × 900 px                          | Wide, 16 : 9                      |
+| Men / Women / All / Sale cards (home page)               | 4                                           | 1600 × 900 px                          | Wide, 16 : 9                      |
 | Brand story (home page)                                  | 1                                           | 1600 × 1000 px                         | 16 : 10                           |
 | Men page banner, Women page banner                       | 1 each                                      | 1845 × 560 px                          | Wide band, 3.3 : 1                |
 | Sale page banner                                         | 1                                           | 1845 × 560 px                          | Wide band, 3.3 : 1                |
