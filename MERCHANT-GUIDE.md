@@ -1309,6 +1309,44 @@ Click a sale in **Sale campaigns** and scroll down to **Results**.
 The line at the bottom says from which day orders are counted. A scheduled
 sale says "Results appear once the sale is live and orders come in."
 
+### 3.8 The home page offer: countdown, code and Sale card
+
+**When:** you want the home page to shout about an offer, like this:
+
+![The offer strip with a code and a countdown](assets/merchant-guide/offer-design-strip.png)
+
+![The Men, Women and Sale cards](assets/merchant-guide/offer-design-cards.png)
+
+**Who:** an Admin or a Super Admin.
+
+**Nothing here shows until a sale is running.** With no sale, the shop hides the
+offer strip, the Sale card, the Sale link in the menu and the Mix and match
+banner. When the sale ends they disappear again by themselves.
+
+Do these in order:
+
+1. **Start a sale** (3.4). Choose how much off and on what. **Give it an end
+   date**: the countdown counts down to it.
+2. **Make the code** (4.5): in **Discount codes** create a percentage off the
+   order, for example `TUNE10` for 10% off. Skip this if your offer needs no
+   code.
+3. **Set the strip's words.** Open the home page in the page editor (11.3) and
+   click the **Offer strip** (11.9):
+   - **The offer, in a few words:** for example "Extra 10% off your order".
+   - **Promo code:** the same code, `TUNE10`. The strip does not check that the
+     code exists.
+   - **Countdown clock:** Show it. Leave **When the countdown ends** empty to
+     use the sale's end date.
+   - **Words above the clock:** for example "Hurry up!", and the smaller line
+     "Sale ends in".
+4. **Publish** the page.
+5. **Check the shop:** the home page shows the Sale card and the strip with the
+   clock, the menu has **Sale**, and the Sale page has the Mix and match banner.
+   Try the code at checkout.
+
+Write only what the code really does. Do not promise a discount "on prepaid
+orders" if a Cash on Delivery order gets it too.
+
 ---
 
 ## 4. Discount codes
