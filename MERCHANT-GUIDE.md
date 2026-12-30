@@ -2317,6 +2317,10 @@ payment. Then they choose how to pay:
 - **Online Payment** (2): card, bKash or Nagad on the SSLCommerz page.
   SSLCommerz is the company that takes the money online.
 
+**Online Payment is off at the start**, so checkout shows Cash on Delivery
+only. Your developer switches it on when you are ready (Site settings, Online
+payment, which only a Super Admin sees).
+
 ![The two ways to pay](assets/merchant-guide/g2-checkout-payment.webp)
 
 After ordering they see an order reference such as **TW-27957F** (1). This is

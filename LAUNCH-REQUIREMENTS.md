@@ -16,6 +16,9 @@ needed without your phone or your Google account.
 
 ## SSLCommerz (through BRAC Bank)
 
+**Not needed to launch.** The shop opens with Cash on Delivery only, and online
+payment is switched on later.
+
 When the live account is approved, send us:
 
 | What                    | Note                                                                                     |
