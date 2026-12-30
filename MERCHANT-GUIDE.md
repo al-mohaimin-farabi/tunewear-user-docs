@@ -417,37 +417,34 @@ square, or type its code, then click **Save colours** (1).
 
 ![The Colours box](assets/merchant-guide/g1-01-product-colours.webp)
 
-**Add another colour as its own product** (2): see 1.14.
+**Rename a colour:** click **Rename** beside it, type the new name and click
+**Rename**. Its sizes, stock and photos stay with it.
 
-**Stop selling a colour:** delete its sizes (1.9).
-
-The **Add or rename a colourway** button in the **Colours** box is a shortcut
-to the window in Step 1 below.
+**Delete a colour:** click **Delete** beside it and confirm. All its sizes and
+their stock go with it, and this cannot be undone. Its photos stay, so remove
+the ones you do not want (1.7). It is refused while an order is still waiting
+for a piece in that colour. To stop selling only one size, delete that size
+(1.9).
 
 **Add a new colour to this same product** (for example Navy, to a polo that
-has Olive and Cream). Do all five steps; until then shoppers cannot buy it.
+has Olive and Cream):
 
-**Step 1: add the colour's name.** In the **Options** box, click the **⋯** at
-the top of the box, then **Manage**. Click in the **Colour** box (1), type the name, then click
-**Create "Navy"** (2). Click **Save** (3).
+1. In the **Colours** box click **Add a colour**, type the name and click
+   **Add colour**. It is made with every size the product already sells, at
+   the same price.
+2. **Give it its dot:** type the code beside the new colour or pick it in the
+   square, then click **Save colours**.
 
-![Adding the colour Navy](assets/merchant-guide/g1-01-options-colour.webp)
+   ![The new colour's dot](assets/merchant-guide/g1-01-colours-new.webp)
 
-**Step 2: give it its dot.** In the **Colours** box, type the code beside the
-new colour (1) or pick it in the square, then click **Save colours** (2).
+3. **Type the stock** for each new size under **Sizes and stock** and click
+   **Save**. New sizes start at 0.
+4. **Add its photos** (1.7) and pick the new colour for each one.
 
-![The new colour's dot](assets/merchant-guide/g1-01-colours-new.webp)
-
-**Step 3: add its sizes.** In **Sizes and stock** click **Add size** once for
-every size you have in the new colour (1.9): pick the colour, the size and
-the price each time.
-
-**Step 4: type the stock** for each new size and click **Save**.
-
-**Step 5: add its photos** (1.7) and pick the new colour for each one.
-
-The same way adds a **new size name** that is missing from the list, for
-example 3XL: in Step 1, type it in the **Size** box.
+To add a **new size name** that is missing from the list, for example 3XL:
+in the **Options** box click the **⋯** at the top of the box, then **Manage**,
+type the name in the **Size** box, click **Create** and **Save**. Then use
+**Add size** (1.9).
 
 ### 1.9 Sizes and stock
 
@@ -596,20 +593,9 @@ space, a dash, a space, then the colour:
 | `Polo Shirt-Black` | No, the dash needs a space on each side |
 | `Polo Tee - Black` | No, the garment words differ |
 
-**The quick way to make the next colour:**
-
-1. Open the first product. In the **Colours** box click **Add another colour
-   of this**.
-2. **Add product** opens already filled in: price, description, category,
-   sizes and the rest are copied. Photos, colour and stock are empty.
-3. Add the colour, the photos and the stock. The colour is added to the end
-   of the name.
-4. If the first product's name has no colour at the end, a note says so (1).
-   Click **its page** and rename it, for example to
-   `Contrast Panel Polo - Olive`.
-5. Click **Publish**.
-
-![A copy of a product, ready for a new colour](assets/merchant-guide/g1-01-another-colour.webp)
+**To sell the next colour this way,** add it as a new product (1.3) and name
+it with the colour at the end. Rename the first product the same way if its
+name has no colour yet, for example to `Contrast Panel Polo - Olive`.
 
 Give each such product exactly one colour, so it shows under that colour in
 the shop's colour filter. The first photo is the one on its small picture.
