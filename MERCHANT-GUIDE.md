@@ -1613,7 +1613,8 @@ have the code. (For everyone, with the old price crossed out, use a sale:
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-prod-top.webp)
 
 5. **Promotion Value** (5). The percent, here 15. Type only the number. The
-   money taken off is rounded to whole taka.
+   money taken off is rounded to whole taka. Leave **Round to**, under it, on
+   **1 taka** unless you want 5 or 10 (4.11).
 6. **Maximum Quantity** (6). The most pieces that get the discount, here 2.
 7. **Allocation** (7). **Each**: the maximum is counted for every line in the
    bag separately (size M is one line, size L another). **Once**: the maximum is
@@ -1656,7 +1657,7 @@ With one sweater in the bag, type `HARBOUR15` at checkout and press **Apply**.
 
 ![The page of HARBOUR15 with its menu open](assets/merchant-guide/g2-m-pct-prod-page.webp)
 
-3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, the percent, **Allocation** and **Maximum Quantity**.
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, the percent, **Round to**, **Allocation** and **Maximum Quantity**.
 4. Press **Save** at the bottom.
 
 #### Switch it off
@@ -1715,7 +1716,8 @@ that box first (4.9).
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-order-top.webp)
 
 5. **Promotion Value** (5). The percent, here 10. The money taken off is
-   rounded to whole taka.
+   rounded to whole taka. Leave **Round to**, under it, on **1 taka** unless
+   you want 5 or 10 (4.11).
 6. **Usage Limit** (6). How many times the code can be used by all shoppers
    together, here 50. Leave it empty for no limit. A cancelled order gives
    its use back. You **cannot change this number later**, so choose with care.
@@ -1749,7 +1751,7 @@ With one sweater in the bag, type `EID10` at checkout and press **Apply**.
 
 ![The page of EID10 with its menu open](assets/merchant-guide/g2-m-pct-order-page.webp)
 
-3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the percent.
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, the percent, and **Round to**.
 4. Press **Save** at the bottom.
 
 #### Switch it off
@@ -1817,9 +1819,8 @@ This example is **Automatic**: the shopper types nothing.
      1.
    - **Product** (9): which product is free. Choose **In** again and pick the
      product. It can be the same one or a different one.
-8. **Usage Limit** (10). **Leave it empty for an automatic offer.** If you type
-   a number, Save is refused with "Invalid request: Automatic promotions cannot
-   have a usage limit". With **Promotion code** you may set a limit.
+8. **Usage Limit**: an automatic offer has no such box. With **Promotion code**
+   it appears at the bottom, and you may set a limit.
 
 Press **Continue** at the bottom right.
 
@@ -1901,8 +1902,8 @@ sweater then costs exactly ৳2,200.
 1. **Method** (1). **Promotion code**: the shopper has to type the code.
    **Automatic**: the offer works by itself for every bag that fits, and nobody
    types anything. For this example keep **Promotion code**.
-   (For "free delivery for everyone this week", choose **Automatic**, and leave
-   the usage limit empty.)
+   (For "free delivery for everyone this week", choose **Automatic**. An
+   automatic offer has no usage limit box.)
 2. **Status** (2). Choose **Active**. The screen starts on **Draft**, and a
    Draft code does not work at checkout. Use Draft when you want to prepare a
    code today and switch it on later.
@@ -2628,7 +2629,9 @@ Give the money back (7.9).
 broken heart beside it and type how many are damaged. Lower the big number to
 the good ones only. Damaged pieces do not go back into stock.
 
-To stop before confirming, press **Cancel Return** on the return form. If you
+To stop before confirming, press **Cancel Return** on the return form. If it
+asks whether to leave the form, press **Continue**: the return is thrown away.
+If you
 closed the form half way, the order page shows **Return initiated**: press
 **Continue** to finish it, or **Cancel Return** to throw it away. Exchanges and
 claims left half way show the same kind of box.
@@ -3158,7 +3161,8 @@ Sometimes a note such as **1 thing to check** appears beside Publish (11.8).
    right.
 
 **Change its words**: type in the boxes on the right. The preview follows as
-you type.
+you type. You can also click words in the preview and type right there, and
+click a photo in the preview to change it.
 
 **Move, copy or remove a piece**
 
@@ -3182,6 +3186,7 @@ press:
 | **I**         | Slanted (italic).                   |
 | **U**         | Underline.                          |
 | **Lines** ▾   | Line up left, centre or right.      |
+| Chain picture | Turns the selected words into a link. Pick where it goes. |
 
 **Choosing where a button or link goes.** Wherever you see **Where it goes**,
 pick from the list. You never type a web address for your own shop.
@@ -3492,7 +3497,7 @@ under **Size charts** in the left menu (chapter 2).
 
 Shows the delivery options and prices the checkout uses. You type a
 **Heading above the list** and an optional **Line under the list**. The prices
-themselves are changed in chapter 5. In the editor the prices are examples.
+themselves are changed in chapter 5. The editor shows your real prices.
 
 ![Delivery charges](assets/merchant-guide/g3-11-block-delivery.webp)
 
@@ -3785,15 +3790,17 @@ fill it** if you would rather have no empty space after the last card.
 3. **Badges beside the price tag** (up to three): open one to pick its
    picture, its **Bold line** and its **Small line**.
 4. **Photo**: a wide photo; it is darkened so the words stay readable.
-5. **Words on the Men button** and **on the Women button**.
+5. The words on the **gold**, **second** and **third** buttons, each with a
+   box for where it goes. Left at **No link**, a button keeps its usual place.
 
-The percentage comes from the running sale; you never type it. With **no sale
-running**, the Home page leaves this section out.
+While a sale has a name, that name is the big heading; your **Big heading** is
+used when it has none. The percentage comes from the running sale; you never
+type it. With **no sale running**, the Home page leaves this section out.
 
 ##### Best deals row
 
-**Show it / Hide it**, and the **Heading**. The shop picks the discounted
-products by itself.
+**Show it / Hide it**, the **Heading**, the words of the link beside it and
+where that link goes. The shop picks the discounted products by itself.
 
 ##### Offer strip
 
@@ -3813,8 +3820,8 @@ It shows only while a sale campaign is running.
 
 ##### Shop by category row, Brand story, Promises row, Announcement strip
 
-- **Shop by category row**: the **Heading** and the words of the **View all**
-  link. The categories and their photos come from chapter 2.
+- **Shop by category row**: the **Heading**, the words of the **View all**
+  link and where it goes. The categories and their photos come from chapter 2.
 - **Brand story**: see **Brand story** in 11.6.
 - **Promises row** and **Announcement strip**: nothing to type here; their
   words are in **Site settings** (11.16 and 11.17).
