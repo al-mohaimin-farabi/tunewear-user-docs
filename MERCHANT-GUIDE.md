@@ -1217,6 +1217,12 @@ again.
 button is grey, the sentence says what is missing. Check the Sale summary (6)
 first, then press **Start sale**. There is no second "are you sure" question.
 
+**Not ready yet?** Press **Save as draft**, next to **Start sale**. A name is
+enough. A draft changes no price and shoppers see nothing. Open it later from
+the list, finish it, then press **Start sale** (or **Save draft** to keep it for
+later). Sale prices are worked out from your prices at the moment you press
+**Start sale**.
+
 **6. Sale summary** (on the right). It shows how many products and sizes go on
 sale, the lowest and highest new price, the first products with the old price
 crossed out, and anything that is left out and why. It changes as you type.
@@ -1234,7 +1240,7 @@ Click **Sale campaigns**. Every sale is listed with its **Discount**, what it
 | **Scheduled** | Starts later. Shoppers see nothing yet. | Change it, or cancel it |
 | **Live** | On the shop now | End it |
 | **Ended** | Finished. Kept as a record. | Look at it |
-| **Not started** | A sale made by hand that was never switched on | Look at it |
+| **Draft** | Saved for later. Shoppers see nothing. | Open it, change it, start it, or delete it |
 
 Press **⋯** at the end of a row (2 in the picture) for that sale's menu (3).
 **New sale** is at the top right (1).
@@ -1337,8 +1343,9 @@ Do these in order:
 3. **Set the strip's words.** Open the home page in the page editor (11.3) and
    click the **Offer strip** (11.9):
    - **The offer, in a few words:** for example "Extra 10% off your order".
-   - **Promo code:** the same code, `TUNE10`. The strip does not check that the
-     code exists.
+   - **Promo code:** the same code, `TUNE10`. While that code cannot be used
+     (no such code, switched off, outside its dates or used up) the whole strip
+     is hidden from the shop.
    - **Countdown clock:** Show it. Leave **When the countdown ends** empty to
      use the sale's end date.
    - **Words above the clock:** for example "Hurry up!", and the smaller line
@@ -1549,7 +1556,7 @@ With one sweater in the bag, type `SAVE300` at checkout and press **Apply**.
 
 ![The page of SAVE300 with its menu open](assets/merchant-guide/g2-m-amt-order-page.webp)
 
-3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the amount. Leave **Allocation** as it is (**Across** means the money is spread over the items).
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the amount.
 4. Press **Save** at the bottom.
 
 #### Switch it off
@@ -1605,7 +1612,8 @@ have the code. (For everyone, with the old price crossed out, use a sale:
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-prod-top.webp)
 
-5. **Promotion Value** (5). The percent, here 15. Type only the number.
+5. **Promotion Value** (5). The percent, here 15. Type only the number. The
+   money taken off is rounded to whole taka.
 6. **Maximum Quantity** (6). The most pieces that get the discount, here 2.
 7. **Allocation** (7). **Each**: the maximum is counted for every line in the
    bag separately (size M is one line, size L another). **Once**: the maximum is
@@ -1706,7 +1714,8 @@ that box first (4.9).
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-order-top.webp)
 
-5. **Promotion Value** (5). The percent, here 10.
+5. **Promotion Value** (5). The percent, here 10. The money taken off is
+   rounded to whole taka.
 6. **Usage Limit** (6). How many times the code can be used by all shoppers
    together, here 50. Leave it empty for no limit. A cancelled order gives
    its use back. You **cannot change this number later**, so choose with care.
@@ -1740,7 +1749,7 @@ With one sweater in the bag, type `EID10` at checkout and press **Apply**.
 
 ![The page of EID10 with its menu open](assets/merchant-guide/g2-m-pct-order-page.webp)
 
-3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the percent. Leave **Allocation** as it is (**Across** means the discount is spread over the items).
+3. A panel opens on the right. You can change the status, the method, the code word, fixed amount or percentage, and the percent.
 4. Press **Save** at the bottom.
 
 #### Switch it off
@@ -1813,9 +1822,6 @@ This example is **Automatic**: the shopper types nothing.
    have a usage limit". With **Promotion code** you may set a limit.
 
 Press **Continue** at the bottom right.
-
-> Choose **In**, not **Equals**, in both Product lines. With **Equals** the box
-> looks empty after you pick a product, and you cannot tell what you chose.
 
 ![The bottom half of the Details screen](assets/merchant-guide/g2-d-bxgy-bottom.webp)
 
@@ -1995,7 +2001,8 @@ A **condition** is a rule that narrows a code. No condition means no limit.
 ![A code limited to a customer group](assets/merchant-guide/g2-code-who.webp)
 
 A shopper has to be signed in to their account for the shop to know they are in
-a group.
+a group. A customer you added yourself, who has no account, is instead known by
+their email: whoever types that email at checkout gets the group's codes.
 
 #### What items will the promotion be applied to?
 
@@ -2006,11 +2013,17 @@ The first box offers:
 | **Product** | Single products |
 | **Product Category** | For example Sweaters |
 | **Product Collection** | A group you made, for example Winter |
-| **Product Type** | Who it is for: men, women, unisex, Kids |
+| **Product Type** | Who it is for: men, women, unisex, Kids. **Men** and **Women** include unisex pieces |
 | **Product Tag** | Products with one of your tags |
 
 Then choose **In** or **Not In**, and pick from the list in the third box. The
 list shows only the first few: type part of the name to find the others.
+
+**Men and Women include unisex pieces**, as a sale does. When you choose
+**Product Type**, **In**, and pick Men or Women, Save adds **Unisex** to the list
+by itself, and adds it again if you take it out. **Not In** leaves out exactly
+what you pick: **Not In** Men still discounts unisex pieces. A code made before
+this rule gets Unisex the next time you save its conditions.
 
 The **×** at the right of a condition removes it. **Clear all** removes every
 condition in that block. With two conditions, a product must match both.
@@ -2111,7 +2124,8 @@ Open it, press **⋯** at the top, then **Delete**, and **Delete** again. (Or us
 
 ![Confirming the delete](assets/merchant-guide/g2-group-delete.webp)
 
-This cannot be undone.
+Every code in it is switched to **Inactive**, so it cannot start working again
+without its dates and limit. This cannot be undone.
 
 ### 4.10 What the shopper sees
 
@@ -2126,15 +2140,21 @@ use another, remove the first.
 | --- | --- |
 | **That code isn't valid.** | There is no such code. Check the spelling. |
 | **This code can't be used on this bag.** | It is switched off, or the bag does not meet its conditions, dates or limit. |
-| **... A free delivery code needs your district chosen first.** | Choose the district, then press Apply again. |
+| **This code can't be used on this bag yet. ...** | Shown before a district is chosen. Put the offer's items in the bag; for free delivery choose the district. Then press Apply again. |
+| **... no longer applies to your bag, so it was taken off.** | The bag or district changed. Apply the code again once it qualifies. |
 | **That discount code has been used up. Remove it, then place your order again.** | Its limit ran out while the shopper was checking out. |
 
 ### 4.11 Good to know
 
 - A code also works on a sale price (3.1).
-- The **offer strip** on the home page shows while a sale is running. It does
-  not check the code written on it. After switching a code off, change or hide
-  the strip (chapter 11).
+- **A discount is always whole taka**, so a shopper never pays paisa. A
+  percentage code has **Round to** (1, 5 or 10 taka; 1 unless you change it),
+  which rounds what the shopper pays for the items: ৳1,832 with 15% off is
+  ৳1,557, ৳1,555 or ৳1,560, plus delivery, while a fixed sum always takes off
+  exactly that sum.
+- The **offer strip** on the home page shows while a sale is running. It is
+  hidden while the code written on it cannot be used: switched off, outside its
+  dates or used up (chapter 11).
 - The two codes already in your shop, `TUNE10` and `FREESHIP`, work like the
   ones above.
 
@@ -3177,7 +3197,7 @@ pick from the list. You never type a web address for your own shop.
 | **A category**                                     | Pick the category.                                |
 | **A shop section**                                 | Pick the section (for example Kids).              |
 | **A product**                                      | Pick the product.                                 |
-| **Another website, an email or a phone number**    | Type it. It must start `https://`, `mailto:` or `tel:`, for example `tel:+8801712345678`. |
+| **Another website, an email or a phone number**    | Type it, for example `facebook.com/yourshop`, `hello@example.com` or `01712345678`. |
 
 Under the list, **Goes to:** shows the address it made. If the page or
 product is later removed, the button disappears from the website by itself.
@@ -3683,9 +3703,12 @@ changes**.
 
 ### 11.9 The built-in pages
 
-**Home, Men, Women, Sale, New arrivals and Shop all** have a fixed set of
-sections. You can change every word and photo, and hide some sections. You
-cannot add, move or remove sections, delete the page or change its address.
+**Home, Men, Women, Sale, New arrivals and Shop all** come with their own
+sections. You can change every word and photo, drag the sections into another
+order, hide any of them except the page header, and drag in extra blocks (text,
+photos, video, products and more), which you can also remove. The announcement
+strip and page header stay at the top. You cannot remove the built-in sections,
+delete the page or change its address.
 
 1. **Pages** → click the page.
 2. Click a section in the preview. Or open **Outline** on the left edge and
@@ -3695,9 +3718,8 @@ cannot add, move or remove sections, delete the page or change its address.
 
 ![The Home page in the editor](assets/merchant-guide/g3-11-home-editor.webp)
 
-The left side says the page has a fixed set of sections (1). Grey boxes marked
-**Example** in the preview stand for your real products and categories; the
-website shows the real ones.
+The left side says what you can move (1). The preview shows your real products,
+categories and sale.
 
 #### Home: the sections from top to bottom
 
@@ -3712,7 +3734,7 @@ row, Offer strip, Shop by category row, Brand story, Promises row.**
 | **Tagline under the name**        | The handwritten line, for example "Tune your style".           |
 | **A few short lines**             | One line per row.                                              |
 | **What plays behind the words**   | **Sliding photos** or **Video**.                               |
-| **What the button says**          | The button always opens Shop all.                              |
+| **What the button says**          | Its words. Pick where it goes in the box below; **No link** means Shop all. |
 | **How dark the photo is**         | A slider from Light to Dark. Darker makes white words easier to read. |
 
 ![The video settings of the Home page header](assets/merchant-guide/g3-11-hero-settings.webp)
@@ -3748,7 +3770,12 @@ Each card has a **Title** and a **Photo**. Men, Women and **All** also have a
 empty its title to take it away. Sale has **The words beside the arrow button**; its
 "Up to ..% off" is worked out from your real prices. The words sit on the
 left of each card, so use photos with the person on the right. If you added a
-shop section such as Kids (13.1), its card appears by itself.
+shop section such as Kids (13.1), its card appears by itself. Under **Order
+of the cards** you can drag the cards into another order, hide any of them and
+press **Add my own card** (title, photo and where it goes).
+
+On a computer the cards sit three to a row. Switch on **Stretch the last row to
+fill it** if you would rather have no empty space after the last card.
 
 ##### Sale banner (also on the Sale page)
 
@@ -3776,8 +3803,9 @@ products by itself.
 1. **Show this section**: Show it or Hide it.
 2. **The offer, in a few words**, for example "Extra 10% off your order".
 3. **Promo code**: the code shoppers type. Leave empty to hide the code line.
-   **The code must also exist in Discount codes (chapter 4).** The strip does
-   not check it: if you switch a code off, change or hide this strip.
+   **The code must also exist in Discount codes (chapter 4).** While it cannot
+   be used (switched off, outside its dates or used up) the whole strip is
+   hidden from the shop.
 4. **Countdown clock**: Show it or No clock. With a clock you also get **When
    the countdown ends** (empty = the end of the running sale), **Words above
    the clock** and **Smaller line beside it**.
@@ -3786,8 +3814,8 @@ It shows only while a sale campaign is running.
 
 ##### Shop by category row, Brand story, Promises row, Announcement strip
 
-- **Shop by category row**: only the **Heading**. The categories and their
-  photos come from chapter 2.
+- **Shop by category row**: the **Heading** and the words of the **View all**
+  link. The categories and their photos come from chapter 2.
 - **Brand story**: see **Brand story** in 11.6.
 - **Promises row** and **Announcement strip**: nothing to type here; their
   words are in **Site settings** (11.16 and 11.17).
@@ -3814,11 +3842,10 @@ banner, Promises row.** Which products show is **not** chosen here: whatever
 is on sale in **Sale campaigns** appears by itself. With no sale running the
 page says so.
 
-- **Product listing**: **Big heading** and the **Line after the product
-  count** (for example "Freshly landed.").
+- **Product listing**: nothing to type; the Sale banner is this page's heading.
 - **Mix and match banner**: **Small heading**, **Big heading** (press Enter
-  for a second line), **Text**, **Words on the button** (it opens Shop all)
-  and a wide **Photo**.
+  for a second line), **Text**, **Words on the button** (it opens Shop all
+  unless you choose where it goes) and a wide **Photo**.
 
 ![The Mix and match banner](assets/merchant-guide/g3-11-mix-match.webp)
 
@@ -4065,7 +4092,8 @@ Each link is one box:
 1. The **six dots**: drag to change the order.
 2. **Words on the link**: what shoppers read, up to 30 letters.
 3. **Where it goes**: first the kind (**A page of the shop**, **One of my own
-   pages** or **A category**), then which one. You never type a web address.
+   pages**, **A category** or **Another website, an email or a phone number**),
+   then which one. You never type a web address for your own shop.
 4. **Show this link**: switch off to hide it and keep it for later (it reads
    "Hidden: not shown on the shop").
 5. The **bin**: removes the link.
@@ -4174,7 +4202,7 @@ Cash on Delivery.
 - Do not type `<` or `>`.
 - If a sentence has a word in curly brackets, such as `{colour}`, keep it
   exactly: the shop fills in the real word there.
-- The top line counts how many you have reworded ("0 of 59 reworded"), and
+- The top line counts how many you have reworded ("0 of 96 reworded"), and
   each area says **All original** or how many are reworded.
 
 ### 11.20 Tracking (Meta Pixel)
