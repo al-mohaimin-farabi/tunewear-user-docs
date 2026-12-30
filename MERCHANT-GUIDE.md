@@ -998,8 +998,8 @@ The top box says whether it is **Shown** or **Not shown**, and why.
 - Click **Save** (3). The change is live on the shop.
 - The table below lists the section's products.
 
-**A section with no photo** has no card and no menu link. For example, **Kids**
-exists but has no photo yet: add one to make it appear.
+**A section with no photo** has no card and no menu link. Add a photo to make
+it appear.
 
 **Move or hide only the menu link:** **Site settings**, then **Menu** or
 **Footer** (chapter 11). The top menu holds 8 links, or 10 when the names are
@@ -3534,6 +3534,9 @@ A row of your products.
      show** (4, 8, 12 or 16; newest first).
    - **Everything on sale**: choose **How many to show**.
 3. **Sold-out products**: **Hide them** or **Show them**.
+4. **How to show them**: **One row that slides sideways** (shoppers swipe, or
+   press the arrows on a computer) or **A grid, every product visible**, which
+   suits a long list on a landing page.
 
 When there is nothing left to show, the page says "This offer has ended" with
 a **Shop all** button.
