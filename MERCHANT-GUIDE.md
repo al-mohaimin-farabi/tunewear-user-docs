@@ -2155,8 +2155,7 @@ use another, remove the first.
 - The **offer strip** on the home page shows while a sale is running. It is
   hidden while the code written on it cannot be used: switched off, outside its
   dates or used up (chapter 11).
-- The two codes already in your shop, `TUNE10` and `FREESHIP`, work like the
-  ones above.
+- The shop starts with no codes. Create the ones you want as shown above.
 
 ---
 
