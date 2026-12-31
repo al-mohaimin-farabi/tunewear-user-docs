@@ -705,8 +705,10 @@ folder** for the next one (`Cardigans`).
 
 ![Bulk add before a folder is chosen](assets/merchant-guide/g1-01-bulk-empty.webp)
 
-One row appears for each product. Each row says in red what is still missing
-(1). **Add another folder** at the top adds more rows.
+One row appears for each product, saying what is still to fill in, in grey.
+Press **Save** or **Publish** too early and those lines and the empty **Price**
+boxes turn red (1), as here. A wrong value, such as a cost above the price, is
+red at once. **Add another folder** at the top adds more rows.
 
 ![A row that is not ready yet](assets/merchant-guide/g1-01-bulk-not-ready.webp)
 
@@ -760,7 +762,7 @@ What you type here goes to every row:
 
 #### Save
 
-When no red line is left, click **Save … as drafts** (1) or **Publish …
+When no row has anything left to fill in, click **Save … as drafts** (1) or **Publish …
 products** (2). Drafts are not on the shop, so you can check them first. If a
 row is not ready, nothing is saved and a message says how many.
 
