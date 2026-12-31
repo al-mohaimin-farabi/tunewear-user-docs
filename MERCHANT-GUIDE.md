@@ -516,6 +516,11 @@ taka, a margin of 50%.
 
 ![Cost price](assets/merchant-guide/g1-01-product-cost.webp)
 
+**The cost price cannot be more than the selling price.** A red line says so
+and nothing is saved until you fix it. This is the same on **Add product**,
+**Bulk add**, a product's page and **Prices and costs**. It looks at the normal
+price, so a sale (3.4) can still go below your cost.
+
 **Many products:** click **Products**, then **Prices and costs**.
 
 ![Prices and costs](assets/merchant-guide/g2-prices-and-costs.webp)
@@ -611,7 +616,8 @@ A **tag** is a small label.
 | `bestseller` | A **Bestseller** label. |
 | A tag you make | Shows as a label. |
 
-A small product card shows two labels at most. Put tags on when you add a
+A small product card shows two **tag** labels at most; a sale or offer label
+comes on top of those. Put tags on when you add a
 product (1.3) or later in the **Organize** box (1.6). Spell
 `new-arrival` exactly like that.
 
@@ -670,6 +676,26 @@ winter-drop/
 - The photos are taken in the order of their file names. Name the cover photo
   `1`.
 - Up to 30 photos for one product.
+- The same garment in another colour? Name the folders `Garment - Colour`, for
+  example `Rib Dress - White` and `Rib Dress - Black`. The shop links them as
+  **Other colours** (1.14).
+
+**Choose the folder that directly holds the product folders.** Never one that
+holds folders of folders.
+
+```
+Right: choose "winter-drop"        Wrong: choose "shoot"
+
+winter-drop/                       shoot/
+  Mocha Button Cardigan/  photos     Sweaters/
+  Navy Letter Sweater/    photos       Navy Letter Sweater/  photos
+                                     Cardigans/
+                                       Mocha Button Cardigan/ photos
+```
+
+A folder that holds only more folders is **not added**, and a red message names
+it. Choose it on its own instead (here `Sweaters`), then press **Add another
+folder** for the next one (`Cardigans`).
 
 #### Choose the folder
 
@@ -691,18 +717,23 @@ One row appears for each product. Each row says in red what is still missing
 What you type here goes to every row:
 
 1. **Price** (1).
-2. **Who it is for** (2).
-3. **Category** (3), and if you like **Collection**.
-4. **Colours** (4): type and press **Enter**, then choose each dot.
-5. **Sizes**: untick what you do not stock.
-6. **Tags**, **Fit**, **Fabric weight**, **Cost price**: all optional.
+2. **Stock for each size and colour** (2), optional: one number, typed once,
+   for every size and colour of every product.
+3. **Who it is for** (3).
+4. **Category** (4), and if you like **Collection**.
+5. **Colours** (5): type and press **Enter**, then choose each dot.
+6. **Sizes**: untick what you do not stock.
+7. **Tags**, **Fit**, **Fabric weight**, **Cost price**: all optional. The cost
+   price cannot be more than the price (1.11).
 
 #### Then go down the rows
 
 - A different **name**? Change it in that row's **Name** box.
 - A different **price**? Type it in that row's **Price** box.
-- **Stock:** each row has its own boxes. Type a number in **Same for every
-  size and colour** (1), click **Fill all boxes** (2), then fix the odd ones.
+- **Stock:** each row has its own boxes. The number you typed at the top shows
+  in them in grey (1), and is what gets saved. Type over a box that is
+  different (2). A row with a different number everywhere can use its own
+  **Same for every size and colour** and **Fill all boxes**.
 
 ![One product's row and its stock](assets/merchant-guide/g1-01-bulk-row.webp)
 
@@ -715,10 +746,12 @@ What you type here goes to every row:
 
 ![Change for this one](assets/merchant-guide/g1-01-bulk-change-one.webp)
 
-- **Photos and details** opens: the **Description** (1), the photos with the
-  colour each shows (2), **Make cover**, **Remove**, **Add more photos**, and
+- **Photos and details** opens: the **Description** (1); **SEO title** (2) and
+  **SEO description** (3), the words Google shows, both optional (leave them
+  empty to use the name and the start of the description); the photos with the
+  colour each shows (4), **Make cover**, **Remove**, **Add more photos**; and
   **Complete the look**. For Complete the look, type a name to search the
-  shop, or click a product under **In this batch**. **Remove** (3) takes one
+  shop, or click a product under **In this batch**. **Remove** (5) takes one
   off. Up to two.
 
 ![Photos and details for one row](assets/merchant-guide/g1-01-bulk-details.webp)
@@ -744,9 +777,9 @@ products**. To put drafts on the shop, open each one and publish it (1.5).
 #### Example
 
 Ten products: eight T-shirts and two knit sweaters. In **Same for every
-product** set the price 990 and the category T-Shirts, once. On the two
-knits type their price, click **Change for this one** and pick their
-category. Fill the stock. Publish.
+product** set the price 990, the stock 10 and the category T-Shirts, once. On
+the two knits type their price, click **Change for this one** and pick their
+category. Type over any stock box that is not 10. Publish.
 
 ### 1.18 Delete a product
 
@@ -1123,6 +1156,10 @@ the top of the list.
 3. Press **Save changes** (3). One press saves every row you changed.
    **Discard** throws your typing away instead.
 
+A cost above the selling price shows **More than the price** in red, and that
+row is not saved. The same happens if you lower a price below its cost: change
+the cost too, or use a sale (3.4) for a short offer.
+
 ![The Prices and costs table](assets/merchant-guide/g2-prices-and-costs.webp)
 
 The last two columns work themselves out:
@@ -1329,11 +1366,18 @@ Do these in order:
 3. **Set the strip's words.** Open the home page in the page editor (11.3) and
    click the **Offer strip** (11.9):
    - **The offer, in a few words:** for example "Extra 10% off your order".
-   - **Promo code:** the same code, `TUNE10`. While that code cannot be used
-     (no such code, switched off, outside its dates or used up) the whole strip
-     is hidden from the shop.
+   - **Promo code:** the same code, `TUNE10`, or leave it **empty**. When it is
+     empty, or the code written cannot be used (deleted, switched off, outside
+     its dates or used up), the strip shows your **newest** code that anyone can
+     use: a percentage off the whole order, with no conditions. Free delivery,
+     buy X get Y, fixed-taka, automatic and customer-group codes are never
+     picked. With no such code, a strip with a dead code is hidden.
+   - **Careful:** a code with no condition can be picked even if you meant it for
+     a few people. Write another code here, or give the private one a customer
+     group (4.8).
    - **Countdown clock:** Show it. Leave **When the countdown ends** empty to
-     use the sale's end date.
+     use the sale's end date. If the shown code stops sooner, the clock stops
+     then.
    - **Words above the clock:** for example "Hurry up!", and the smaller line
      "Sale ends in".
 4. **Publish** the page.
@@ -1401,7 +1445,8 @@ buying one pays ৳2,000 instead of ৳2,200.
    code today and switch it on later.
 3. **Code** (3). Type the word, here `KNIT200`. Use capital letters and
    numbers with no spaces. A shopper may type it in small letters too.
-4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+4. **Who can use this, and from what amount?** (4). Leave it alone and every
+   shopper can use it, on any amount (4.8).
    To limit it, see 4.8.
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-amt-prod-top.webp)
@@ -1505,7 +1550,8 @@ is in the bag.\
    code today and switch it on later.
 3. **Code** (3). Type the word, here `SAVE300`. Use capital letters and
    numbers with no spaces. A shopper may type it in small letters too.
-4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+4. **Who can use this, and from what amount?** (4). Leave it alone and every
+   shopper can use it, on any amount (4.8).
    To limit it, see 4.8.
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-amt-order-top.webp)
@@ -1593,7 +1639,8 @@ have the code. (For everyone, with the old price crossed out, use a sale:
    code today and switch it on later.
 3. **Code** (3). Type the word, here `HARBOUR15`. Use capital letters and
    numbers with no spaces. A shopper may type it in small letters too.
-4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+4. **Who can use this, and from what amount?** (4). Leave it alone and every
+   shopper can use it, on any amount (4.8).
    To limit it, see 4.8.
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-prod-top.webp)
@@ -1696,7 +1743,8 @@ that box first (4.9).
    code today and switch it on later.
 3. **Code** (3). Type the word, here `EID10`. Use capital letters and
    numbers with no spaces. A shopper may type it in small letters too.
-4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+4. **Who can use this, and from what amount?** (4). Leave it alone and every
+   shopper can use it, on any amount (4.8).
    To limit it, see 4.8.
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-pct-order-top.webp)
@@ -1789,7 +1837,8 @@ This example is **Automatic**: the shopper types nothing.
    code today and switch it on later.
 3. **Code** (3). Type a name, here `BUY2GET1`. For an automatic offer this is
    only your own label; shoppers do not type it.
-4. **Who can use this code?** (4). Leave it alone for everyone (4.8).
+4. **Who can use this, and from what amount?** (4). Leave it alone for
+   everyone, with any amount (4.8).
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-bxgy-top.webp)
 
@@ -1812,6 +1861,30 @@ Press **Continue** at the bottom right.
 
 ![The bottom half of the Details screen](assets/merchant-guide/g2-d-bxgy-bottom.webp)
 
+#### A whole category instead of single products
+
+For "buy any 2 sweaters, get 1 free", do not pick sweaters one by one:
+
+1. Type **2** in **Minimum quantity of items** (1).
+2. Click the word **Product** (2) in the row under it and choose **Product
+   Category**, then **In**.
+3. In the box beside it (3) tick **Sweaters**.
+4. In the lower block type how many are free, **1** (4).
+5. Change **Product** to **Product Category** there too (5), and tick
+   **Sweaters** (6).
+
+![Buy any 2 sweaters, get 1 free](assets/merchant-guide/g2-d-bxgy-category.webp)
+
+A sweater you add next month joins the offer by itself. You can tick more than
+one category. **Product Collection**, **Product Type** and **Product Tag** work
+the same way. Do not add a second row to widen the offer: a piece must match
+**every** row. When the bag holds pieces at different prices, the cheapest of
+them is the free one.
+
+**Only from a certain amount** ("buy 2, get 1 free on bags over ৳6,000"): add
+**Minimum order amount (৳)** under **Who can use this, and from what amount?**
+(4.8). The bag then needs the pieces **and** the amount.
+
 #### Screen 3: Dates & budget
 
 1. Keep **No dates or budget** (1). The code works until you switch it off.
@@ -1822,13 +1895,27 @@ Press **Continue** at the bottom right.
 
 #### Check it on the shop
 
-Put **3** sweaters in the bag and go to checkout. Without typing anything,
-**Discount** shows ৳2,200 off (1): the total is ৳4,460 including ৳60 delivery.
+The free piece has to be in the bag too: the shopper adds **3**, and pays for
+2. With only 2 in the bag nothing comes off.
 
-The free piece has to be in the bag too. With only 2 in the bag nothing comes
-off.
+**What the shopper sees** for an **automatic** offer open to everyone (a typed
+code or a customer-group offer shows none of this):
 
-![BUY2GET1 at checkout](assets/merchant-guide/g2-proof-bxgy.webp)
+A label on each product in the offer (1), and a line on the product's page.
+
+![The offer label on product cards](assets/merchant-guide/g2-shop-tag.webp)
+
+In the bag, how many more are needed (1). A free delivery offer says how much
+more money is needed (2).
+
+![The bag saying what is still needed](assets/merchant-guide/g2-shop-bag.webp)
+
+At checkout, with three sweaters of ৳1,500 in the bag: the free piece is
+marked (1), the offers say they are earned (2), and the money comes off under
+the offers' names (3). Here the free piece (৳1,500) and the delivery (৳60) come
+off, so the total is ৳3,000.
+
+![Three sweaters at checkout](assets/merchant-guide/g2-shop-checkout.webp)
 
 A shopper can use a typed code on top of an automatic offer. Both come off.
 
@@ -1895,7 +1982,8 @@ sweater then costs exactly ৳2,200.
    code today and switch it on later.
 3. **Code** (3). Type the word, here `FREEDEL`. Use capital letters and
    numbers with no spaces. A shopper may type it in small letters too.
-4. **Who can use this code?** (4). Leave it alone and everyone can use it.
+4. **Who can use this, and from what amount?** (4). Leave it alone and every
+   shopper can use it, on any amount (4.8).
    To limit it, see 4.8.
 
 ![The top half of the Details screen](assets/merchant-guide/g2-d-ship-top.webp)
@@ -1932,7 +2020,25 @@ Put one sweater in the bag, go to checkout and **choose your district first**
 
 ![FREEDEL at checkout](assets/merchant-guide/g2-proof-ship.webp)
 
-A minimum order, such as "free delivery over ৳3,000", is not possible here.
+#### Free delivery over an amount
+
+For "free delivery over ৳3,000", with nothing to type:
+
+1. Make a **Free shipping** code as above.
+2. **Method:** **Automatic**. **Status:** **Active**. **Code:** your own label,
+   for example `FREE3000`.
+3. Under **Who can use this, and from what amount?** press **Add condition**,
+   choose **Minimum order amount (৳)** (1) and type `3000` (2).
+4. **Continue**, then **Save**.
+
+![Free delivery from 3,000 taka](assets/merchant-guide/g2-code-min.webp)
+
+The shopper sees "add ৳... more to your bag to get free delivery" in the bag
+and at checkout, then "yours on this order" once they reach it (pictures in
+4.6, under **Check it on the shop**). The charge comes off once a district is
+chosen.
+
+To stop the offer, open it and set **Status** to **Inactive**.
 
 #### Change it later
 
@@ -1973,17 +2079,26 @@ separately (4.9).
 
 A **condition** is a rule that narrows a code. No condition means no limit.
 
-#### Who can use this code?
+#### Who can use this, and from what amount?
 
-1. On the **Details** screen, under **Who can use this code?**, press **Add
-   condition**.
+1. On the **Details** screen, under **Who can use this, and from what
+   amount?**, press **Add condition**.
 2. In the first box (1) choose:
    - **Customer Group**: only people in a group you made (chapter 8.3);
    - **Sales Channel**: only orders from one place (TuneWear Storefront is the
-     website; Facebook DM and Insta DM are orders you type in yourself).
-3. In the second box choose **In** (any of the ones you pick). **Not In** means
-   everyone except them.
-4. In the third box (2) click the group or channel.
+     website; Facebook DM and Insta DM are orders you type in yourself);
+   - **Minimum order amount (৳)**: only bags whose products come to this much.
+3. For a group or channel, choose **In** (any of the ones you pick) in the
+   second box, then click it in the third (2). **Not In** means everyone except
+   them.
+4. For a minimum, just type the amount. It reads **At least** (pictured in 4.7,
+   **Free delivery over an amount**).
+
+**The minimum** counts the products in the bag at the prices shown (sale prices
+included), before any code. Delivery is not counted. It works on every kind of
+code and offer, including buy X get Y (the pieces are still needed too). A
+shopper who types a code too early reads "Add ৳... more to your bag to use"
+it. Orders you type in yourself do not get offers with a minimum.
 
 ![A code limited to a customer group](assets/merchant-guide/g2-code-who.webp)
 
@@ -2017,7 +2132,8 @@ condition in that block. With two conditions, a product must match both.
 
 #### Change the conditions of a saved code
 
-Open the code. Its page has the boxes **Who can use this code?** and **What
+Open the code. Its page has the boxes **Who can use this, and from what
+amount?** and **What
 items will the promotion be applied to?** (Buy X Get Y also has the box for
 what must be bought). Press **⋯** on the box, then **Edit**, change the
 conditions and press **Save**.
@@ -2126,6 +2242,7 @@ use another, remove the first.
 | Message | Means |
 | --- | --- |
 | **That code isn't valid.** | There is no such code. Check the spelling. |
+| **Add ৳... more to your bag to use ...** | The code has a minimum amount and the bag is under it. |
 | **This code can't be used on this bag.** | It is switched off, or the bag does not meet its conditions, dates or limit. |
 | **This code can't be used on this bag yet. ...** | Shown before a district is chosen. Put the offer's items in the bag; for free delivery choose the district. Then press Apply again. |
 | **... no longer applies to your bag, so it was taken off.** | The bag or district changed. Apply the code again once it qualifies. |
@@ -2139,9 +2256,10 @@ use another, remove the first.
   which rounds what the shopper pays for the items: ৳1,832 with 15% off is
   ৳1,557, ৳1,555 or ৳1,560, plus delivery, while a fixed sum always takes off
   exactly that sum.
-- The **offer strip** on the home page shows while a sale is running. It is
-  hidden while the code written on it cannot be used: switched off, outside its
-  dates or used up (chapter 11).
+- The **offer strip** on the home page shows while a sale is running. If the
+  code written on it is switched off, deleted, outside its dates or used up, it
+  shows your newest code that anyone can use (3.8). With no such code it is
+  hidden.
 - The shop starts with no codes. Create the ones you want as shown above.
 
 ---
